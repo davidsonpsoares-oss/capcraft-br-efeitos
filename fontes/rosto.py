@@ -514,14 +514,15 @@ unit = "{unidade}"
     return "\n".join(partes)
 
 
-for nome, (titulo, ordem, tom, codigo, tags, descricao, tamanho, forca) in ITENS.items():
-    pasta = RAIZ / f"nuvem.rosto-{nome}"
-    pasta.mkdir(parents=True, exist_ok=True)
-    escreve = lambda f, t: (pasta / f).write_text(t, encoding="utf-8", newline="\n")
-    escreve("effect.wgsl", COMUM + codigo)
-    escreve("effect.toml", toml(nome, titulo, ordem, tom, descricao, tamanho, forca, (pasta / "texture.png").exists()))
-    escreve("origem.json", json.dumps({
-        "name": titulo, "group": "face", "order": ordem, "needs": ["face"], "author": "CapCraft BR",
-        "license": "AGPL-3.0-or-later", "source": "original", "notice": "Copyright (C) 2026 CapCraft BR",
-        "minApp": 1700, "tags": tags}, ensure_ascii=False, indent=1) + "\n")
-    print(nome)
+if __name__ == "__main__":
+    for nome, (titulo, ordem, tom, codigo, tags, descricao, tamanho, forca) in ITENS.items():
+        pasta = RAIZ / f"nuvem.rosto-{nome}"
+        pasta.mkdir(parents=True, exist_ok=True)
+        escreve = lambda f, t: (pasta / f).write_text(t, encoding="utf-8", newline="\n")
+        escreve("effect.wgsl", COMUM + codigo)
+        escreve("effect.toml", toml(nome, titulo, ordem, tom, descricao, tamanho, forca, (pasta / "texture.png").exists()))
+        escreve("origem.json", json.dumps({
+            "name": titulo, "group": "face", "order": ordem, "needs": ["face"], "author": "CapCraft BR",
+            "license": "AGPL-3.0-or-later", "source": "original", "notice": "Copyright (C) 2026 CapCraft BR",
+            "minApp": 1700, "tags": tags}, ensure_ascii=False, indent=1) + "\n")
+        print(nome)

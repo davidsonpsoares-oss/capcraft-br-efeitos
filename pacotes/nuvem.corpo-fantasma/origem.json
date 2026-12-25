@@ -1,0 +1,18 @@
+{
+ "name": "Fantasma",
+ "group": "body",
+ "order": 70,
+ "needs": [
+  "person"
+ ],
+ "author": "CapCraft BR",
+ "license": "AGPL-3.0-or-later",
+ "source": "original",
+ "notice": "Copyright (C) 2026 CapCraft BR",
+ "minApp": 1700,
+ "tags": [
+  "fantasma",
+  "rastro",
+  "espírito"
+ ]
+}

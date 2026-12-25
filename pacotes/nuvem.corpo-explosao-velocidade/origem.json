@@ -1,0 +1,19 @@
+{
+ "name": "Explosão de velocidade",
+ "group": "body",
+ "order": 60,
+ "needs": [
+  "person"
+ ],
+ "author": "CapCraft BR",
+ "license": "AGPL-3.0-or-later",
+ "source": "original",
+ "notice": "Copyright (C) 2026 CapCraft BR",
+ "minApp": 1700,
+ "tags": [
+  "velocidade",
+  "explosão",
+  "impacto",
+  "corrida"
+ ]
+}
