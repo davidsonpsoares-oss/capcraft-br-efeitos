@@ -65,12 +65,12 @@ fn lit(c: vec4<f32>, light: vec3<f32>, hides: f32) -> vec4<f32> {
 }
 
 /// Half the drawing's width, in the eyes' spans.
-const HALF: f32 = 1.0;
+const HALF: f32 = 1.22;
 
 /// The drawing at `at`, in spans from the middle of the eyes: 880 cover
-/// pixels a side, 400 of them a span.
+/// pixels a side, 328 of them a span.
 fn drawing(at: vec2<f32>, wide: f32) -> vec4<f32> {
-    return picture(vec2<f32>(0.5 + at.x * 0.45455, 0.52500 - at.y * 0.45455), wide);
+    return picture(vec2<f32>(0.5 + at.x * 0.37273, 0.52500 - at.y * 0.37273), wide);
 }
 
 fn effect(uv: vec2<f32>) -> vec4<f32> {
@@ -82,7 +82,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     if (abs(at.x) > 2.6 || abs(at.y) > 2.6) {
         return c;
     }
-    let wide = frame.size.y * params.pose.y * params.size / 100.0 * 2.2000;
+    let wide = frame.size.y * params.pose.y * params.size / 100.0 * 2.6829;
     // worn on a round head: the outline stays, what is on it slides aside
     let across = clamp(at.x / HALF, -1.0, 1.0);
     let slid = sin(clamp(asin(across) - yaw * 0.8, -1.35, 1.35)) * HALF;
@@ -91,7 +91,13 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     var paint = drawing(vec2<f32>(inside, at.y), wide);
     // never a hole where the outline has none
     paint = select(shape, paint, paint.a > 0.5 || shape.a < 0.5);
-    let cover = min(shape.a, max(paint.a, shape.a * smoothstep(0.86, 1.0, abs(across))));
+    var cover = min(shape.a, max(paint.a, shape.a * smoothstep(0.86, 1.0, abs(across))));
+    // the dark plate over the chin, behind the guards
+    let chin = (at - vec2<f32>(-sin(yaw) * 0.12, -0.5)) / vec2<f32>(0.98, 1.02);
+    let plate = (1.0 - smoothstep(0.96, 1.0, length(chin))) * (1.0 - smoothstep(-0.05, 0.1, at.y));
+    let gloss = 0.012 + 0.05 * exp(-dot(chin - vec2<f32>(0.3, 0.1), chin - vec2<f32>(0.3, 0.1)) * 7.0);
+    paint = vec4<f32>(mix(vec3<f32>(gloss), paint.rgb, cover), 1.0);
+    cover = max(cover, plate);
     // the light in it takes the colour chosen; the metal stays grey
     let grey = min(paint.r, min(paint.g, paint.b));
     let neon = max(paint.r, max(paint.g, paint.b)) - grey;

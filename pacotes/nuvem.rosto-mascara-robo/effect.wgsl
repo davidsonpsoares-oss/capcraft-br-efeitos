@@ -65,12 +65,12 @@ fn lit(c: vec4<f32>, light: vec3<f32>, hides: f32) -> vec4<f32> {
 }
 
 /// Half the drawing's width, in the eyes' spans.
-const HALF: f32 = 0.79;
+const HALF: f32 = 0.92;
 
 /// The drawing at `at`, in spans from the middle of the eyes: 880 cover
-/// pixels a side, 385 of them a span.
+/// pixels a side, 330 of them a span.
 fn drawing(at: vec2<f32>, wide: f32) -> vec4<f32> {
-    return picture(vec2<f32>(0.5 + at.x * 0.43750, 0.51364 - at.y * 0.43750), wide);
+    return picture(vec2<f32>(0.5 + at.x * 0.37500, 0.51364 - at.y * 0.37500), wide);
 }
 
 fn effect(uv: vec2<f32>) -> vec4<f32> {
@@ -82,7 +82,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     if (abs(at.x) > 2.6 || abs(at.y) > 2.6) {
         return c;
     }
-    let wide = frame.size.y * params.pose.y * params.size / 100.0 * 2.2857;
+    let wide = frame.size.y * params.pose.y * params.size / 100.0 * 2.6667;
     // worn on a round head: the outline stays, what is on it slides aside
     let across = clamp(at.x / HALF, -1.0, 1.0);
     let slid = sin(clamp(asin(across) - yaw * 0.8, -1.35, 1.35)) * HALF;
@@ -91,7 +91,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     var paint = drawing(vec2<f32>(inside, at.y), wide);
     // never a hole where the outline has none
     paint = select(shape, paint, paint.a > 0.5 || shape.a < 0.5);
-    let cover = min(shape.a, max(paint.a, shape.a * smoothstep(0.86, 1.0, abs(across))));
+    var cover = min(shape.a, max(paint.a, shape.a * smoothstep(0.86, 1.0, abs(across))));
     // the light in it takes the colour chosen; the metal stays grey
     let grey = min(paint.r, min(paint.g, paint.b));
     let neon = max(paint.r, max(paint.g, paint.b)) - grey;

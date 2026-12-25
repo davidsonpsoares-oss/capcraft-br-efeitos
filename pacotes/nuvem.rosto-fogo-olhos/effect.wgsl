@@ -120,13 +120,13 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
         let side = select(1.0, -1.0, i == 0);
         let unit = params.pose.y * 0.17 * params.size / 100.0;
         let near = seen_from(uv, eye.xy) * params.pose.y / max(unit, 1e-5);
-        if (abs(near.x) > 9.0 || near.y < -4.0 || near.y > 10.0) { continue; }
+        if (abs(near.x) > 9.0 || near.y < -4.0 || near.y > 12.5) { continue; }
         // blown outwards and up, and left behind by a head that moves
         let trail = clamp(params.face.zw * 0.5, vec2<f32>(-1.4), vec2<f32>(1.4));
         let lean = side * 0.62 - trail.x * 0.4;
         let climb = max(near.y, 0.0);
         var at = vec2<f32>(near.x - lean * climb * (1.0 - 0.035 * climb), near.y);
-        let one = blaze(vec2<f32>(at.x * 1.05, at.y), 6.6, 0.25, 1.0, u32(i) * 32u + 5u) * eye.w;
+        let one = blaze(vec2<f32>(at.x * 1.05, at.y), 8.2, 0.3, 1.0, u32(i) * 32u + 5u) * eye.w;
         fire = vec4<f32>(fire.rgb + one.rgb, max(fire.a, one.a));
         // the eye itself, white hot, and its light on the face
         let iris = exp(-dot(near / vec2<f32>(0.95, 0.42), near / vec2<f32>(0.95, 0.42)));

@@ -73,7 +73,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     let at = seen_from(uv, between()) - vec2<f32>(-sin(params.pose.x) * 0.35, -0.12);
     let half = vec2<f32>(1.22, 1.62) * params.size / 100.0;
     let d = length(at / half);
-    let glow = exp(-max(d - 1.0, 0.0) * 9.0) * smoothstep(0.96, 1.03, d);
+    let glow = exp(-abs(d - 1.0) * 6.0);
     if (d > 1.7) { return c; }
     // flat paint: of four corners, the calmest one's mean
     let step_uv = max(params.pose.y * 0.017, 1.2 / max(frame.size.y, 1.0)) / vec2<f32>(aspect(), 1.0);
@@ -108,12 +108,9 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     let gy = bright(sample(uv + vec2<f32>(0.0, e.y)).rgb) - bright(sample(uv - vec2<f32>(0.0, e.y)).rgb);
     let ink = smoothstep(0.13, 0.32, length(vec2<f32>(gx, gy)));
     drawn = mix(drawn, vec3<f32>(0.006, 0.005, 0.01), ink * 0.92);
-    // the outline of the drawing, ink with light outside it
-    let line = exp(-pow((d - 0.985) / 0.014, 2.0));
     let k = params.amount / 100.0 * params.pose.z;
-    let inside = (1.0 - smoothstep(0.985, 1.0, d)) * k;
+    let inside = (1.0 - smoothstep(0.8, 1.02, d)) * k;
     var out = mix(c.rgb, drawn, inside);
-    out = mix(out, vec3<f32>(0.004), line * k);
-    out += hued(params.hue) * glow * 0.85 * k;
+    out += hued(params.hue) * glow * 0.16 * k;
     return vec4<f32>(out, c.a);
 }

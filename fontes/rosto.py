@@ -140,13 +140,13 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
         let side = select(1.0, -1.0, i == 0);
         let unit = params.pose.y * 0.17 * params.size / 100.0;
         let near = seen_from(uv, eye.xy) * params.pose.y / max(unit, 1e-5);
-        if (abs(near.x) > 9.0 || near.y < -4.0 || near.y > 10.0) { continue; }
+        if (abs(near.x) > 9.0 || near.y < -4.0 || near.y > 12.5) { continue; }
         // blown outwards and up, and left behind by a head that moves
         let trail = clamp(params.face.zw * 0.5, vec2<f32>(-1.4), vec2<f32>(1.4));
         let lean = side * 0.62 - trail.x * 0.4;
         let climb = max(near.y, 0.0);
         var at = vec2<f32>(near.x - lean * climb * (1.0 - 0.035 * climb), near.y);
-        let one = blaze(vec2<f32>(at.x * 1.05, at.y), 6.6, 0.25, 1.0, u32(i) * 32u + 5u) * eye.w;
+        let one = blaze(vec2<f32>(at.x * 1.05, at.y), 8.2, 0.3, 1.0, u32(i) * 32u + 5u) * eye.w;
         fire = vec4<f32>(fire.rgb + one.rgb, max(fire.a, one.a));
         // the eye itself, white hot, and its light on the face
         let iris = exp(-dot(near / vec2<f32>(0.95, 0.42), near / vec2<f32>(0.95, 0.42)));
@@ -259,7 +259,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     let angle = mix(0.2, -3.34, left);
     let way = vec2<f32>(cos(angle), sin(angle));
     let open = smoothstep(0.04, 0.3, params.mouth.w);
-    let unit = params.pose.y * 0.15 * mix(0.8, 1.2, open);
+    let unit = params.pose.y * 0.2 * mix(0.85, 1.25, open);
     let tall = 13.0 * params.size / 100.0 * mix(0.62, 1.25, open);
     var at = seen_from(uv, params.mouth.xy) * params.pose.y / max(unit, 1e-5);
     let along = dot(at, way);
@@ -292,7 +292,17 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
 ''', ["fogo", "boca", "dragão"], "Fire out of the mouth, more the wider it opens.", (50, 180))
 
 
-def mascara(meia, olhos_y, escala, brilho):
+# O queixo escuro da capa: na textura ele saiu junto com o pescoco do boneco.
+QUEIXO = '''    // the dark plate over the chin, behind the guards
+    let chin = (at - vec2<f32>(-sin(yaw) * 0.12, -0.5)) / vec2<f32>(0.98, 1.02);
+    let plate = (1.0 - smoothstep(0.96, 1.0, length(chin))) * (1.0 - smoothstep(-0.05, 0.1, at.y));
+    let gloss = 0.012 + 0.05 * exp(-dot(chin - vec2<f32>(0.3, 0.1), chin - vec2<f32>(0.3, 0.1)) * 7.0);
+    paint = vec4<f32>(mix(vec3<f32>(gloss), paint.rgb, cover), 1.0);
+    cover = max(cover, plate);
+'''
+
+
+def mascara(meia, olhos_y, escala, brilho, queixo=""):
     """O desenho gira com a cabeca: o contorno fica, o que esta nele desliza."""
     return f'''
 /// Half the drawing's width, in the eyes' spans.
@@ -322,8 +332,8 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {{
     var paint = drawing(vec2<f32>(inside, at.y), wide);
     // never a hole where the outline has none
     paint = select(shape, paint, paint.a > 0.5 || shape.a < 0.5);
-    let cover = min(shape.a, max(paint.a, shape.a * smoothstep(0.86, 1.0, abs(across))));
-    // the light in it takes the colour chosen; the metal stays grey
+    var cover = min(shape.a, max(paint.a, shape.a * smoothstep(0.86, 1.0, abs(across))));
+{queixo}    // the light in it takes the colour chosen; the metal stays grey
     let grey = min(paint.r, min(paint.g, paint.b));
     let neon = max(paint.r, max(paint.g, paint.b)) - grey;
     let beat = 1.0 + 0.16 * sin(frame.time * 3.1) + 0.05 * sin(frame.time * 23.0);
@@ -345,9 +355,9 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {{
 '''
 
 
-item("mascara-robo", "Máscara de robô", 50, 183, mascara(0.79, 452, 385, 1.35),
+item("mascara-robo", "Máscara de robô", 50, 183, mascara(0.92, 452, 330, 1.35),
      ["robô", "máscara", "neon"], "A robot's mask that turns with the head.", (70, 150), 100)
-item("capacete", "Capacete futurista", 60, 183, mascara(1.0, 462, 400, 1.25),
+item("capacete", "Capacete futurista", 60, 183, mascara(1.22, 462, 328, 1.25, QUEIXO),
      ["capacete", "visor", "futuro"], "A helmet with a glowing visor that turns with the head.", (70, 150), 100)
 
 item("olhos-gigantes", "Olhos gigantes", 70, 180, '''
@@ -412,7 +422,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     let rim = exp(-pow((r - 1.12) / 0.1, 2.0)) * neck * 0.10 * k;
     return lit(c, hued(params.hue) * rim * c.a, 0.0);
 }
-''', ["cabeça grande", "engraçado"], "The head grows, the body stays.", (20, 160), 100)
+''', ["cabeça grande", "engraçado"], "The head grows, the body stays.", (20, 160), 85)
 
 item("rosto-desenho", "Rosto de desenho", 90, 184, '''
 fn bright(c: vec3<f32>) -> f32 {
@@ -424,7 +434,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     let at = seen_from(uv, between()) - vec2<f32>(-sin(params.pose.x) * 0.35, -0.12);
     let half = vec2<f32>(1.22, 1.62) * params.size / 100.0;
     let d = length(at / half);
-    let glow = exp(-max(d - 1.0, 0.0) * 9.0) * smoothstep(0.96, 1.03, d);
+    let glow = exp(-abs(d - 1.0) * 6.0);
     if (d > 1.7) { return c; }
     // flat paint: of four corners, the calmest one's mean
     let step_uv = max(params.pose.y * 0.017, 1.2 / max(frame.size.y, 1.0)) / vec2<f32>(aspect(), 1.0);
@@ -459,13 +469,10 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     let gy = bright(sample(uv + vec2<f32>(0.0, e.y)).rgb) - bright(sample(uv - vec2<f32>(0.0, e.y)).rgb);
     let ink = smoothstep(0.13, 0.32, length(vec2<f32>(gx, gy)));
     drawn = mix(drawn, vec3<f32>(0.006, 0.005, 0.01), ink * 0.92);
-    // the outline of the drawing, ink with light outside it
-    let line = exp(-pow((d - 0.985) / 0.014, 2.0));
     let k = params.amount / 100.0 * params.pose.z;
-    let inside = (1.0 - smoothstep(0.985, 1.0, d)) * k;
+    let inside = (1.0 - smoothstep(0.8, 1.02, d)) * k;
     var out = mix(c.rgb, drawn, inside);
-    out = mix(out, vec3<f32>(0.004), line * k);
-    out += hued(params.hue) * glow * 0.85 * k;
+    out += hued(params.hue) * glow * 0.16 * k;
     return vec4<f32>(out, c.a);
 }
 ''', ["desenho", "cartoon", "quadrinho"], "The face drawn in flat paint and ink.", (70, 150), 100)

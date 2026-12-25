@@ -117,7 +117,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     let angle = mix(0.2, -3.34, left);
     let way = vec2<f32>(cos(angle), sin(angle));
     let open = smoothstep(0.04, 0.3, params.mouth.w);
-    let unit = params.pose.y * 0.15 * mix(0.8, 1.2, open);
+    let unit = params.pose.y * 0.2 * mix(0.85, 1.25, open);
     let tall = 13.0 * params.size / 100.0 * mix(0.62, 1.25, open);
     var at = seen_from(uv, params.mouth.xy) * params.pose.y / max(unit, 1e-5);
     let along = dot(at, way);
