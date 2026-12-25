@@ -3,7 +3,7 @@ format = 2
 [effect]
 id = "nuvem.teste-publicacao"
 name = "Publishing Test"
-version = 1
+version = 2
 kind = "effect"
 category = "Stylize"
 order = 1

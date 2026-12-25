@@ -1,10 +1,10 @@
 {
  "version": 1,
- "revision": 1,
+ "revision": 2,
  "effects": [
   {
    "id": "nuvem.teste-publicacao",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "effect",
    "group": "extra",
@@ -18,7 +18,7 @@
    "author": "CapCraft BR",
    "license": "AGPL-3.0-or-later",
    "source": "original",
-   "bytes": 548,
+   "bytes": 556,
    "cover": {
     "asset": "890b2d78b67366bd-nuvem.teste-publicacao.webp",
     "sha256": "890b2d78b67366bd3d141795f252a8771554fc51346360b79a5980e76a45f238",
@@ -27,15 +27,15 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "2ca886c7cd3c3a7e-effect.toml",
-     "sha256": "2ca886c7cd3c3a7e077e4121494d9659a584fae1b61ee72cb30d2f73cc7e421a",
+     "asset": "4408968f04f925e2-effect.toml",
+     "sha256": "4408968f04f925e2d1f815dcb000579e1e90a4bda9de7dc69968d3d6c165f0db",
      "bytes": 364
     },
     {
      "name": "effect.wgsl",
-     "asset": "810bd0b1877be46c-effect.wgsl",
-     "sha256": "810bd0b1877be46ce5aba4a4c90d494a4704245e2c855986b43291e222000647",
-     "bytes": 184
+     "asset": "0662559ccb90b936-effect.wgsl",
+     "sha256": "0662559ccb90b936652f01ecbcbe3cd5d1e0db347ac57a26a6a8862ca4406cb4",
+     "bytes": 192
     }
    ]
   }
