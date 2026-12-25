@@ -1,0 +1,47 @@
+format = 2
+
+# After "CylinderRoll" by gre, from gl-transitions (MIT).
+
+[effect]
+id = "nuvem.tr-rolo"
+name = "Drum Roll"
+version = 1
+kind = "transition"
+category = "3D"
+order = 120
+description = "The frame wraps round a drum that rolls up in a blur."
+
+[[param]]
+key = "curvature"
+label = "Curve"
+min = 0
+max = 100
+default = 80
+step = 1
+unit = "%"
+
+[[param]]
+key = "blur"
+label = "Blur"
+min = 0
+max = 100
+default = 50
+step = 1
+unit = "%"
+
+[[param]]
+key = "shading"
+label = "Shadow"
+min = 0
+max = 100
+default = 60
+step = 1
+unit = "%"
+
+[transition]
+entry = "effect.wgsl"
+xfade = "slideup"
+fallback = "cross-fade"
+
+[card]
+progress = 0.35

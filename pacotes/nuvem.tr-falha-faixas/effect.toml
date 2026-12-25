@@ -1,0 +1,46 @@
+format = 2
+
+# After "GlitchBands" by Yoni Maltsman, from gl-transitions (MIT).
+
+[effect]
+id = "nuvem.tr-falha-faixas"
+name = "Glitch Bands"
+version = 1
+kind = "transition"
+category = "Glitch"
+order = 150
+description = "Bands jump sideways with their colours apart and flip one by one."
+
+[[param]]
+key = "amount"
+label = "Amount"
+min = 0
+max = 100
+default = 70
+step = 1
+unit = "%"
+
+[[param]]
+key = "split"
+label = "Color split"
+min = 0
+max = 100
+default = 60
+step = 1
+unit = "%"
+
+[[param]]
+key = "bands"
+label = "Bands"
+min = 3
+max = 24
+default = 9
+step = 1
+
+[transition]
+entry = "effect.wgsl"
+xfade = "hlslice"
+fallback = "cross-fade"
+
+[card]
+progress = 0.4

@@ -1,0 +1,37 @@
+format = 2
+
+# After "GlitchDisplace" by Matt DesLauriers, from gl-transitions (MIT).
+
+[effect]
+id = "nuvem.tr-falha-blocos"
+name = "Glitch Blocks"
+version = 1
+kind = "transition"
+category = "Glitch"
+order = 160
+description = "Blocks are pushed about by the picture's own colours and flip in turn."
+
+[[param]]
+key = "amount"
+label = "Amount"
+min = 0
+max = 100
+default = 70
+step = 1
+unit = "%"
+
+[[param]]
+key = "blocks"
+label = "Blocks"
+min = 3
+max = 16
+default = 7
+step = 1
+
+[transition]
+entry = "effect.wgsl"
+xfade = "pixelize"
+fallback = "cross-fade"
+
+[card]
+progress = 0.5

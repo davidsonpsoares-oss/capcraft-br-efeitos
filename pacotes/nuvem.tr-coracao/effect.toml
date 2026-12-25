@@ -1,0 +1,47 @@
+format = 2
+
+# After "HeartWipe" by gre, from gl-transitions (MIT).
+
+[effect]
+id = "nuvem.tr-coracao"
+name = "Beating Heart"
+version = 1
+kind = "transition"
+category = "Mask"
+order = 320
+description = "A beating heart grows until it fills the frame."
+
+[[param]]
+key = "pulse"
+label = "Pulse"
+min = 0
+max = 100
+default = 50
+step = 1
+unit = "%"
+
+[[param]]
+key = "glow"
+label = "Glow"
+min = 0
+max = 100
+default = 60
+step = 1
+unit = "%"
+
+[[param]]
+key = "softness"
+label = "Softness"
+min = 0
+max = 100
+default = 5
+step = 1
+unit = "%"
+
+[transition]
+entry = "effect.wgsl"
+xfade = "circleopen"
+fallback = "cross-fade"
+
+[card]
+progress = 0.5

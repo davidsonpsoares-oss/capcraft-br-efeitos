@@ -28,7 +28,7 @@ function anexo(nome, dados) {
 
 /** Lê só o que o catálogo usa do effect.toml: `format` e a tabela [effect]. */
 export function lerToml(texto) {
-  const lido = { format: undefined, effect: {}, wgsl: {} };
+  const lido = { format: undefined, effect: {}, wgsl: {}, transition: {} };
   let tabela = "";
   for (const linha of texto.split(/\r?\n/)) {
     const cabecalho = linha.match(/^\s*(\[\[?)\s*([^\]]+?)\s*\]\]?\s*(#.*)?$/);
@@ -36,7 +36,7 @@ export function lerToml(texto) {
       tabela = cabecalho[1] === "[" ? cabecalho[2] : `lista:${cabecalho[2]}`;
       continue;
     }
-    const alvo = tabela === "" ? lido : tabela === "effect" || tabela === "wgsl" ? lido[tabela] : null;
+    const alvo = tabela === "" ? lido : ["effect", "wgsl", "transition"].includes(tabela) ? lido[tabela] : null;
     const par = alvo && linha.match(/^\s*([A-Za-z_]+)\s*=\s*("(?:[^"\\]|\\.)*"|'[^']*'|\d+)\s*(#.*)?$/);
     if (!par || (tabela === "" && par[1] !== "format")) continue;
     const [, chave, bruto] = par;
@@ -114,7 +114,7 @@ export function lerPacote(raiz, id) {
   for (const campo of Object.keys(origem))
     if (!(campo in CAMPOS_ORIGEM)) erros.push(`origem.json: campo desconhecido "${campo}"`);
 
-  let toml = { effect: {}, wgsl: {} };
+  let toml = { effect: {}, wgsl: {}, transition: {} };
   try {
     toml = lerToml(dados["effect.toml"].toString("utf8"));
   } catch (e) {
@@ -126,7 +126,8 @@ export function lerPacote(raiz, id) {
   if (!Number.isSafeInteger(effect.version)) erros.push("effect.toml: falta version");
   for (const campo of ["kind", "category"])
     if (typeof effect[campo] !== "string") erros.push(`effect.toml: falta ${campo}`);
-  if (toml.wgsl.entry !== "effect.wgsl") erros.push('effect.toml: [wgsl] entry deve ser "effect.wgsl"');
+  const motor = effect.kind === "transition" ? "transition" : "wgsl";
+  if (toml[motor].entry !== "effect.wgsl") erros.push(`effect.toml: [${motor}] entry deve ser "effect.wgsl"`);
 
   const png = dados["texture.png"];
   if (png && png.toString("latin1", 0, 8) !== "\x89PNG\r\n\x1a\n") erros.push("texture.png não é um PNG");

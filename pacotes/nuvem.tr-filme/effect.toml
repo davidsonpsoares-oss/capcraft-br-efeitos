@@ -1,0 +1,38 @@
+format = 2
+
+# After "FilmBurn" by Anastasia Dunbar, from gl-transitions (MIT).
+
+[effect]
+id = "nuvem.tr-filme"
+name = "Burning Film"
+version = 1
+kind = "transition"
+category = "Light"
+order = 200
+description = "Red and orange light leaks burn over the splice."
+
+[[param]]
+key = "heat"
+label = "Heat"
+min = 0
+max = 100
+default = 75
+step = 1
+unit = "%"
+
+[[param]]
+key = "blur"
+label = "Blur"
+min = 0
+max = 100
+default = 60
+step = 1
+unit = "%"
+
+[transition]
+entry = "effect.wgsl"
+xfade = "fadewhite"
+fallback = "cross-fade"
+
+[card]
+progress = 0.3

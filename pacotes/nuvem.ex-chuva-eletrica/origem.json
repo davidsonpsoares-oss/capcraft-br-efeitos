@@ -1,0 +1,17 @@
+{
+ "name": "Chuva elétrica",
+ "group": "extra",
+ "order": 90,
+ "needs": [],
+ "author": "CapCraft BR",
+ "license": "AGPL-3.0-or-later",
+ "source": "original",
+ "notice": "Copyright (C) 2026 CapCraft BR",
+ "minApp": 1700,
+ "tags": [
+  "raio",
+  "trovão",
+  "tempestade",
+  "chuva"
+ ]
+}

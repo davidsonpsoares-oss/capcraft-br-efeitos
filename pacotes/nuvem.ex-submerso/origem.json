@@ -1,0 +1,17 @@
+{
+ "name": "Submerso",
+ "group": "extra",
+ "order": 70,
+ "needs": [],
+ "author": "CapCraft BR",
+ "license": "AGPL-3.0-or-later",
+ "source": "original",
+ "notice": "Copyright (C) 2026 CapCraft BR",
+ "minApp": 1700,
+ "tags": [
+  "água",
+  "mar",
+  "bolhas",
+  "ondas"
+ ]
+}

@@ -1,0 +1,46 @@
+format = 2
+
+# After "WaterDrop" by Paweł Płóciennik, from gl-transitions (MIT).
+
+[effect]
+id = "nuvem.tr-gota"
+name = "Water Drop"
+version = 1
+kind = "transition"
+category = "Liquid"
+order = 230
+description = "A drop falls into the picture and its ripples bring the next shot."
+
+[[param]]
+key = "center"
+label = "Center"
+type = "point"
+min = 0
+max = 1
+default = 0.5
+
+[[param]]
+key = "strength"
+label = "Strength"
+min = 0
+max = 100
+default = 50
+step = 1
+unit = "%"
+
+[[param]]
+key = "shine"
+label = "Shine"
+min = 0
+max = 100
+default = 55
+step = 1
+unit = "%"
+
+[transition]
+entry = "effect.wgsl"
+xfade = "circleopen"
+fallback = "cross-fade"
+
+[card]
+progress = 0.45

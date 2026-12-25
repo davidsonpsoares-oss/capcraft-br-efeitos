@@ -1,0 +1,47 @@
+format = 2
+
+# After "LiquidFill" by gre, from gl-transitions (MIT).
+
+[effect]
+id = "nuvem.tr-liquido"
+name = "Liquid Fill"
+version = 1
+kind = "transition"
+category = "Liquid"
+order = 220
+description = "The incoming shot rises like liquid filling a glass."
+
+[[param]]
+key = "waves"
+label = "Waves"
+min = 0
+max = 100
+default = 50
+step = 1
+unit = "%"
+
+[[param]]
+key = "refraction"
+label = "Refraction"
+min = 0
+max = 100
+default = 40
+step = 1
+unit = "%"
+
+[[param]]
+key = "bubbles"
+label = "Bubbles"
+min = 0
+max = 100
+default = 55
+step = 1
+unit = "%"
+
+[transition]
+entry = "effect.wgsl"
+xfade = "wipeup"
+fallback = "cross-fade"
+
+[card]
+progress = 0.5

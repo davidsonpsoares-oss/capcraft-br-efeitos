@@ -1,0 +1,49 @@
+format = 2
+
+# Written for CapCraft BR (AGPL-3.0-or-later).
+
+[effect]
+id = "nuvem.ex-submerso"
+name = "Underwater"
+version = 1
+kind = "effect"
+category = "Extra"
+order = 70
+intensity = "amount"
+description = "The picture seen under water: slow waves, dancing light, shafts from above and bubbles."
+
+[[param]]
+key = "amount"
+label = "Amount"
+type = "int"
+min = 0
+max = 100
+default = 80
+step = 1
+unit = "%"
+
+[[param]]
+key = "waves"
+label = "Waves"
+type = "int"
+min = 0
+max = 100
+default = 50
+step = 1
+unit = "%"
+
+[[param]]
+key = "bubbles"
+label = "Bubbles"
+type = "int"
+min = 0
+max = 100
+default = 55
+step = 1
+unit = "%"
+
+[wgsl]
+entry = "effect.wgsl"
+
+[card]
+moment = 1.2

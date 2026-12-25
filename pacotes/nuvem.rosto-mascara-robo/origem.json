@@ -1,0 +1,18 @@
+{
+ "name": "Máscara de robô",
+ "group": "face",
+ "order": 50,
+ "needs": [
+  "face"
+ ],
+ "author": "CapCraft BR",
+ "license": "AGPL-3.0-or-later",
+ "source": "original",
+ "notice": "Copyright (C) 2026 CapCraft BR",
+ "minApp": 1700,
+ "tags": [
+  "robô",
+  "máscara",
+  "neon"
+ ]
+}

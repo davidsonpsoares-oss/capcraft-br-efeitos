@@ -1,0 +1,59 @@
+format = 2
+
+# Written for CapCraft BR (AGPL-3.0-or-later).
+
+[effect]
+id = "nuvem.ex-chuva-eletrica"
+name = "Electric Storm"
+version = 1
+kind = "effect"
+category = "Extra"
+order = 90
+intensity = "amount"
+description = "Bolts of lightning crack down the picture, flashing it blue through slanting rain."
+
+[[param]]
+key = "amount"
+label = "Amount"
+type = "int"
+min = 0
+max = 100
+default = 90
+step = 1
+unit = "%"
+
+[[param]]
+key = "bolts"
+label = "Bolts"
+type = "int"
+min = 0
+max = 100
+default = 60
+step = 1
+unit = "%"
+
+[[param]]
+key = "rain"
+label = "Rain"
+type = "int"
+min = 0
+max = 100
+default = 50
+step = 1
+unit = "%"
+
+[[param]]
+key = "hue"
+label = "Color"
+type = "int"
+min = 0
+max = 100
+default = 55
+step = 1
+unit = "%"
+
+[wgsl]
+entry = "effect.wgsl"
+
+[card]
+moment = 1.2
