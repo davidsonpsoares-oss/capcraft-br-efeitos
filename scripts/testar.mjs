@@ -1,11 +1,11 @@
 // Testes rápidos da validação, em pastas temporárias. Não usa rede.
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { anexoValido, montarCatalogo } from "../convex/modelo.ts";
+import { anexoValido, etagDoCatalogo, montarCatalogo } from "../convex/modelo.ts";
 import { Recusado, conferirVersao, lerPacote } from "./pacote.mjs";
 
 const ID = "nuvem.exemplo-bom";
@@ -158,6 +158,58 @@ test("ordem do catálogo: grupo, order, id", (t) => {
   const e = (id, group, order) => ({ ...efeito, id, group, order });
   const c = montarCatalogo(3, [e("d", "extra", 1), e("c", "face", 2), e("b", "face", 1), e("a", "face", 2)]);
   assert.deepEqual(c.effects.map((x) => x.id), ["b", "a", "c", "d"]);
+});
+
+test("ETag do catálogo", () => {
+  assert.match(etagDoCatalogo(7), /^"fx-[\d.]+-7"$/);
+  assert.notEqual(etagDoCatalogo(7), etagDoCatalogo(8));
+});
+
+/** Os argumentos de cada chamada de `nome` no WGSL, com a linha. */
+function chamadas(fonte, nome) {
+  const texto = fonte.replace(/\/\/.*|\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " "));
+  return [...texto.matchAll(new RegExp(`\\b${nome}\\s*\\(`, "g"))].map((m) => {
+    const args = [""];
+    let fundo = 0;
+    for (let i = m.index + m[0].length; i < texto.length; i++) {
+      const c = texto[i];
+      if (c === ")" && fundo === 0) break;
+      if ("([{".includes(c)) fundo++;
+      if (")]}".includes(c)) fundo--;
+      if (c === "," && fundo === 0) args.push("");
+      else args[args.length - 1] += c;
+    }
+    return { linha: texto.slice(0, m.index).split("\n").length, args: args.map((a) => a.trim()) };
+  });
+}
+
+/** O que o WGSL deixa indefinido e cada GPU resolve a seu modo. */
+function indefinidos(fonte) {
+  const numero = (s) => (/^-?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?[fh]?$/i.test(s) ? parseFloat(s) : NaN);
+  return [
+    ...chamadas(fonte, "smoothstep")
+      .filter(({ args }) => numero(args[0]) >= numero(args[1]))
+      .map(({ linha, args }) => `linha ${linha}: smoothstep(${args[0]}, ${args[1]}, ...) tem as bordas invertidas; use 1.0 - smoothstep(menor, maior, x)`),
+    ...chamadas(fonte, "pow")
+      .filter(({ args }) => numero(args[1]) === 2)
+      .map(({ linha }) => `linha ${linha}: pow(x, 2.0) é indefinido com x negativo; multiplique x por x`),
+  ];
+}
+
+test("WGSL indefinido: acha as duas formas", () => {
+  assert.equal(indefinidos("let a = smoothstep(0.5, 0.1, f(x, y));").length, 1);
+  assert.equal(indefinidos("smoothstep(0.1, 0.1, x)\nsmoothstep(0.0, -0.2, x)").length, 2);
+  assert.equal(indefinidos("exp(-pow((x - 0.2) * max(a, b), 2.0))").length, 1);
+  assert.equal(indefinidos("max(smoothstep(\n  1.0,\n  0.0,\n  pow(x, 2)), 0.0)").length, 2);
+  assert.deepEqual(indefinidos("// pow(x, 2.0)\nsmoothstep(-0.2, 0.1, x) + pow(x, 2.2) + smoothstep(a, b, x)"), []);
+});
+
+test("WGSL dos pacotes: nada indefinido", () => {
+  const raiz = fileURLToPath(new URL("../pacotes", import.meta.url));
+  const achados = readdirSync(raiz).flatMap((id) =>
+    indefinidos(readFileSync(join(raiz, id, "effect.wgsl"), "utf8")).map((a) => `${id}, ${a}`),
+  );
+  assert.deepEqual(achados, []);
 });
 
 test("os pacotes deste repositório", () => {

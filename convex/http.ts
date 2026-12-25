@@ -2,10 +2,8 @@ import { httpRouter } from "convex/server";
 import { internal } from "./_generated/api";
 import { httpAction } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
-import { anexoValido, montarCatalogo, tipoDoAnexo } from "./modelo";
+import { anexoValido, etagDoCatalogo, montarCatalogo, tipoDoAnexo } from "./modelo";
 import type { Catalogo } from "./modelo";
-
-const etag = (revision: number) => `"fx-${revision}"`;
 
 const http = httpRouter();
 
@@ -15,7 +13,7 @@ http.route({
   handler: httpAction(async (ctx, request) => {
     const cabecalhos = (revision: number) => ({
       "Cache-Control": "public, max-age=300",
-      ETag: etag(revision),
+      ETag: etagDoCatalogo(revision),
     });
 
     const pedido = request.headers.get("If-None-Match");
@@ -23,7 +21,7 @@ http.route({
       const revision: number = await ctx.runQuery(internal.catalogo.revisao, {});
       // O servidor da frente acrescenta "-gzip" ao ETag quando comprime.
       const aceitos = pedido.split(",").map((t) => t.trim().replace(/^W\//, "").replace(/-gzip"$/, '"'));
-      if (aceitos.includes("*") || aceitos.includes(etag(revision)))
+      if (aceitos.includes("*") || aceitos.includes(etagDoCatalogo(revision)))
         return new Response(null, { status: 304, headers: cabecalhos(revision) });
     }
 

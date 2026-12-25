@@ -3,6 +3,17 @@
 
 export const REVISAO_DO_FORMATO = 1;
 
+/**
+ * Entra no ETag de GET /catalog. Suba quando formatar, comparar ou montarCatalogo
+ * passarem a devolver outro texto para os mesmos efeitos: sem isso, quem tem a
+ * lista antiga recebe 304 até a próxima publicação.
+ */
+export const REVISAO_DA_MONTAGEM = 1;
+
+export function etagDoCatalogo(revision: number): string {
+  return `"fx-${REVISAO_DO_FORMATO}.${REVISAO_DA_MONTAGEM}-${revision}"`;
+}
+
 /** Na ordem em que os grupos aparecem no catálogo. */
 export const GRUPOS = ["face", "body", "hands", "phone", "transition", "extra"] as const;
 export const TIPOS = ["effect", "filter", "transition", "generator"] as const;

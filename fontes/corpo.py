@@ -99,7 +99,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     let lot = vec2<f32>(chance(cell, 21u), chance(cell, 22u)) * 0.6 + 0.2;
     let off = fract(g) - lot;
     let grain = 0.05 + 0.09 * chance(cell, 23u);
-    let spark = exp(-dot(off, off) / (grain * grain)) * step(0.72, chance(cell, 24u)) * smoothstep(reach * 2.5, reach * 0.8, out) * smoothstep(0.0, 0.01, edge);
+    let spark = exp(-dot(off, off) / (grain * grain)) * step(0.72, chance(cell, 24u)) * (1.0 - smoothstep(reach * 0.8, reach * 2.5, out)) * smoothstep(0.0, 0.01, edge);
     let colour = hued(params.hue);
     let white = mix(colour, vec3<f32>(1.0), 0.65);
     let clear = 1.0 - body_at(uv);
@@ -107,11 +107,16 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     light += white * near * web * web * 1.3 * clear;
     light += white * rim * 1.5 + colour * inner * 0.35;
     light += white * spark * 1.7 * clear;
-    return lit(c, light * k * smoothstep(reach * 2.6, reach * 1.4, edge), 0.0);
+    return lit(c, light * k * (1.0 - smoothstep(reach * 1.4, reach * 2.6, edge)), 0.0);
 }
 ''', ["energia", "aura", "poder", "brilho"], "Threads of light rise off the whole body.", tamanho=(50, 200))
 
 item("corpo", "circulo-magico", "Círculo mágico", 30, 42, '''
+/// `x` times itself: pow() is undefined below nought.
+fn sq(x: f32) -> f32 {
+    return x * x;
+}
+
 /// How near `p` is to the stroke from `a` to `b`, `thin` wide, 0..1.
 fn stroke(p: vec2<f32>, a: vec2<f32>, b: vec2<f32>, thin: f32) -> f32 {
     let ab = b - a;
@@ -172,11 +177,11 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     gold += star(p, 0.72, 8, 3, -t * 0.16, thin * 0.9) * 0.75;
     let cross = min(abs(p.x), abs(p.y));
     let arm = max(abs(p.x), abs(p.y));
-    gold += exp(-pow(cross / (thin * 1.1), 2.0)) * smoothstep(1.14, 1.02, arm) * 0.8;
+    gold += exp(-sq(cross / (thin * 1.1))) * (1.0 - smoothstep(1.02, 1.14, arm)) * 0.8;
     // four points of light where it meets the ring
     let tip = vec2<f32>(cross, arm - 0.96);
     let gem = abs(tip.x) * 2.4 + abs(tip.y);
-    gold += smoothstep(0.085, 0.05, gem) * 1.6 + 0.012 / (gem * gem + 0.012) * 0.4;
+    gold += (1.0 - smoothstep(0.05, 0.085, gem)) * 1.6 + 0.012 / (gem * gem + 0.012) * 0.4;
     // cold rings round it, torn by the air
     let wave = drifted(vec2<f32>(angle * 1.9 + sin(angle), t * 0.8), 31u) - 0.5;
     var cold = ring(r, 1.09, thin * 1.4) + ring(r, 0.58, thin * 0.9) * 0.6;
@@ -191,8 +196,8 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     light *= clear;
     // and its light on the person's edge
     let edge = person_edge(uv);
-    light += mix(blue, warm, 0.45) * exp(-abs(edge) / 0.006) * 0.55 * smoothstep(1.25, 0.9, r);
-    let dim = clear * smoothstep(1.2, 0.8, r) * 0.38;
+    light += mix(blue, warm, 0.45) * exp(-abs(edge) / 0.006) * 0.55 * (1.0 - smoothstep(0.9, 1.25, r));
+    let dim = clear * (1.0 - smoothstep(0.8, 1.2, r)) * 0.38;
     return lit(vec4<f32>(c.rgb * (1.0 - dim * k), c.a), light * k, 0.0);
 }
 ''', ["magia", "círculo", "runas", "feitiço"], "A wheel of signs turns behind the person.", tamanho=(60, 160), forca=95)
@@ -233,6 +238,11 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
 ''', ["clones", "cópias", "multiplicar"], "Copies of the person stand behind them.", tamanho=(50, 200), forca=100)
 
 item("corpo", "escudo", "Escudo de energia", 50, 184, '''
+/// `x` times itself: pow() is undefined below nought.
+fn sq(x: f32) -> f32 {
+    return x * x;
+}
+
 /// How far `p` is from the edge of its six-sided cell, 0 at the edge, .5 in
 /// the middle, and the cell (yz).
 fn comb(p: vec2<f32>) -> vec3<f32> {
@@ -261,7 +271,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     // the cells lie on the ball, wider in the middle
     let on_ball = p * (asin(min(r, 1.0)) / max(r, 1e-3));
     let cell = comb(on_ball * 5.2 + vec2<f32>(t * 0.10, 0.0));
-    let line = exp(-pow(cell.x / 0.022, 2.0)) + 0.25 * exp(-cell.x / 0.07);
+    let line = exp(-sq(cell.x / 0.022)) + 0.25 * exp(-cell.x / 0.07);
     let id = vec2<i32>(cell.yz);
     let blink = pow(0.5 + 0.5 * sin(t * (0.8 + chance(id, 41u)) + chance(id, 42u) * 6.28), 6.0);
     let rimward = pow(r, 5.0);
@@ -273,7 +283,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
         let gust = 0.35 + drifted(vec2<f32>(p.x * 2.6 - t * 2.2, f32(i) * 7.0), 47u);
         band += (0.0011 / (y * y + 0.0016) + 0.12 * exp(-abs(y) * 9.0)) * gust * inside;
     }
-    let shell = exp(-pow((r - 0.985) / 0.012, 2.0)) * 1.7 + exp(-abs(r - 0.985) * 24.0) * 0.55;
+    let shell = exp(-sq((r - 0.985) / 0.012)) * 1.7 + exp(-abs(r - 0.985) * 24.0) * 0.55;
     let shine = pow(max(dot(vec3<f32>(p, z), normalize(vec3<f32>(-0.55, -0.62, 0.55))), 0.0), 26.0);
     let colour = hued(params.hue);
     let white = mix(colour, vec3<f32>(1.0), 0.6);
@@ -288,6 +298,11 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
 ''', ["escudo", "bolha", "proteção"], "A ball of light closes round the person.", tamanho=(60, 160))
 
 item("corpo", "explosao-velocidade", "Explosão de velocidade", 60, 184, '''
+/// `x` times itself: pow() is undefined below nought.
+fn sq(x: f32) -> f32 {
+    return x * x;
+}
+
 fn effect(uv: vec2<f32>) -> vec4<f32> {
     let c = sample(uv);
     let k = params.amount / 100.0;
@@ -320,7 +335,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
         if (u < 0.0 || u > 1.0) { continue; }
         let side = (fract(a) - 0.5) * 6.28318 / n * r;
         let thin = 0.011 * sin(u * 3.14159) * (0.5 + chance(lot, 75u));
-        let line = exp(-pow(side / max(thin, 1e-4), 2.0)) * (1.0 - life) * (0.55 + 0.45 * along);
+        let line = exp(-sq(side / max(thin, 1e-4))) * (1.0 - life) * (0.55 + 0.45 * along);
         streak += line * 1.5;
         hot += line * line;
     }
@@ -329,13 +344,13 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     let far = length(q * vec2<f32>(0.85, 1.0));
     let blown = p * 2.7 - back * t * 3.0;
     let dust = smoke(blown, t * 0.9, 81u);
-    let body = smoothstep(1.5, 0.15, far + (dust - 0.5) * 1.5);
+    let body = 1.0 - smoothstep(0.15, 1.5, far + (dust - 0.5) * 1.5);
     let fine = threads(p * 3.6 - back * t * 3.2, t * 0.9, 91u);
     // drops thrown out
     let g = p * 13.0 - normalize(p + vec2<f32>(1e-3)) * t * 7.0;
     let cell = vec2<i32>(floor(g));
     let off = fract(g) - vec2<f32>(chance(cell, 95u), chance(cell, 96u)) * 0.6 - 0.2;
-    let drop = exp(-dot(off, off) * 90.0) * step(0.8, chance(cell, 97u)) * smoothstep(1.7, 0.5, r);
+    let drop = exp(-dot(off, off) * 90.0) * step(0.8, chance(cell, 97u)) * (1.0 - smoothstep(0.5, 1.7, r));
     let colour = hued(params.hue);
     let white = mix(colour, vec3<f32>(1.0), 0.7);
     let clear = 1.0 - body_at(uv);
@@ -355,7 +370,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     let t = frame.time;
     let pace = abs(params.drift.x);
     // left behind: the other way from where they go, to the right at rest
-    let side = select(1.0, -sign(params.drift.x), pace > 0.06);
+    let side = 1.0 - 2.0 * smoothstep(0.02, 0.12, params.drift.x);
     let long = clamp(params.figure.z * 0.42 + 0.03 + pace * 0.12, 0.05, 0.26) * params.size / 100.0;
     let colour = hued(params.hue);
     let white = mix(colour, vec3<f32>(1.0), 0.5);
@@ -395,6 +410,11 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
 ''', ["fantasma", "rastro", "espírito"], "A pale double trails after the person.", tamanho=(40, 200), forca=95)
 
 item("corpo", "portal", "Portal", 80, 184, '''
+/// `x` times itself: pow() is undefined below nought.
+fn sq(x: f32) -> f32 {
+    return x * x;
+}
+
 fn effect(uv: vec2<f32>) -> vec4<f32> {
     let c = sample(uv);
     let k = params.amount / 100.0;
@@ -420,7 +440,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     // the ring, its edge never still
     let shake = (drifted(vec2<f32>(angle * 3.0 + sin(angle * 2.0), t * 3.0), 121u) - 0.5) * 0.03;
     let d = abs(r - 0.985 + shake);
-    light += white * (exp(-pow(d / 0.018, 2.0)) * 2.4 + exp(-d / 0.05) * 0.65);
+    light += white * (exp(-sq(d / 0.018)) * 2.4 + exp(-d / 0.05) * 0.65);
     light += colour * exp(-d / 0.17) * 0.42;
     // fog and flares outside
     let fog = smoke(p * 1.7 + vec2<f32>(t * 0.15, 0.0), t * 0.25, 131u);
@@ -431,18 +451,23 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     let below = p.y - 1.0;
     if (below > -0.02) {
         let ripple = drifted(vec2<f32>(p.x * 6.0, below * 26.0 - t * 1.2), 151u);
-        let wideness = exp(-pow(p.x / (0.75 + below * 0.4), 2.0));
+        let wideness = exp(-sq(p.x / (0.75 + below * 0.4)));
         light += colour * wideness * exp(-below * 3.4) * (0.2 + ripple * ripple * 1.5) * 0.9 * smoothstep(-0.02, 0.03, below);
     }
     light *= clear;
     let edge = person_edge(uv);
-    light += white * exp(-max(edge, 0.0) / 0.004) * exp(min(edge, 0.0) / 0.005) * 0.6 * smoothstep(1.15, 0.9, r);
+    light += white * exp(-max(edge, 0.0) / 0.004) * exp(min(edge, 0.0) / 0.005) * 0.6 * (1.0 - smoothstep(0.9, 1.15, r));
     let hides = inside * clear * 0.86 * k;
     return lit(c, light * k, hides);
 }
 ''', ["portal", "passagem", "dimensão"], "A ring opens on another place behind the person.", tamanho=(60, 160), forca=95)
 
 item("corpo", "asas-anjo", "Asas de anjo", 20, 184, '''
+/// `x` times itself: pow() is undefined below nought.
+fn sq(x: f32) -> f32 {
+    return x * x;
+}
+
 /// The wing of the drawing at `at` (a drawing 1254 wide), folded in by
 /// `fold` about where it leaves the back.
 fn wing(at: vec2<f32>, fold: f32, wide: f32) -> vec4<f32> {
@@ -454,7 +479,7 @@ fn wing(at: vec2<f32>, fold: f32, wide: f32) -> vec4<f32> {
     // between the two, the last of the feathers; the glow fades out before
     // the drawing ends
     let ends = select(1.0, smoothstep(0.0, 0.16, uv.x), wide < 20.0);
-    return picture(vec2<f32>(min(uv.x, 0.985), uv.y), wide) * ends * smoothstep(1.13, 1.02, uv.x);
+    return picture(vec2<f32>(min(uv.x, 0.985), uv.y), wide) * ends * (1.0 - smoothstep(1.02, 1.13, uv.x));
 }
 
 fn effect(uv: vec2<f32>) -> vec4<f32> {
@@ -488,7 +513,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
         // an even band, however flat the ring lies
         let slope = length(e / vec2<f32>(0.66, 0.15)) / max(r, 1e-3);
         let off = abs(r - 1.0) / max(slope, 1e-3);
-        light += (white * exp(-pow(off / 0.022, 2.0)) * 2.2 + colour * (exp(-off / 0.045) * 0.55 + exp(-off / 0.16) * 0.22)) * params.head.w;
+        light += (white * exp(-sq(off / 0.022)) * 2.2 + colour * (exp(-off / 0.045) * 0.55 + exp(-off / 0.16) * 0.22)) * params.head.w;
     }
     let edge = person_edge(uv);
     light += white * exp(-max(edge, 0.0) / 0.005) * exp(min(edge, 0.0) / 0.004) * 0.35 * glow;
@@ -497,6 +522,11 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
 ''', ["anjo", "asas", "auréola", "céu"], "White wings open behind the shoulders, a halo over the head.", ("person", "body"), (50, 170), 100, SO_ASAS)
 
 item("maos", "esferas", "Esferas de energia", 10, 184, '''
+/// `x` times itself: pow() is undefined below nought.
+fn sq(x: f32) -> f32 {
+    return x * x;
+}
+
 fn effect(uv: vec2<f32>) -> vec4<f32> {
     let c = sample(uv);
     let k = params.amount / 100.0;
@@ -522,7 +552,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
         let cloud = drifted(s * 3.1 - t, 171u);
         let core = exp(-r * r * 5.5) * (0.8 + 0.2 * sin(t * 9.0));
         var one = colour * ball * (0.18 + cloud * 0.35 + pow(r, 5.0) * 0.9) + white * ball * (web * 1.1 + core * 1.7);
-        one += white * exp(-pow((r - 0.985) / 0.045, 2.0)) * 1.3;
+        one += white * exp(-sq((r - 0.985) / 0.045)) * 1.3;
         one += colour * exp(-max(r - 1.0, 0.0) * 2.1) * (1.0 - ball) * 0.5;
         // streaks of light that go round it
         for (var n = 0; n < 3; n++) {
@@ -532,11 +562,11 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
             let a = atan2(q.y, q.x) + t * (2.6 - f * 0.5);
             let tail = fract(a / 6.28318);
             let off = abs(length(q) - 1.0);
-            one += white * exp(-pow(off / 0.045, 2.0)) * tail * tail * 1.15;
+            one += white * exp(-sq(off / 0.045)) * tail * tail * 1.15;
         }
         // threads of it rising
         let rise = threads(vec2<f32>(p.x * 1.6, p.y * 0.8 - t * 1.2), t * 0.5, 181u);
-        one += colour * rise * smoothstep(0.4, 1.2, p.y) * smoothstep(3.0, 1.0, p.y) * exp(-p.x * p.x * 1.1) * 0.7;
+        one += colour * rise * smoothstep(0.4, 1.2, p.y) * (1.0 - smoothstep(1.0, 3.0, p.y)) * exp(-p.x * p.x * 1.1) * 0.7;
         light += one * hand.w;
         hides = max(hides, ball * 0.5 * hand.w);
     }
@@ -591,7 +621,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
             let reach = 6.4 - abs(f - 3.0) * 1.2;
             glow += bolt(at, angle, reach, u32(n) * 7u + u32(i) * 60u + 3u) * hand.w;
         }
-        let flick = 0.7 + 0.5 * drifted(vec2<f32>(frame.time * 15.0, f32(i) * 5.0), 9u);
+        let flick = 0.85 + 0.2 * drifted(vec2<f32>(frame.time * 6.0, f32(i) * 5.0), 9u);
         glow += (exp(-dot(at, at) / 2.4) * 0.55 + exp(-dot(at, at) / 14.0) * 0.22) * flick * hand.w;
     }
     let colour = hued(params.hue);
@@ -602,6 +632,11 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
 ''', ["raio", "eletricidade", "mãos"], "Lightning crackles round both hands.", ("body",), (50, 250), 95, MAOS)
 
 
+# a publicada; sobe quando o desenho muda (sem linha aqui: 1)
+VERSOES = {"corpo-asas-anjo": 2, "corpo-aura-energia": 2, "corpo-circulo-magico": 2, "corpo-escudo": 2,
+           "corpo-explosao-velocidade": 2, "corpo-fantasma": 2, "corpo-portal": 2, "maos-esferas": 2, "maos-raios-maos": 2}
+
+
 def toml(id, titulo, ordem, tom, descricao, needs, tamanho, forca, desenho):
     partes = [f'''format = 2
 
@@ -610,7 +645,7 @@ def toml(id, titulo, ordem, tom, descricao, needs, tamanho, forca, desenho):
 [effect]
 id = "{id}"
 name = "{titulo}"
-version = 1
+version = {VERSOES.get(id.removeprefix("nuvem."), 1)}
 kind = "effect"
 category = "Body"
 order = {ordem}

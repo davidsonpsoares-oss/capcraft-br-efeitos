@@ -83,16 +83,20 @@ export const registrar = internalMutation({
   },
 });
 
-/** Apaga o que nenhum efeito cita e envios abandonados há mais de uma hora. */
+/**
+ * Apaga o que nenhum efeito cita e envios abandonados, ambos com mais de uma hora:
+ * antes disso, podem ser de outra publicação que ainda não terminou.
+ */
 export const limpar = internalMutation({
   args: {},
   handler: async (ctx) => {
+    const limite = Date.now() - UMA_HORA;
     let apagados = 0;
     let total = 0;
     const registrados = new Set<string>();
     for (const g of await ctx.db.query("stored").collect()) {
       registrados.add(g.storageId);
-      if (await emUso(ctx, g.asset)) {
+      if (g._creationTime >= limite || (await emUso(ctx, g.asset))) {
         total += g.bytes;
         continue;
       }
@@ -100,7 +104,6 @@ export const limpar = internalMutation({
       await ctx.db.delete("stored", g._id);
       apagados++;
     }
-    const limite = Date.now() - UMA_HORA;
     for (const f of await ctx.db.system.query("_storage").collect()) {
       if (registrados.has(f._id)) continue;
       if (f._creationTime < limite) {

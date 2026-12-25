@@ -161,26 +161,34 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
 ''', ["fogo", "olhos", "chamas"], "Flames blown out of both eyes.", (50, 200))
 
 item("olhos-eletricos", "Olhos elétricos", 20, 186, '''
+/// A lot drawn at every beat, `over` of the way to the next one's.
+fn between_beats(beat: f32, over: f32, row: i32, salt: u32) -> f32 {
+    let i = i32(beat);
+    return mix(chance(vec2<i32>(i, row), salt), chance(vec2<i32>(i + 1, row), salt), over);
+}
+
 /// The light of one bolt leaving the origin towards `way`, at `at`.
 fn bolt(at: vec2<f32>, angle: f32, reach: f32, salt: u32) -> f32 {
     let way = vec2<f32>(cos(angle), sin(angle));
     let along = dot(at, way);
     if (along < -0.2 || along > reach) { return 0.0; }
-    // it jumps to another path a dozen times a second
-    let beat = floor(frame.time * 13.0 + f32(salt) * 0.37);
-    let seed = beat * 17.3 + f32(salt) * 5.1;
+    // it finds another path six times a second, and slides over to it
+    let clock = frame.time * 6.0 + f32(salt) * 0.37;
+    let beat = floor(clock);
+    let over = smoothstep(0.35, 1.0, clock - beat);
+    let seed = beat + over;
     let far = along / reach;
     let bend = (drifted(vec2<f32>(along * 0.9, seed), salt) - 0.5) * 2.2
         + (drifted(vec2<f32>(along * 2.7, seed), salt + 1u) - 0.5) * 1.0
         + (drifted(vec2<f32>(along * 7.0, seed), salt + 2u) - 0.5) * 0.4;
     let off = abs(dot(at, vec2<f32>(-way.y, way.x)) - bend * smoothstep(0.0, 1.6, along));
     // a twig off it
-    let part = 0.3 + 0.4 * chance(vec2<i32>(i32(beat), 3), salt);
-    let lean = select(-1.0, 1.0, chance(vec2<i32>(i32(beat), 4), salt) > 0.5);
+    let part = 0.3 + 0.4 * between_beats(beat, over, 3, salt);
+    let lean = 2.0 * smoothstep(0.4, 0.6, between_beats(beat, over, 4, salt)) - 1.0;
     let twig = abs(off - lean * max(far - part, 0.0) * reach * 0.55 - bend * 0.12);
     let thin = 0.05 * (1.0 - far * 0.75);
     let line = thin / (off + thin * 0.55) + select(0.0, 0.55 * thin / (twig + thin * 0.6), far > part);
-    let alive = 0.35 + 0.65 * step(0.22, chance(vec2<i32>(i32(beat), 5), salt));
+    let alive = 0.75 + 0.25 * between_beats(beat, over, 5, salt);
     return line * line * (1.0 - smoothstep(0.55, 1.0, far)) * alive;
 }
 
@@ -200,7 +208,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
             let reach = 11.5 - abs(f32(n) - 2.0) * 2.4;
             glow += bolt(at, angle, reach, u32(n) * 7u + u32(i) * 50u + 3u) * eye.w;
         }
-        let flick = 0.8 + 0.35 * drifted(vec2<f32>(frame.time * 17.0, f32(i) * 5.0), 9u);
+        let flick = 0.9 + 0.15 * drifted(vec2<f32>(frame.time * 6.0, f32(i) * 5.0), 9u);
         let iris = dot(at / vec2<f32>(1.0, 0.45), at / vec2<f32>(1.0, 0.45));
         white += exp(-iris * 1.4) * flick * eye.w;
         let star = 0.05 / (abs(at.y) + 0.05) * max(1.0 - abs(at.x) / 4.0, 0.0);
@@ -215,6 +223,11 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
 ''', ["raio", "eletricidade", "olhos"], "Lightning jumps out of both eyes.", (50, 200))
 
 item("laser", "Laser nos olhos", 30, 0, '''
+/// `x` times itself: pow() is undefined below nought.
+fn sq(x: f32) -> f32 {
+    return x * x;
+}
+
 fn effect(uv: vec2<f32>) -> vec4<f32> {
     let c = sample(uv);
     var beam = 0.0;
@@ -236,8 +249,8 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
         let wide = (0.12 + far * 0.022) * (0.92 + 0.16 * drifted(vec2<f32>(far * 1.6 - t * 38.0, 2.0), 3u));
         let start = smoothstep(-0.12, 0.35, along);
         let hum = 0.9 + 0.1 * sin(t * 61.0) + 0.14 * (drifted(vec2<f32>(far * 0.7 - t * 22.0, t * 3.0), 5u) - 0.5);
-        beam += (exp(-pow(off / (wide * 1.55), 2.0)) * 1.5 + 0.5 * exp(-off / (wide * 3.6))) * start * hum * eye.w;
-        white += exp(-pow(off / (wide * 0.62), 2.0)) * start * eye.w;
+        beam += (exp(-sq(off / (wide * 1.55))) * 1.5 + 0.5 * exp(-off / (wide * 3.6))) * start * hum * eye.w;
+        white += exp(-sq(off / (wide * 0.62))) * start * eye.w;
         // where it leaves the eye
         let ring = length(at);
         let ray = max(0.03 / (abs(at.y) + 0.03) * exp(-abs(at.x) * 0.8), 0.03 / (abs(at.x) + 0.03) * exp(-abs(at.y) * 1.6));
@@ -252,6 +265,11 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
 ''', ["laser", "olhos", "herói"], "A beam out of each eye.", (50, 220), 95)
 
 item("boca-dragao", "Boca de dragão", 40, 18, FOGO + '''
+/// `x` times itself: pow() is undefined below nought.
+fn sq(x: f32) -> f32 {
+    return x * x;
+}
+
 fn effect(uv: vec2<f32>) -> vec4<f32> {
     let c = sample(uv);
     // to the side the face looks at; swung through below when it changes
@@ -268,7 +286,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     var hides = 0.0;
     if (along > -3.0 && along < tall * 1.5 && abs(off) < tall) {
         // hot air bends it upwards
-        let rise = select(1.0, -1.0, left > 0.5) * pow(max(along, 0.0) / tall, 2.0) * tall * 0.3;
+        let rise = select(1.0, -1.0, left > 0.5) * sq(max(along, 0.0) / tall) * tall * 0.3;
         off -= rise;
         let narrow = mix(0.55, 1.0, smoothstep(0.0, 4.0, along));
         let one = blaze(vec2<f32>(off / narrow, along), tall, 1.15, 1.35, 71u);
@@ -361,6 +379,11 @@ item("capacete", "Capacete futurista", 60, 183, mascara(1.22, 462, 328, 1.25, QU
      ["capacete", "visor", "futuro"], "A helmet with a glowing visor that turns with the head.", (70, 150), 100)
 
 item("olhos-gigantes", "Olhos gigantes", 70, 180, '''
+/// `x` times itself: pow() is undefined below nought.
+fn sq(x: f32) -> f32 {
+    return x * x;
+}
+
 fn effect(uv: vec2<f32>) -> vec4<f32> {
     // the top of the head swells, as the head such eyes are in
     let grow = 0.34 * params.pose.z * min(params.amount / 80.0, 1.0);
@@ -393,7 +416,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
         let body = mix(1.25, 0.5, smoothstep(0.2, 1.0, d)) + 0.12 * sin(frame.time * 4.0);
         let shine = exp(-dot((e - vec2<f32>(0.05, 0.15)) / vec2<f32>(0.05, 0.09), (e - vec2<f32>(0.05, 0.15)) / vec2<f32>(0.05, 0.09)));
         light += (mix(colour, vec3<f32>(1.0), 0.32 * (1.0 - d * 0.6)) * body + vec3<f32>(shine)) * ball * eye.w;
-        let rim = exp(-pow((d - 1.02) / 0.05, 2.0));
+        let rim = exp(-sq((d - 1.02) / 0.05));
         light += colour * (rim * 0.5 + 0.55 * exp(-max(d - 1.0, 0.0) * 3.2) * (1.0 - ball)) * eye.w;
         hides = max(hides, ball * eye.w);
     }
@@ -403,6 +426,11 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
 ''', ["alienígena", "olhos", "brilho"], "Huge glowing eyes on a swollen head.", (50, 170), 95)
 
 item("caricatura", "Cabeção", 80, 180, '''
+/// `x` times itself: pow() is undefined below nought.
+fn sq(x: f32) -> f32 {
+    return x * x;
+}
+
 fn effect(uv: vec2<f32>) -> vec4<f32> {
     let k = params.amount / 100.0 * params.pose.z;
     // the head grows from the neck up: the chin stays where it is
@@ -419,7 +447,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     let read = put_back(at * vec2<f32>(shrink, shrink) + chin, between());
     let c = sample(read);
     // a thin light round it, as on its card
-    let rim = exp(-pow((r - 1.12) / 0.1, 2.0)) * neck * 0.10 * k;
+    let rim = exp(-sq((r - 1.12) / 0.1)) * neck * 0.10 * k;
     return lit(c, hued(params.hue) * rim * c.a, 0.0);
 }
 ''', ["cabeça grande", "engraçado"], "The head grows, the body stays.", (20, 160), 85)
@@ -478,6 +506,10 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
 ''', ["desenho", "cartoon", "quadrinho"], "The face drawn in flat paint and ink.", (70, 150), 100)
 
 
+# a publicada; sobe quando o desenho muda (sem linha aqui: 1)
+VERSOES = {"olhos-eletricos": 2, "laser": 2, "boca-dragao": 2, "olhos-gigantes": 2, "caricatura": 2}
+
+
 def toml(nome, titulo, ordem, tom, descricao, tamanho, forca, desenho):
     menor, maior = tamanho
     partes = [f'''format = 2
@@ -487,7 +519,7 @@ def toml(nome, titulo, ordem, tom, descricao, tamanho, forca, desenho):
 [effect]
 id = "nuvem.rosto-{nome}"
 name = "{titulo}"
-version = 1
+version = {VERSOES.get(nome, 1)}
 kind = "effect"
 category = "Face"
 order = {ordem}
