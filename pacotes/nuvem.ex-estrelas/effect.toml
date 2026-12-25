@@ -5,7 +5,7 @@ format = 2
 [effect]
 id = "nuvem.ex-estrelas"
 name = "Star Glints"
-version = 1
+version = 2
 kind = "effect"
 category = "Extra"
 order = 120

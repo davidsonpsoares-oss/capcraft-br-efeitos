@@ -1,5 +1,15 @@
 struct Params { blur: f32, depth: f32 }
 
+/// A colour carrying its own cover, to be summed.
+fn weighed(c: vec4<f32>) -> vec4<f32> {
+    return vec4<f32>(c.rgb * c.a, c.a);
+}
+
+/// The mean of `n` colours summed that way.
+fn settled(sum: vec4<f32>, n: f32) -> vec4<f32> {
+    return vec4<f32>(sum.rgb / max(sum.a, 1e-5), sum.a / n);
+}
+
 // Unlock: the outgoing shot frosts over as a lock screen, a padlock springs
 // open on it, and the sheet of glass is flicked up off the incoming shot,
 // which comes forward from behind.
@@ -84,9 +94,9 @@ fn transition(uv: vec2<f32>, progress: f32) -> vec4<f32> {
         let at = (uv - vec2<f32>(0.5)) * (1.0 - 0.28 * deep) + vec2<f32>(0.5);
         let soft = deep * 0.03;
         for (var i = 0; i < 12; i++) {
-            under += to_at(clamp(at + tap(i, 12, turn) * soft / vec2<f32>(a, 1.0), vec2<f32>(0.0), vec2<f32>(1.0)));
+            under += weighed(to_at(clamp(at + tap(i, 12, turn) * soft / vec2<f32>(a, 1.0), vec2<f32>(0.0), vec2<f32>(1.0))));
         }
-        under = under / 12.0;
+        under = settled(under, 12.0);
         let shade = 0.65 * exp(-max(d, 0.0) * 9.0) * (1.0 - ramp(0.7, 1.0, flick));
         under = vec4<f32>(under.rgb * (1.0 - 0.55 * deep) * (1.0 - shade), under.a);
     }
@@ -99,13 +109,15 @@ fn transition(uv: vec2<f32>, progress: f32) -> vec4<f32> {
     var c = vec4<f32>(0.0);
     let reach = frost * params.blur / 100.0 * 0.075;
     // Near its foot the sheet is a thick lens, and bends what is behind.
-    let lip = smoothstep(0.05, 0.0, -d) * smoothstep(0.0, 0.1, gone);
+    let lip = (1.0 - smoothstep(0.0, 0.05, -d)) * smoothstep(0.0, 0.1, gone);
     let bent = at - vec2<f32>(0.0, 0.06 * lip * lip);
     for (var i = 0; i < 14; i++) {
-        c += from_at(clamp(bent + tap(i, 14, turn) * reach / vec2<f32>(a, 1.0), vec2<f32>(0.0), vec2<f32>(1.0)));
+        c += weighed(from_at(clamp(bent + tap(i, 14, turn) * reach / vec2<f32>(a, 1.0), vec2<f32>(0.0), vec2<f32>(1.0))));
     }
-    c = c / 14.0;
-    var g = c.rgb * mix(1.0, 0.55, frost) + vec3<f32>(0.02, 0.025, 0.035) * frost;
+    c = settled(c, 14.0);
+    // Frosted, the glass covers what is clear too, and that lends it no light.
+    let whole = mix(c.a, 1.0, frost);
+    var g = c.rgb * (c.a / max(whole, 1e-5)) * mix(1.0, 0.55, frost) + vec3<f32>(0.02, 0.025, 0.035) * frost;
     g *= 1.0 + 0.35 * frost * (0.5 - at.y);
 
     let small = min(a, 0.7);
@@ -117,7 +129,7 @@ fn transition(uv: vec2<f32>, progress: f32) -> vec4<f32> {
     // A round of clearer glass for the padlock to sit on.
     let disc = length(lock_at) - 0.95;
     g = mix(g, g * 1.25 + vec3<f32>(0.05), cover(disc, w) * shown);
-    g += vec3<f32>(0.4) * cover(abs(disc + 0.02) - 0.012, w) * shown * (0.3 + 0.7 * smoothstep(0.6, -0.9, lock_at.y));
+    g += vec3<f32>(0.4) * cover(abs(disc + 0.02) - 0.012, w) * shown * (0.3 + 0.7 * (1.0 - smoothstep(-0.9, 0.6, lock_at.y)));
     g = mix(g, vec3<f32>(0.95), padlock(lock_at * 1.25 + vec2<f32>(0.0, 0.02), up, w * 1.25) * shown);
     // The bar a thumb flicks up, and two chevrons urging it.
     let bar = rbox(vec2<f32>(q.x, at.y - 0.967), vec2<f32>(small * 0.17, 0.0036), 0.0036);
@@ -128,6 +140,6 @@ fn transition(uv: vec2<f32>, progress: f32) -> vec4<f32> {
         g = mix(g, vec3<f32>(0.95), cover(v, px * 1.5) * shown * (0.85 - 0.45 * f32(i)));
     }
     // The bright cut edge at its foot.
-    g += vec3<f32>(0.9, 0.96, 1.0) * smoothstep(0.006, 0.0, abs(d + 0.003)) * 0.75 * smoothstep(0.0, 0.05, gone);
-    return mix(under, vec4<f32>(g, mix(c.a, 1.0, frost)), on);
+    g += vec3<f32>(0.9, 0.96, 1.0) * (1.0 - smoothstep(0.0, 0.006, abs(d + 0.003))) * 0.75 * smoothstep(0.0, 0.05, gone);
+    return mix(under, vec4<f32>(g, whole), on);
 }

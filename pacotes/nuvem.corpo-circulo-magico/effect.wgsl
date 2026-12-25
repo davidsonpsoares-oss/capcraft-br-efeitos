@@ -77,6 +77,11 @@ fn smoke(p: vec2<f32>, t: f32, salt: u32) -> f32 {
     return drifted(q, salt + 1u) * 0.5 + drifted(q * 2.1 + t, salt + 2u) * 0.3 + drifted(q * 4.3 - t, salt + 3u) * 0.2;
 }
 
+/// `x` times itself: pow() is undefined below nought.
+fn sq(x: f32) -> f32 {
+    return x * x;
+}
+
 /// How near `p` is to the stroke from `a` to `b`, `thin` wide, 0..1.
 fn stroke(p: vec2<f32>, a: vec2<f32>, b: vec2<f32>, thin: f32) -> f32 {
     let ab = b - a;
@@ -137,11 +142,11 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     gold += star(p, 0.72, 8, 3, -t * 0.16, thin * 0.9) * 0.75;
     let cross = min(abs(p.x), abs(p.y));
     let arm = max(abs(p.x), abs(p.y));
-    gold += exp(-pow(cross / (thin * 1.1), 2.0)) * smoothstep(1.14, 1.02, arm) * 0.8;
+    gold += exp(-sq(cross / (thin * 1.1))) * (1.0 - smoothstep(1.02, 1.14, arm)) * 0.8;
     // four points of light where it meets the ring
     let tip = vec2<f32>(cross, arm - 0.96);
     let gem = abs(tip.x) * 2.4 + abs(tip.y);
-    gold += smoothstep(0.085, 0.05, gem) * 1.6 + 0.012 / (gem * gem + 0.012) * 0.4;
+    gold += (1.0 - smoothstep(0.05, 0.085, gem)) * 1.6 + 0.012 / (gem * gem + 0.012) * 0.4;
     // cold rings round it, torn by the air
     let wave = drifted(vec2<f32>(angle * 1.9 + sin(angle), t * 0.8), 31u) - 0.5;
     var cold = ring(r, 1.09, thin * 1.4) + ring(r, 0.58, thin * 0.9) * 0.6;
@@ -156,7 +161,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     light *= clear;
     // and its light on the person's edge
     let edge = person_edge(uv);
-    light += mix(blue, warm, 0.45) * exp(-abs(edge) / 0.006) * 0.55 * smoothstep(1.25, 0.9, r);
-    let dim = clear * smoothstep(1.2, 0.8, r) * 0.38;
+    light += mix(blue, warm, 0.45) * exp(-abs(edge) / 0.006) * 0.55 * (1.0 - smoothstep(0.9, 1.25, r));
+    let dim = clear * (1.0 - smoothstep(0.8, 1.2, r)) * 0.38;
     return lit(vec4<f32>(c.rgb * (1.0 - dim * k), c.a), light * k, 0.0);
 }

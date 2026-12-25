@@ -5,7 +5,7 @@ format = 2
 [effect]
 id = "nuvem.tr-falha-blocos"
 name = "Glitch Blocks"
-version = 1
+version = 2
 kind = "transition"
 category = "Glitch"
 order = 160

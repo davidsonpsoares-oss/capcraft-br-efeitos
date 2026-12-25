@@ -1,5 +1,15 @@
 struct Params { blur: f32, bounce: f32 }
 
+/// A colour carrying its own cover, to be summed.
+fn weighed(c: vec4<f32>) -> vec4<f32> {
+    return vec4<f32>(c.rgb * c.a, c.a);
+}
+
+/// The mean of `n` colours summed that way.
+fn settled(sum: vec4<f32>, n: f32) -> vec4<f32> {
+    return vec4<f32>(sum.rgb / max(sum.a, 1e-5), sum.a / n);
+}
+
 // App open: the outgoing shot falls back into a blurred wallpaper, a home
 // screen of plain glossy tiles rises over it, and the one in the middle opens
 // on a spring into the incoming shot.
@@ -110,9 +120,9 @@ fn transition(uv: vec2<f32>, progress: f32) -> vec4<f32> {
         let reach = home * params.blur / 100.0 * 0.11;
         let back = (uv - vec2<f32>(0.5)) * (1.0 - 0.07 * home) + vec2<f32>(0.5);
         for (var i = 0; i < 14; i++) {
-            c += from_at(clamp(back + tap(i, 14, turn) * reach / vec2<f32>(a, 1.0), vec2<f32>(0.0), vec2<f32>(1.0)));
+            c += weighed(from_at(clamp(back + tap(i, 14, turn) * reach / vec2<f32>(a, 1.0), vec2<f32>(0.0), vec2<f32>(1.0))));
         }
-        c = c / 14.0;
+        c = settled(c, 14.0);
         let dim = mix(1.0, 0.42 - 0.2 * opened, home);
         c = vec4<f32>(c.rgb * dim, c.a);
 
@@ -136,7 +146,7 @@ fn transition(uv: vec2<f32>, progress: f32) -> vec4<f32> {
             c = vec4<f32>(c.rgb * (1.0 - shadow * up), c.a);
             let down = at.y * 0.5 + 0.5;
             var body = paint(n, down);
-            body += vec3<f32>(0.35) * smoothstep(0.09, 0.0, abs(face + 0.05)) * (1.0 - down);
+            body += vec3<f32>(0.35) * (1.0 - smoothstep(0.0, 0.09, abs(face + 0.05))) * (1.0 - down);
             body = mix(body, vec3<f32>(1.0), mark(at * 1.05, floor(hash(id, 11.0) * 6.0), w) * 0.95);
             c = vec4<f32>(mix(c.rgb, body, cover(face, w) * up), mix(c.a, 1.0, cover(face, w) * up));
         }
@@ -147,7 +157,7 @@ fn transition(uv: vec2<f32>, progress: f32) -> vec4<f32> {
     if (shown > 0.0) {
         let look = max(tile_half.x / (a * 0.5), tile_half.y / 0.5) * mix(0.9, 1.0, opened);
         var pic = to_at(clamp(q / look / vec2<f32>(a, 1.0) + vec2<f32>(0.5), vec2<f32>(0.0), vec2<f32>(1.0)));
-        let gloss = smoothstep(px * 4.0, 0.0, abs(d + px * 2.0)) * 0.3 * (1.0 - ramp(0.5, 0.95, opened));
+        let gloss = (1.0 - smoothstep(0.0, px * 4.0, abs(d + px * 2.0))) * 0.3 * (1.0 - ramp(0.5, 0.95, opened));
         pic = vec4<f32>(pic.rgb + vec3<f32>(gloss), pic.a);
         c = mix(c, pic, shown);
     }

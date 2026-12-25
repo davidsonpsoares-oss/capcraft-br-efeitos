@@ -83,7 +83,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     let t = frame.time;
     let pace = abs(params.drift.x);
     // left behind: the other way from where they go, to the right at rest
-    let side = select(1.0, -sign(params.drift.x), pace > 0.06);
+    let side = 1.0 - 2.0 * smoothstep(0.02, 0.12, params.drift.x);
     let long = clamp(params.figure.z * 0.42 + 0.03 + pace * 0.12, 0.05, 0.26) * params.size / 100.0;
     let colour = hued(params.hue);
     let white = mix(colour, vec3<f32>(1.0), 0.5);

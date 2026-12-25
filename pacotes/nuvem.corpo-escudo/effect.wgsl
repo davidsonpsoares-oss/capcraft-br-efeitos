@@ -77,6 +77,11 @@ fn smoke(p: vec2<f32>, t: f32, salt: u32) -> f32 {
     return drifted(q, salt + 1u) * 0.5 + drifted(q * 2.1 + t, salt + 2u) * 0.3 + drifted(q * 4.3 - t, salt + 3u) * 0.2;
 }
 
+/// `x` times itself: pow() is undefined below nought.
+fn sq(x: f32) -> f32 {
+    return x * x;
+}
+
 /// How far `p` is from the edge of its six-sided cell, 0 at the edge, .5 in
 /// the middle, and the cell (yz).
 fn comb(p: vec2<f32>) -> vec3<f32> {
@@ -105,7 +110,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     // the cells lie on the ball, wider in the middle
     let on_ball = p * (asin(min(r, 1.0)) / max(r, 1e-3));
     let cell = comb(on_ball * 5.2 + vec2<f32>(t * 0.10, 0.0));
-    let line = exp(-pow(cell.x / 0.022, 2.0)) + 0.25 * exp(-cell.x / 0.07);
+    let line = exp(-sq(cell.x / 0.022)) + 0.25 * exp(-cell.x / 0.07);
     let id = vec2<i32>(cell.yz);
     let blink = pow(0.5 + 0.5 * sin(t * (0.8 + chance(id, 41u)) + chance(id, 42u) * 6.28), 6.0);
     let rimward = pow(r, 5.0);
@@ -117,7 +122,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
         let gust = 0.35 + drifted(vec2<f32>(p.x * 2.6 - t * 2.2, f32(i) * 7.0), 47u);
         band += (0.0011 / (y * y + 0.0016) + 0.12 * exp(-abs(y) * 9.0)) * gust * inside;
     }
-    let shell = exp(-pow((r - 0.985) / 0.012, 2.0)) * 1.7 + exp(-abs(r - 0.985) * 24.0) * 0.55;
+    let shell = exp(-sq((r - 0.985) / 0.012)) * 1.7 + exp(-abs(r - 0.985) * 24.0) * 0.55;
     let shine = pow(max(dot(vec3<f32>(p, z), normalize(vec3<f32>(-0.55, -0.62, 0.55))), 0.0), 26.0);
     let colour = hued(params.hue);
     let white = mix(colour, vec3<f32>(1.0), 0.6);

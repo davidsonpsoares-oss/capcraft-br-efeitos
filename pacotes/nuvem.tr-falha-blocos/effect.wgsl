@@ -1,6 +1,11 @@
 // After "GlitchDisplace" by Matt DesLauriers, from gl-transitions (MIT). See origem.json.
 struct Params { amount: f32, blocks: f32 }
 
+/// `x` times itself: pow() is undefined below nought.
+fn sq(x: f32) -> f32 {
+    return x * x;
+}
+
 const PI: f32 = 3.14159265;
 
 fn aspect() -> f32 {
@@ -24,7 +29,7 @@ fn over(below: vec4<f32>, above: vec4<f32>, cover: f32) -> vec4<f32> {
 fn transition(uv: vec2<f32>, progress: f32) -> vec4<f32> {
     if (progress <= 0.0) { return from_at(uv); }
     if (progress >= 1.0) { return to_at(uv); }
-    let env = pow(sin(PI * progress), 2.0);
+    let env = sq(sin(PI * progress));
     let tick = floor(progress * 14.0) + 1.0;
     let grid = vec2<f32>(params.blocks, max(round(params.blocks / aspect()), 1.0));
     var cells = grid;

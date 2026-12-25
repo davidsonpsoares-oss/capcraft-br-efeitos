@@ -1,6 +1,16 @@
 // After "FilmBurn" by Anastasia Dunbar, from gl-transitions (MIT). See origem.json.
 struct Params { heat: f32, blur: f32 }
 
+/// A colour carrying its own cover, to be summed.
+fn weighed(c: vec4<f32>) -> vec4<f32> {
+    return vec4<f32>(c.rgb * c.a, c.a);
+}
+
+/// The mean of `n` colours summed that way.
+fn settled(sum: vec4<f32>, n: f32) -> vec4<f32> {
+    return vec4<f32>(sum.rgb / max(sum.a, 1e-5), sum.a / n);
+}
+
 const PI: f32 = 3.14159265;
 
 fn aspect() -> f32 {
@@ -49,7 +59,7 @@ fn transition(uv: vec2<f32>, progress: f32) -> vec4<f32> {
     if (progress <= 0.0) { return from_at(uv); }
     if (progress >= 1.0) { return to_at(uv); }
     let ratio = aspect();
-    let env = sin(PI * progress);
+    let env = max(sin(PI * progress), 0.0);
     let m = smoothstep(0.4, 0.6, progress);
     let radius = 0.045 * env * env * params.blur * 0.01;
     let gate = (uv - 0.5) * (1.0 - 0.05 * env * drift(progress * 5.0, 9.0)) + 0.5;
@@ -60,10 +70,10 @@ fn transition(uv: vec2<f32>, progress: f32) -> vec4<f32> {
         let k = f32(i);
         let an = k * 2.39996 + turn;
         let q = mirrored(gate + vec2<f32>(cos(an) / ratio, sin(an)) * radius * sqrt((k + 0.5) / f32(TAPS)));
-        if (m < 1.0) { a += from_at(q); }
-        if (m > 0.0) { b += to_at(q); }
+        if (m < 1.0) { a += weighed(from_at(q)); }
+        if (m > 0.0) { b += weighed(to_at(q)); }
     }
-    let base = blend(a / f32(TAPS), b / f32(TAPS), m);
+    let base = blend(settled(a, f32(TAPS)), settled(b, f32(TAPS)), m);
 
     var heat = 0.0;
     for (var i = 0; i < 5; i++) {

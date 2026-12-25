@@ -1,0 +1,40 @@
+format = 2
+
+# Written for CapCraft BR (AGPL-3.0-or-later).
+
+[effect]
+id = "nuvem.cel-giro"
+name = "3D Phone Spin"
+version = 2
+kind = "transition"
+category = "Phone"
+order = 50
+description = "The outgoing shot plays on a phone that spins about, the incoming one on its other side."
+
+[[param]]
+key = "distance"
+label = "Distance"
+type = "int"
+min = 0
+max = 100
+default = 50
+step = 1
+unit = "%"
+
+[[param]]
+key = "tilt"
+label = "Tilt"
+type = "int"
+min = 0
+max = 100
+default = 50
+step = 1
+unit = "%"
+
+[transition]
+entry = "effect.wgsl"
+xfade = "squeezeh"
+fallback = "cross-fade"
+
+[card]
+progress = 0.5

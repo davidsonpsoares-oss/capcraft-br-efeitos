@@ -1,5 +1,10 @@
 struct Params { amount: f32, size: f32, threshold: f32, speed: f32 }
 
+/// `x` times itself: pow() is undefined below nought.
+fn sq(x: f32) -> f32 {
+    return x * x;
+}
+
 // Star glints. `bright` parts the frame into cells and, in each, tries a few
 // places and keeps the brightest: x and y are where, z how bright. The last
 // pass sets a long-armed star on every place kept that is bright enough, each
@@ -83,9 +88,9 @@ fn star(q: vec2<f32>, s: f32) -> vec2<f32> {
     let u = abs(q) / s;
     let v = abs(spin(q, 0.7853982)) / s;
     let long = exp(-u.y * 75.0 / (0.25 + 1.6 * max(1.0 - u.x, 0.0))) * pow(max(1.0 - u.x, 0.0), 2.5) + exp(-u.x * 75.0 / (0.25 + 1.6 * max(1.0 - u.y, 0.0))) * pow(max(1.0 - u.y, 0.0), 2.5);
-    let short = exp(-v.y * 60.0) * pow(max(1.0 - v.x * 2.6, 0.0), 2.0) + exp(-v.x * 60.0) * pow(max(1.0 - v.y * 2.6, 0.0), 2.0);
+    let short = exp(-v.y * 60.0) * sq(max(1.0 - v.x * 2.6, 0.0)) + exp(-v.x * 60.0) * sq(max(1.0 - v.y * 2.6, 0.0));
     let r = length(q) / s;
-    return vec2<f32>(long * 1.1 + short * 0.5 + 1.5 * exp(-r * r * 260.0), 0.22 * exp(-r * 7.0) * max(1.0 - r, 0.0) + 0.1 * exp(-pow((r - 0.33) * 26.0, 2.0)));
+    return vec2<f32>(long * 1.1 + short * 0.5 + 1.5 * exp(-r * r * 260.0), 0.22 * exp(-r * 7.0) * max(1.0 - r, 0.0) + 0.1 * exp(-sq((r - 0.33) * 26.0)));
 }
 
 fn effect(uv: vec2<f32>) -> vec4<f32> {

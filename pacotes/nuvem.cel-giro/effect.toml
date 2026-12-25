@@ -5,7 +5,7 @@ format = 2
 [effect]
 id = "nuvem.cel-giro"
 name = "3D Phone Spin"
-version = 1
+version = 2
 kind = "transition"
 category = "Phone"
 order = 50

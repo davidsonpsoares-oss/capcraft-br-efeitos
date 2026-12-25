@@ -1,0 +1,47 @@
+format = 2
+
+# After "VhsTracking" by gre, from gl-transitions (MIT).
+
+[effect]
+id = "nuvem.tr-fita"
+name = "Old Tape"
+version = 2
+kind = "transition"
+category = "Glitch"
+order = 180
+description = "Bands of tape noise roll down and record the incoming shot."
+
+[[param]]
+key = "noise"
+label = "Noise"
+min = 0
+max = 100
+default = 60
+step = 1
+unit = "%"
+
+[[param]]
+key = "bleed"
+label = "Color bleed"
+min = 0
+max = 100
+default = 50
+step = 1
+unit = "%"
+
+[[param]]
+key = "wobble"
+label = "Wobble"
+min = 0
+max = 100
+default = 50
+step = 1
+unit = "%"
+
+[transition]
+entry = "effect.wgsl"
+xfade = "wipedown"
+fallback = "cross-fade"
+
+[card]
+progress = 0.5

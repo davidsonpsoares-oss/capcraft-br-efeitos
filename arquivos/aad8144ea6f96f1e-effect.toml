@@ -1,0 +1,37 @@
+format = 2
+
+# After "GlitchMemories" by Gunnar Roth, from gl-transitions (MIT).
+
+[effect]
+id = "nuvem.tr-falha-cores"
+name = "Color Jolts"
+version = 2
+kind = "transition"
+category = "Glitch"
+order = 170
+description = "The picture jumps about with each colour lagging behind."
+
+[[param]]
+key = "amount"
+label = "Amount"
+min = 0
+max = 100
+default = 70
+step = 1
+unit = "%"
+
+[[param]]
+key = "echo"
+label = "Echo"
+min = 0
+max = 100
+default = 50
+step = 1
+unit = "%"
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+
+[card]
+progress = 0.3

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "revision": 7,
+ "revision": 9,
  "effects": [
   {
    "id": "nuvem.rosto-fogo-olhos",
@@ -45,7 +45,7 @@
   },
   {
    "id": "nuvem.rosto-olhos-eletricos",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "effect",
    "group": "face",
@@ -63,7 +63,7 @@
    "author": "CapCraft BR",
    "license": "AGPL-3.0-or-later",
    "source": "original",
-   "bytes": 6106,
+   "bytes": 6420,
    "cover": {
     "asset": "d16e92dc5fd1b13d-nuvem.rosto-olhos-eletricos.webp",
     "sha256": "d16e92dc5fd1b13d635b99c7c12822bde797376d2d5eb3893533f463f46c7159",
@@ -72,21 +72,21 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "1c543c4fdfb0d0fe-effect.toml",
-     "sha256": "1c543c4fdfb0d0fe3eddd74982af4e876d4e6dca06f009dbea0646682ee6bc26",
+     "asset": "16e41fd6d76e09c3-effect.toml",
+     "sha256": "16e41fd6d76e09c365ad06f56de2964bb70bb7338d74284948651af4aa1d5609",
      "bytes": 652
     },
     {
      "name": "effect.wgsl",
-     "asset": "2d8e4bfd5c85763f-effect.wgsl",
-     "sha256": "2d8e4bfd5c85763f46f5e988d7428818460bb8649dee9abeee3d10c64f04aaf1",
-     "bytes": 5454
+     "asset": "e1a91a31186f06bd-effect.wgsl",
+     "sha256": "e1a91a31186f06bd299c158badeccdba623795a1629b14e2cb71b3cb0c8d02a2",
+     "bytes": 5768
     }
    ]
   },
   {
    "id": "nuvem.rosto-laser",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "effect",
    "group": "face",
@@ -104,7 +104,7 @@
    "author": "CapCraft BR",
    "license": "AGPL-3.0-or-later",
    "source": "original",
-   "bytes": 5172,
+   "bytes": 5259,
    "cover": {
     "asset": "7ef3a5237f137032-nuvem.rosto-laser.webp",
     "sha256": "7ef3a5237f13703283eeeb90119919ec47d9c2579fa3d1a4a01268114ddb9004",
@@ -113,21 +113,21 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "2f3d64c48930cf93-effect.toml",
-     "sha256": "2f3d64c48930cf93335a111cc11440b84a6455c28f9b63258969fdabe18fd81c",
+     "asset": "8165c64277722ec9-effect.toml",
+     "sha256": "8165c64277722ec982c9802642c94cfe6fa0572c72a5067c0af6a4953bb55281",
      "bytes": 629
     },
     {
      "name": "effect.wgsl",
-     "asset": "fc37a12677dd6aab-effect.wgsl",
-     "sha256": "fc37a12677dd6aabdf1c1aa9fdcbe4bd21e21fecf33195b5961eedd18d0f530a",
-     "bytes": 4543
+     "asset": "daccdd05e129c439-effect.wgsl",
+     "sha256": "daccdd05e129c4393d07247c19b7431cde0381d2d27fc83a9a88cf9c8a1a92e9",
+     "bytes": 4630
     }
    ]
   },
   {
    "id": "nuvem.rosto-boca-dragao",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "effect",
    "group": "face",
@@ -145,7 +145,7 @@
    "author": "CapCraft BR",
    "license": "AGPL-3.0-or-later",
    "source": "original",
-   "bytes": 8169,
+   "bytes": 8262,
    "cover": {
     "asset": "256cf18f2783010a-nuvem.rosto-boca-dragao.webp",
     "sha256": "256cf18f2783010ad1f3b38de601351ddb7db183df5b1549fc342f3f97e4607b",
@@ -154,15 +154,15 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "9991f0dde8dc67e1-effect.toml",
-     "sha256": "9991f0dde8dc67e1a4ac40bc4bdd7e0d8eea46abbbb2f179893e2a0a3870d825",
+     "asset": "2a8960467be50d71-effect.toml",
+     "sha256": "2a8960467be50d71f1122a2cc9d1eb0b1d1db95b67d568cf0ad50fbbf396cb04",
      "bytes": 660
     },
     {
      "name": "effect.wgsl",
-     "asset": "03217f53860ba8a3-effect.wgsl",
-     "sha256": "03217f53860ba8a37b00b670b2f40ddff663eeb34830337e17441ba63393e78b",
-     "bytes": 7509
+     "asset": "40a6e4652bda03ea-effect.wgsl",
+     "sha256": "40a6e4652bda03ea69dedb051744862f8181e006a9e2cd8c79a58a332998bab2",
+     "bytes": 7602
     }
    ]
   },
@@ -262,7 +262,7 @@
   },
   {
    "id": "nuvem.rosto-olhos-gigantes",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "effect",
    "group": "face",
@@ -280,7 +280,7 @@
    "author": "CapCraft BR",
    "license": "AGPL-3.0-or-later",
    "source": "original",
-   "bytes": 5428,
+   "bytes": 5521,
    "cover": {
     "asset": "0bbf6527804ed640-nuvem.rosto-olhos-gigantes.webp",
     "sha256": "0bbf6527804ed6402230d92ad6777f2c5daa4e135c63091e0e1ca59ac04a4715",
@@ -289,21 +289,21 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "4b131fefce9e3f91-effect.toml",
-     "sha256": "4b131fefce9e3f91c7047eeff4786ddb429c02227f8418db55cd3b7db4731397",
+     "asset": "c9008e30316d0a92-effect.toml",
+     "sha256": "c9008e30316d0a924221e79ff01838df8a0a91a23edb8eac6a52d06ac3771091",
      "bytes": 652
     },
     {
      "name": "effect.wgsl",
-     "asset": "bff58c1101a524ff-effect.wgsl",
-     "sha256": "bff58c1101a524ffd1c7954a324aade5a0abed9dd8cd6e4bd4fb41e5bff59b50",
-     "bytes": 4776
+     "asset": "cae6d8699a817712-effect.wgsl",
+     "sha256": "cae6d8699a817712684e913ff2295f65446385f53626411bb90055bedd6a3ce2",
+     "bytes": 4869
     }
    ]
   },
   {
    "id": "nuvem.rosto-caricatura",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "effect",
    "group": "face",
@@ -320,7 +320,7 @@
    "author": "CapCraft BR",
    "license": "AGPL-3.0-or-later",
    "source": "original",
-   "bytes": 4231,
+   "bytes": 4324,
    "cover": {
     "asset": "0cd0610a72944e7a-nuvem.rosto-caricatura.webp",
     "sha256": "0cd0610a72944e7a1dced14d038a3dc3b9c63e7b3977a24b385f4ee28470ea32",
@@ -329,15 +329,15 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "7f67ef51fc99ce5a-effect.toml",
-     "sha256": "7f67ef51fc99ce5ae5fcfd06058cca8baee9c6403d5b1bc55ef6b8c2028da66b",
+     "asset": "829da2a79a14d12a-effect.toml",
+     "sha256": "829da2a79a14d12a65204d80f49460437a1ebc3500a7b553e2028e1048de78a6",
      "bytes": 638
     },
     {
      "name": "effect.wgsl",
-     "asset": "1c617c387c56843d-effect.wgsl",
-     "sha256": "1c617c387c56843d0dad0dce710d3f09ed56e648d631c4cca29b073f4a217966",
-     "bytes": 3593
+     "asset": "6be262e2c738eaf2-effect.wgsl",
+     "sha256": "6be262e2c738eaf2b921242d1bf47d958d09fd6976dfde2b580046eb040566ce",
+     "bytes": 3686
     }
    ]
   },
@@ -384,7 +384,7 @@
   },
   {
    "id": "nuvem.corpo-aura-energia",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "effect",
    "group": "body",
@@ -403,7 +403,7 @@
    "author": "CapCraft BR",
    "license": "AGPL-3.0-or-later",
    "source": "original",
-   "bytes": 5324,
+   "bytes": 5340,
    "cover": {
     "asset": "53a35d288eebfeff-nuvem.corpo-aura-energia.webp",
     "sha256": "53a35d288eebfeff3fde643c510ebddb21f3f1f312120a9d21be60028c7ac524",
@@ -412,21 +412,21 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "2f3194833e3b823d-effect.toml",
-     "sha256": "2f3194833e3b823d6d0aad76c4a14e3ba24b2c8e6553eff8ea159304b363d3a7",
+     "asset": "0b465c3855def8f4-effect.toml",
+     "sha256": "0b465c3855def8f4bdd983d17ee7ad967410961ba1663a785b8dd2e1f9e9cc1a",
      "bytes": 658
     },
     {
      "name": "effect.wgsl",
-     "asset": "95fb39c7afc32346-effect.wgsl",
-     "sha256": "95fb39c7afc32346e08d3189b034bbcf97507a62c7882cbe2c9296981af2258e",
-     "bytes": 4666
+     "asset": "4d1f8be0d5bf97b6-effect.wgsl",
+     "sha256": "4d1f8be0d5bf97b6783032bf137ffa863089163e3830a6c79fe3f92f095829e6",
+     "bytes": 4682
     }
    ]
   },
   {
    "id": "nuvem.corpo-asas-anjo",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "effect",
    "group": "body",
@@ -446,7 +446,7 @@
    "author": "CapCraft BR",
    "license": "AGPL-3.0-or-later",
    "source": "original",
-   "bytes": 547933,
+   "bytes": 548034,
    "cover": {
     "asset": "9d4c5552d8fc0b58-nuvem.corpo-asas-anjo.webp",
     "sha256": "9d4c5552d8fc0b58895557100c77755528f609bb667346f344036df61b9a7465",
@@ -455,15 +455,15 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "d59b7ed67bd4819f-effect.toml",
-     "sha256": "d59b7ed67bd4819f07878eff8aa4576205ed35fd58360ff7015c4b76535afe0d",
+     "asset": "d57f005457d24e84-effect.toml",
+     "sha256": "d57f005457d24e84b52022e4cb695306015cc1714ad0f1a9bbfe7f1b59d05461",
      "bytes": 712
     },
     {
      "name": "effect.wgsl",
-     "asset": "5029dd18699d88c1-effect.wgsl",
-     "sha256": "5029dd18699d88c1072c578785bcc8fd637678cb88032c9b10af55b8c153a687",
-     "bytes": 5993
+     "asset": "5d3ec0b3a66a8ede-effect.wgsl",
+     "sha256": "5d3ec0b3a66a8ede564327bd38424bf6bc2f04f0c98325bdfec50b120731aeb3",
+     "bytes": 6094
     },
     {
      "name": "texture.png",
@@ -475,7 +475,7 @@
   },
   {
    "id": "nuvem.corpo-circulo-magico",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "effect",
    "group": "body",
@@ -494,7 +494,7 @@
    "author": "CapCraft BR",
    "license": "AGPL-3.0-or-later",
    "source": "original",
-   "bytes": 7705,
+   "bytes": 7830,
    "cover": {
     "asset": "3fcfed6bfcc2fb55-nuvem.corpo-circulo-magico.webp",
     "sha256": "3fcfed6bfcc2fb557e9b79dc5b91dc6cf4e43afbbbaad5c794fa2340ab388bd4",
@@ -503,15 +503,15 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "10741c60ff32b7e5-effect.toml",
-     "sha256": "10741c60ff32b7e50e44dd7b36e56d04a356e3b2d5c9f031b2f06248c971ea24",
+     "asset": "a101665e3a68c520-effect.toml",
+     "sha256": "a101665e3a68c52063d43371ab3245116f4d8e8da2452c94429cd583ae8c016f",
      "bytes": 660
     },
     {
      "name": "effect.wgsl",
-     "asset": "17858a6e23cb86ad-effect.wgsl",
-     "sha256": "17858a6e23cb86ada874e7ddaaac907fbf3d4709afa50b1389d5aba771969f0f",
-     "bytes": 7045
+     "asset": "171838db52a841fb-effect.wgsl",
+     "sha256": "171838db52a841fb85fce1ec12465cf0340047524c02493c6adc30ca7e9da8f1",
+     "bytes": 7170
     }
    ]
   },
@@ -558,7 +558,7 @@
   },
   {
    "id": "nuvem.corpo-escudo",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "effect",
    "group": "body",
@@ -576,7 +576,7 @@
    "author": "CapCraft BR",
    "license": "AGPL-3.0-or-later",
    "source": "original",
-   "bytes": 6417,
+   "bytes": 6504,
    "cover": {
     "asset": "a4c3b866b6b3abb6-nuvem.corpo-escudo.webp",
     "sha256": "a4c3b866b6b3abb695a88141b6d812f0908704200c01a8a6fce429671c7d5993",
@@ -585,21 +585,21 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "1edfcc4077bd2893-effect.toml",
-     "sha256": "1edfcc4077bd2893adf7a87b26f45a1c8915272f4f8d754f84fac80de4555571",
+     "asset": "1843bf4742fb7e44-effect.toml",
+     "sha256": "1843bf4742fb7e440ae9365f1d92eb3ab34ad13ed733fc140dbb44f7897c3692",
      "bytes": 653
     },
     {
      "name": "effect.wgsl",
-     "asset": "757dfa01414248e1-effect.wgsl",
-     "sha256": "757dfa01414248e1e3bbb5ff91a65a5b6bfda95e96584c353b22e42df18523d3",
-     "bytes": 5764
+     "asset": "6462fd5a9b1aef11-effect.wgsl",
+     "sha256": "6462fd5a9b1aef114e274566623718db5eb225f8fb4c035b9409e1c8e1a2de15",
+     "bytes": 5851
     }
    ]
   },
   {
    "id": "nuvem.corpo-explosao-velocidade",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "effect",
    "group": "body",
@@ -618,7 +618,7 @@
    "author": "CapCraft BR",
    "license": "AGPL-3.0-or-later",
    "source": "original",
-   "bytes": 6644,
+   "bytes": 6751,
    "cover": {
     "asset": "28f7f2065c98f7bb-nuvem.corpo-explosao-velocidade.webp",
     "sha256": "28f7f2065c98f7bb64d48650e35be800f67fd2713d245568a73178bfdc827fcd",
@@ -627,21 +627,21 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "4a0aed6a63f884b4-effect.toml",
-     "sha256": "4a0aed6a63f884b439b22bba06fbec1bd9246bad5b807c054136554484d4ed1d",
+     "asset": "38f85fcb414656ff-effect.toml",
+     "sha256": "38f85fcb414656ff4918e49552687c3cbeef3366ca2511f57d33a247c38c7268",
      "bytes": 686
     },
     {
      "name": "effect.wgsl",
-     "asset": "0a99c7bd235bd57c-effect.wgsl",
-     "sha256": "0a99c7bd235bd57c0a1445ef8381bf7e55ca55b2066be448bb8a9f748c9d76a1",
-     "bytes": 5958
+     "asset": "d05db36e1f2e1771-effect.wgsl",
+     "sha256": "d05db36e1f2e17719b52cc787690cf8b9e63305d2abb286ee4c9b3b8174ffa18",
+     "bytes": 6065
     }
    ]
   },
   {
    "id": "nuvem.corpo-fantasma",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "effect",
    "group": "body",
@@ -659,7 +659,7 @@
    "author": "CapCraft BR",
    "license": "AGPL-3.0-or-later",
    "source": "original",
-   "bytes": 5650,
+   "bytes": 5653,
    "cover": {
     "asset": "78027c1141f66318-nuvem.corpo-fantasma.webp",
     "sha256": "78027c1141f66318ff2bd0d44b5531b901d58ff3cf3b4591b869abf66aef1c9a",
@@ -668,21 +668,21 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "0032c12c8ea7f101-effect.toml",
-     "sha256": "0032c12c8ea7f10143a72a3e72aeecd5e81f9704d167a7336f8b5fcf1a5bdb66",
+     "asset": "6cf667a5ca76e0f9-effect.toml",
+     "sha256": "6cf667a5ca76e0f95dacad28143795ff83cda030bd11239b3e651c6ba798f408",
      "bytes": 644
     },
     {
      "name": "effect.wgsl",
-     "asset": "bdaab4589a13defa-effect.wgsl",
-     "sha256": "bdaab4589a13defaf513b1b876fc720b94d0e4784be1eb8956e7a856364ec308",
-     "bytes": 5006
+     "asset": "008cf36b6c95b33f-effect.wgsl",
+     "sha256": "008cf36b6c95b33f1a6edf27b2c09ce4b1bfae443751166ab698a30717a12235",
+     "bytes": 5009
     }
    ]
   },
   {
    "id": "nuvem.corpo-portal",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "effect",
    "group": "body",
@@ -700,7 +700,7 @@
    "author": "CapCraft BR",
    "license": "AGPL-3.0-or-later",
    "source": "original",
-   "bytes": 6081,
+   "bytes": 6176,
    "cover": {
     "asset": "dd99dabcee5f3317-nuvem.corpo-portal.webp",
     "sha256": "dd99dabcee5f3317da1c190f543939e8f598d64b6f59ff9a262489694f39b579",
@@ -709,21 +709,21 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "7f846c0102047eaa-effect.toml",
-     "sha256": "7f846c0102047eaac814e47fe552604ca18b25d3f64320f2817263eb051a8ae0",
+     "asset": "b5a7f78e0fd3b783-effect.toml",
+     "sha256": "b5a7f78e0fd3b78324926c1fe48f502c7bd60a1083664acd5ba140c02d317e53",
      "bytes": 650
     },
     {
      "name": "effect.wgsl",
-     "asset": "9ca78a0252cd9c6f-effect.wgsl",
-     "sha256": "9ca78a0252cd9c6f7f91f7a8326d0b7dc9fd95304863d4945d38586d5f1fd309",
-     "bytes": 5431
+     "asset": "b4a392b36a06fe8f-effect.wgsl",
+     "sha256": "b4a392b36a06fe8f37429292a3d501a46bd4d9e050caf67440ddd6a22bae2e7e",
+     "bytes": 5526
     }
    ]
   },
   {
    "id": "nuvem.maos-esferas",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "effect",
    "group": "hands",
@@ -742,7 +742,7 @@
    "author": "CapCraft BR",
    "license": "AGPL-3.0-or-later",
    "source": "original",
-   "bytes": 5648,
+   "bytes": 5743,
    "cover": {
     "asset": "72910511f02ee1d6-nuvem.maos-esferas.webp",
     "sha256": "72910511f02ee1d6d535843a828440cb317b7c71c0350f15d1f5907e4ca32989",
@@ -751,15 +751,15 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "442fae4c940f9544-effect.toml",
-     "sha256": "442fae4c940f95445f193d9ca677adf60c602ccdf12557cb1f0ebbaffa213553",
+     "asset": "f7e959839ee59eab-effect.toml",
+     "sha256": "f7e959839ee59eab7f1daff6185165646e27f4e54d3af9d0e42b0bb6ee1fda62",
      "bytes": 650
     },
     {
      "name": "effect.wgsl",
-     "asset": "afa575f709a2371f-effect.wgsl",
-     "sha256": "afa575f709a2371fc9da6fcec4fb019ed3e984ba4fa9e178cbdbaa2ade5be267",
-     "bytes": 4998
+     "asset": "d894efe861f05ddc-effect.wgsl",
+     "sha256": "d894efe861f05ddce9337d3778b9585306aa6c827c2652a3f35630a71bfdf5aa",
+     "bytes": 5093
     }
    ]
   },
@@ -806,7 +806,7 @@
   },
   {
    "id": "nuvem.maos-raios-maos",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "effect",
    "group": "hands",
@@ -824,7 +824,7 @@
    "author": "CapCraft BR",
    "license": "AGPL-3.0-or-later",
    "source": "original",
-   "bytes": 5394,
+   "bytes": 5709,
    "cover": {
     "asset": "a24d936362af848c-nuvem.maos-raios-maos.webp",
     "sha256": "a24d936362af848cc8aac83e0bfe070fc690c58baffc59dbf0c635420fb80289",
@@ -833,21 +833,21 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "e149949e6ed2f14c-effect.toml",
-     "sha256": "e149949e6ed2f14c18674d3a7a8eb94d47854aeb92593ec2c00d846d38bbcab3",
+     "asset": "a4b4fb057caa0d06-effect.toml",
+     "sha256": "a4b4fb057caa0d0659e4d7c57627aba0f156a4b8df882a97347b174a310a3602",
      "bytes": 648
     },
     {
      "name": "effect.wgsl",
-     "asset": "f97e2ad047208526-effect.wgsl",
-     "sha256": "f97e2ad0472085261eb1e40b54d4de376004b7b5ab89b90e377c7e09015ede09",
-     "bytes": 4746
+     "asset": "45b94da61dd94152-effect.wgsl",
+     "sha256": "45b94da61dd94152b5473619c286e200407b6f80f372677a53013b19df79917a",
+     "bytes": 5061
     }
    ]
   },
   {
    "id": "nuvem.cel-tela-abrindo",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "transition",
    "group": "phone",
@@ -864,7 +864,7 @@
    "author": "CapCraft BR",
    "license": "AGPL-3.0-or-later",
    "source": "original",
-   "bytes": 7805,
+   "bytes": 8131,
    "cover": {
     "asset": "ab8483d567b9daa2-nuvem.cel-tela-abrindo.webp",
     "sha256": "ab8483d567b9daa228c1545186435e0535a9b9dbb8d9743a2672456c544e0eb6",
@@ -873,21 +873,21 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "fad371aa0476c940-effect.toml",
-     "sha256": "fad371aa0476c940deee0ef43f39b79f3f87a6c30db85ab0bbeb1a249a1ab256",
+     "asset": "ac55ead872289c6a-effect.toml",
+     "sha256": "ac55ead872289c6a4b22f074b1e625200c2fb26ffef51a24bcdca11c05db1410",
      "bytes": 596
     },
     {
      "name": "effect.wgsl",
-     "asset": "4e62bfaa71948bbb-effect.wgsl",
-     "sha256": "4e62bfaa71948bbbbe6f0162775574c702fa543eacd697720a7fe14942db8fd9",
-     "bytes": 7209
+     "asset": "952ac8155f9ecdaa-effect.wgsl",
+     "sha256": "952ac8155f9ecdaaa186ecafaa7d2ef6ad596d2813ba50cc108b0eab8c27c3d8",
+     "bytes": 7535
     }
    ]
   },
   {
    "id": "nuvem.cel-entrar",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "transition",
    "group": "phone",
@@ -903,7 +903,7 @@
    "author": "CapCraft BR",
    "license": "AGPL-3.0-or-later",
    "source": "original",
-   "bytes": 7742,
+   "bytes": 7758,
    "cover": {
     "asset": "117e291a81616c7e-nuvem.cel-entrar.webp",
     "sha256": "117e291a81616c7eec593855bf557ded05d677cc4aa0cbf40086bbe8f7760683",
@@ -912,21 +912,21 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "9c3b9abe3311ab43-effect.toml",
-     "sha256": "9c3b9abe3311ab4377a2094f6682e4fc8525de296da92c372e6355dbf1a63f5c",
+     "asset": "e5998737ebdd5e3a-effect.toml",
+     "sha256": "e5998737ebdd5e3ad07035e4d5aaf47fcf74ffd9afebde29712ccd3c1f9e7314",
      "bytes": 605
     },
     {
      "name": "effect.wgsl",
-     "asset": "c7a7263c5bafda9f-effect.wgsl",
-     "sha256": "c7a7263c5bafda9f2eff47c54d412314957841a38419566174cc7c8f8a31b538",
-     "bytes": 7137
+     "asset": "43a1f656a134a3e5-effect.wgsl",
+     "sha256": "43a1f656a134a3e5f7ae2dd7b70b06294fe71ac9349c0f0fcdd4186923881d22",
+     "bytes": 7153
     }
    ]
   },
   {
    "id": "nuvem.cel-desbloqueio",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "transition",
    "group": "phone",
@@ -943,7 +943,7 @@
    "author": "CapCraft BR",
    "license": "AGPL-3.0-or-later",
    "source": "original",
-   "bytes": 6653,
+   "bytes": 7134,
    "cover": {
     "asset": "226541f34f11e64f-nuvem.cel-desbloqueio.webp",
     "sha256": "226541f34f11e64f0d5149e416d0b53aa622b962bedd1a6555cbaf29ffc53a88",
@@ -952,21 +952,21 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "3498457d21be3d53-effect.toml",
-     "sha256": "3498457d21be3d531e5447e4fd77be464605d7f84d753d0d8902c196199d8554",
+     "asset": "a8b9f7039033d572-effect.toml",
+     "sha256": "a8b9f7039033d57287785c6c2eec5b2090ce36f055270091aedf889350286965",
      "bytes": 581
     },
     {
      "name": "effect.wgsl",
-     "asset": "b8b0416a196a194e-effect.wgsl",
-     "sha256": "b8b0416a196a194eb5bac20f2aa63d76300a64b2746e14e59f4822819cf24f70",
-     "bytes": 6072
+     "asset": "a62032f03fae3084-effect.wgsl",
+     "sha256": "a62032f03fae308408d78478830db568fb1caead70e3714cc996f6d6400e8b26",
+     "bytes": 6553
     }
    ]
   },
   {
    "id": "nuvem.cel-notificacao",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "transition",
    "group": "phone",
@@ -983,7 +983,7 @@
    "author": "CapCraft BR",
    "license": "AGPL-3.0-or-later",
    "source": "original",
-   "bytes": 6239,
+   "bytes": 6269,
    "cover": {
     "asset": "d55092731d3075d9-nuvem.cel-notificacao.webp",
     "sha256": "d55092731d3075d9835bd9139695667d4ca341026094334e6f9b686bdb713182",
@@ -992,21 +992,21 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "25b7933560892269-effect.toml",
-     "sha256": "25b79335608922697b2835f80eb7a70c2b7601b9daf6cffe6a090bb0b872721d",
+     "asset": "06c0672bfc7d204c-effect.toml",
+     "sha256": "06c0672bfc7d204ca6877e182eacfb288d4406e22d90c4e2d7dbf8e595b05969",
      "bytes": 598
     },
     {
      "name": "effect.wgsl",
-     "asset": "a403e6035cfab7ad-effect.wgsl",
-     "sha256": "a403e6035cfab7ad5e620fa05e5c63216a02e817577c5f175ec942c19fa051af",
-     "bytes": 5641
+     "asset": "0515bd44ae8ec72d-effect.wgsl",
+     "sha256": "0515bd44ae8ec72d132280f0f21c20db5c86e12ccf8fd7d48d55a60a8a95acc4",
+     "bytes": 5671
     }
    ]
   },
   {
    "id": "nuvem.cel-giro",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "transition",
    "group": "phone",
@@ -1022,7 +1022,7 @@
    "author": "CapCraft BR",
    "license": "AGPL-3.0-or-later",
    "source": "original",
-   "bytes": 10231,
+   "bytes": 10348,
    "cover": {
     "asset": "eb10a11c4bcae21f-nuvem.cel-giro.webp",
     "sha256": "eb10a11c4bcae21fbbff8f3d448f5719d5cce88bd0bc17d583e6e769e1c512b6",
@@ -1031,21 +1031,21 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "c6af008c02f72920-effect.toml",
-     "sha256": "c6af008c02f729204ba86c41b95763b9f9679aea1c68f17691241c61979c9192",
+     "asset": "92da0221f9fd0400-effect.toml",
+     "sha256": "92da0221f9fd0400ef11a2baf7eaa2a05a8fd987618fcaac399c0711a1e08ea0",
      "bytes": 597
     },
     {
      "name": "effect.wgsl",
-     "asset": "3dda468a519b2fe0-effect.wgsl",
-     "sha256": "3dda468a519b2fe0fb7179a887687f949ac7efab0dd488ee2a69cbd2ee988d71",
-     "bytes": 9634
+     "asset": "def953044d1bc5a7-effect.wgsl",
+     "sha256": "def953044d1bc5a77f3183f45295846f273b5191b75b6026402098d8a4d57897",
+     "bytes": 9751
     }
    ]
   },
   {
    "id": "nuvem.cel-video",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "effect",
    "group": "phone",
@@ -1062,7 +1062,7 @@
    "author": "CapCraft BR",
    "license": "AGPL-3.0-or-later",
    "source": "original",
-   "bytes": 10602,
+   "bytes": 10892,
    "cover": {
     "asset": "36ceedddf1c6eefe-nuvem.cel-video.webp",
     "sha256": "36ceedddf1c6eefe76ae26ba1559809c71168c2a462c9a46ea38b23ed3b06bae",
@@ -1071,15 +1071,15 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "bdb8f8b5fce85df8-effect.toml",
-     "sha256": "bdb8f8b5fce85df851e6951023accdb66b9ffe77aba74c504c67612a38db9812",
+     "asset": "87c3ecfcadecbcfc-effect.toml",
+     "sha256": "87c3ecfcadecbcfcaca08234636b21b225cdf106d011819f5b38d5561eac2f0d",
      "bytes": 849
     },
     {
      "name": "effect.wgsl",
-     "asset": "1a4bfeb87b533fa1-effect.wgsl",
-     "sha256": "1a4bfeb87b533fa12a5742b414afe249effa9b3312108917f9cda5af8e29def1",
-     "bytes": 9753
+     "asset": "6ef6a64df2049771-effect.wgsl",
+     "sha256": "6ef6a64df204977150b5c1d9d4f89559035d93291fd6234f378b3012d86b7ba0",
+     "bytes": 10043
     }
    ]
   },
@@ -1245,7 +1245,7 @@
   },
   {
    "id": "nuvem.tr-troca",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "transition",
    "group": "transition",
@@ -1262,7 +1262,7 @@
    "author": "gre",
    "license": "MIT",
    "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/Swap.glsl",
-   "bytes": 4448,
+   "bytes": 4456,
    "cover": {
     "asset": "5ff8882070bebd85-nuvem.tr-troca.webp",
     "sha256": "5ff8882070bebd8558a819aac11282ed5dd70d0e28e2b19b383efb849680817e",
@@ -1271,21 +1271,21 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "97873d64536f8a08-effect.toml",
-     "sha256": "97873d64536f8a084822567eeec86fc4cabc2efa7f406e257e623fa6f91404b3",
+     "asset": "9d591b379314a3b4-effect.toml",
+     "sha256": "9d591b379314a3b4011c667fe51e6dfa1c65d0db48808337e01f9fe61f8db206",
      "bytes": 614
     },
     {
      "name": "effect.wgsl",
-     "asset": "240415b773ace6a0-effect.wgsl",
-     "sha256": "240415b773ace6a02f5cace87535afcac51b8b9b22cbd0f603406fd12a79a7a0",
-     "bytes": 3834
+     "asset": "d4ec04ec0b7d8ae6-effect.wgsl",
+     "sha256": "d4ec04ec0b7d8ae6e5dcc6ac68b390a28cd452d7745510a2e6a4626003182dd9",
+     "bytes": 3842
     }
    ]
   },
   {
    "id": "nuvem.tr-falha-faixas",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "transition",
    "group": "transition",
@@ -1302,7 +1302,7 @@
    "author": "Yoni Maltsman",
    "license": "MIT",
    "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/GlitchBands.glsl",
-   "bytes": 3789,
+   "bytes": 3799,
    "cover": {
     "asset": "2561c54d5b4b6d09-nuvem.tr-falha-faixas.webp",
     "sha256": "2561c54d5b4b6d09c26150f60edc49a047d1f5657fac824d3e100b48bde032d1",
@@ -1311,21 +1311,21 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "1a70abf0f4a69eba-effect.toml",
-     "sha256": "1a70abf0f4a69eba7366443074f942606a58ddabf768ad9b1d1e628080fa354c",
+     "asset": "6389fb77de7905b6-effect.toml",
+     "sha256": "6389fb77de7905b6577a96b4fc54d95fcdca5cef8e60959cecfa1d9693bf9001",
      "bytes": 658
     },
     {
      "name": "effect.wgsl",
-     "asset": "5dfd73408b357200-effect.wgsl",
-     "sha256": "5dfd73408b3572004d8ee292b2e6ff1126ebaf19f9426b659bd5a5c4f75a3216",
-     "bytes": 3131
+     "asset": "a24caca218024119-effect.wgsl",
+     "sha256": "a24caca2180241197bcc77bc4705b559ca0263bce40a159a254b683de7316012",
+     "bytes": 3141
     }
    ]
   },
   {
    "id": "nuvem.tr-falha-blocos",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "transition",
    "group": "transition",
@@ -1342,7 +1342,7 @@
    "author": "Matt DesLauriers",
    "license": "MIT",
    "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/GlitchDisplace.glsl",
-   "bytes": 3513,
+   "bytes": 3606,
    "cover": {
     "asset": "c6fb15dd32c66480-nuvem.tr-falha-blocos.webp",
     "sha256": "c6fb15dd32c66480992dfb7df9cd8cf60667b55cabc849c3dfbaf9d9dbc1063c",
@@ -1351,21 +1351,21 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "1e7fbe975e70d561-effect.toml",
-     "sha256": "1e7fbe975e70d561a09a62968aede4ac13549cbf3f4aa1b1c5b43d63908e6f38",
+     "asset": "5fe92aef477d18e1-effect.toml",
+     "sha256": "5fe92aef477d18e1f292b258bf11a46f9673351dd32ed36c480d52d31178f68c",
      "bytes": 575
     },
     {
      "name": "effect.wgsl",
-     "asset": "c8c68085cf7102c6-effect.wgsl",
-     "sha256": "c8c68085cf7102c68e96860cee42168906ee13166803c6d1904fba9fe0e4de14",
-     "bytes": 2938
+     "asset": "74994b51991188dd-effect.wgsl",
+     "sha256": "74994b51991188dd3a70f9dd4628e0748ae090ab335260c6d84cb34ca5946e23",
+     "bytes": 3031
     }
    ]
   },
   {
    "id": "nuvem.tr-falha-cores",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "transition",
    "group": "transition",
@@ -1382,7 +1382,7 @@
    "author": "Gunnar Roth",
    "license": "MIT",
    "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/GlitchMemories.glsl",
-   "bytes": 3018,
+   "bytes": 3230,
    "cover": {
     "asset": "365a0f16dc5ae479-nuvem.tr-falha-cores.webp",
     "sha256": "365a0f16dc5ae479d865232d421cbc30430a55654d3e761dda3932c6e3251927",
@@ -1391,21 +1391,21 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "4baac84f3f251095-effect.toml",
-     "sha256": "4baac84f3f251095f029229a526b75ec9f6e9312c3ad63281082bd1ed7222e20",
+     "asset": "aad8144ea6f96f1e-effect.toml",
+     "sha256": "aad8144ea6f96f1e02a9d53c759f92353a37837925df0a0bd3f81f5ae5e49f40",
      "bytes": 543
     },
     {
      "name": "effect.wgsl",
-     "asset": "04ad18785be7fc9c-effect.wgsl",
-     "sha256": "04ad18785be7fc9c84d449adf1375a48ed3138baf44ed0d3be4231298c67680d",
-     "bytes": 2475
+     "asset": "0f970898219cbc60-effect.wgsl",
+     "sha256": "0f970898219cbc60dc258540402e3b1b867fc7bba818c2352daa71c76179ec06",
+     "bytes": 2687
     }
    ]
   },
   {
    "id": "nuvem.tr-fita",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "transition",
    "group": "transition",
@@ -1422,7 +1422,7 @@
    "author": "gre",
    "license": "MIT",
    "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/VhsTracking.glsl",
-   "bytes": 5589,
+   "bytes": 5662,
    "cover": {
     "asset": "432148552aa581db-nuvem.tr-fita.webp",
     "sha256": "432148552aa581dbfb2aa4149ff6c563518a0141f9c4bff2e7e631bb3f6dcf9f",
@@ -1431,21 +1431,21 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "a5de3509e04becdd-effect.toml",
-     "sha256": "a5de3509e04becdddfbea64e05dceeef3e874e6b5b1ca358f73480130fdfd478",
+     "asset": "581a22c9b16d475b-effect.toml",
+     "sha256": "581a22c9b16d475be4683f8e5d03351cd0d97c65a76d50b41aaa0d8d78b5fb43",
      "bytes": 644
     },
     {
      "name": "effect.wgsl",
-     "asset": "7e675d03cfe374cc-effect.wgsl",
-     "sha256": "7e675d03cfe374cc9726dcfc089879a926b7175f0b95a526b58b4c7f0c0353cc",
-     "bytes": 4945
+     "asset": "1991c2f8f42890cb-effect.wgsl",
+     "sha256": "1991c2f8f42890cbb7f0fdefa7367cc70c37abdd6d6c40e14ffad3adddfc9942",
+     "bytes": 5018
     }
    ]
   },
   {
    "id": "nuvem.tr-reflexo",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "transition",
    "group": "transition",
@@ -1462,7 +1462,7 @@
    "author": "gre",
    "license": "MIT",
    "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/LensFlare.glsl",
-   "bytes": 4946,
+   "bytes": 4954,
    "cover": {
     "asset": "5e0c9afff8f64b32-nuvem.tr-reflexo.webp",
     "sha256": "5e0c9afff8f64b32baf0b429b4470fadcbff5192cfff8a19c1f76bc20105fb91",
@@ -1471,21 +1471,21 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "29b747fa8e728914-effect.toml",
-     "sha256": "29b747fa8e728914b32522a127aa05182d10cc3a616385ca7bd9b41e95eb1cc6",
+     "asset": "a8dd676400b76aa5-effect.toml",
+     "sha256": "a8dd676400b76aa5651263bc502e060af07ab5c592b69b4366011b60a64b5093",
      "bytes": 662
     },
     {
      "name": "effect.wgsl",
-     "asset": "70c0077371a5b27b-effect.wgsl",
-     "sha256": "70c0077371a5b27bfcf7b30dc67718ec029c3ce4af42f6e88a186d44088558fd",
-     "bytes": 4284
+     "asset": "4a329d56597af59c-effect.wgsl",
+     "sha256": "4a329d56597af59cdb82636fb1a04dda524a731d0c49df4cd116cf73828981a4",
+     "bytes": 4292
     }
    ]
   },
   {
    "id": "nuvem.tr-filme",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "transition",
    "group": "transition",
@@ -1502,7 +1502,7 @@
    "author": "Anastasia Dunbar",
    "license": "MIT",
    "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/FilmBurn.glsl",
-   "bytes": 4067,
+   "bytes": 4404,
    "cover": {
     "asset": "42754e9d2362c613-nuvem.tr-filme.webp",
     "sha256": "42754e9d2362c613c8029fc11ab4a0872fafc528e1039a4467b5feaca7304b5d",
@@ -1511,21 +1511,21 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "9da63183c40a8d9a-effect.toml",
-     "sha256": "9da63183c40a8d9a97d98b180e44d8d2f48f4be83343f636f81711b525f73a21",
+     "asset": "2ab12e6c97cb3c48-effect.toml",
+     "sha256": "2ab12e6c97cb3c483764b888ca621e22a516597f450d2a3868e12c0c2e826d14",
      "bytes": 544
     },
     {
      "name": "effect.wgsl",
-     "asset": "68b614c329387142-effect.wgsl",
-     "sha256": "68b614c329387142aecfe6864106d263827dc8900bb98412cffd2c5710c08aa5",
-     "bytes": 3523
+     "asset": "f7acddf0b244d5da-effect.wgsl",
+     "sha256": "f7acddf0b244d5dada6c1de441029f589c7f1ab65155074c15f3c0073d6878c9",
+     "bytes": 3860
     }
    ]
   },
   {
    "id": "nuvem.tr-raio",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "transition",
    "group": "transition",
@@ -1542,7 +1542,7 @@
    "author": "gre",
    "license": "MIT",
    "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/LightningRift.glsl",
-   "bytes": 5015,
+   "bytes": 5112,
    "cover": {
     "asset": "6dd717b09d4f2868-nuvem.tr-raio.webp",
     "sha256": "6dd717b09d4f2868006585946a3ee921f0c87cb7d8badcf4b9d8c8356ef22143",
@@ -1551,15 +1551,15 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "57dcb11c106dd6bb-effect.toml",
-     "sha256": "57dcb11c106dd6bbbc8c8125abe568ebf0c41a32cd03eb26c0125d7d02cbc8ca",
+     "asset": "bf9a7f13aa3922d7-effect.toml",
+     "sha256": "bf9a7f13aa3922d79ddb5e0393a93be8f6893e712dbbd0311c44ec5cc9c90589",
      "bytes": 626
     },
     {
      "name": "effect.wgsl",
-     "asset": "50bc77fef6c29076-effect.wgsl",
-     "sha256": "50bc77fef6c2907600bc427029ada6ddca56c1e3ee5c7f471347098612bad8dc",
-     "bytes": 4389
+     "asset": "beebe0d7b338b4ce-effect.wgsl",
+     "sha256": "beebe0d7b338b4ce9e75bace8f0b1290d484c9822ee2a192ab4d3dd0735a21fd",
+     "bytes": 4486
     }
    ]
   },
@@ -1645,7 +1645,7 @@
   },
   {
    "id": "nuvem.tr-ondas",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "transition",
    "group": "transition",
@@ -1662,7 +1662,7 @@
    "author": "gre",
    "license": "MIT",
    "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/Ripple.glsl",
-   "bytes": 3481,
+   "bytes": 3742,
    "cover": {
     "asset": "4326af3237bc5c30-nuvem.tr-ondas.webp",
     "sha256": "4326af3237bc5c301a7bd46cadb46946e8d159552b2a6b896c7df39abf719033",
@@ -1671,15 +1671,15 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "8ac50347fe997b68-effect.toml",
-     "sha256": "8ac50347fe997b68935a49c3fbc199d19a53f8ef9403b4bace396be89c9c066b",
+     "asset": "c801daf2b33e9afe-effect.toml",
+     "sha256": "c801daf2b33e9afe4429aa7d5c114b0ee72cbd180126cc49dbd7b7e4a502efc5",
      "bytes": 644
     },
     {
      "name": "effect.wgsl",
-     "asset": "11b60bf9ce774e70-effect.wgsl",
-     "sha256": "11b60bf9ce774e70031703bef51ccf5266bbfc8aada60f1122acf869a2e053be",
-     "bytes": 2837
+     "asset": "61407f4624ab8196-effect.wgsl",
+     "sha256": "61407f4624ab8196c9459fee93983674b228c55e5d3806c85f9781186bfddd54",
+     "bytes": 3098
     }
    ]
   },
@@ -1725,7 +1725,7 @@
   },
   {
    "id": "nuvem.tr-zoom",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "transition",
    "group": "transition",
@@ -1742,7 +1742,7 @@
    "author": "0gust1",
    "license": "MIT",
    "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/SimpleZoom.glsl",
-   "bytes": 2186,
+   "bytes": 2513,
    "cover": {
     "asset": "d0f3850fff284ed0-nuvem.tr-zoom.webp",
     "sha256": "d0f3850fff284ed0ac2007233edb24ddb7b2a7dcc9b27d2e592fdc693d04f967",
@@ -1751,21 +1751,21 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "8663d829cdeaec04-effect.toml",
-     "sha256": "8663d829cdeaec04c3bcf4fd518d6a01411fd725ea621dfc238b2e2685ff2cab",
+     "asset": "98888d797b96e5c9-effect.toml",
+     "sha256": "98888d797b96e5c9f6fdca4ede2646de7baf3984fb55972dd29507e6346ccacb",
      "bytes": 532
     },
     {
      "name": "effect.wgsl",
-     "asset": "d9f54c93750358c2-effect.wgsl",
-     "sha256": "d9f54c93750358c2f48f30a46f4ca2bdf01e8e43833923de696eda3aa94230d2",
-     "bytes": 1654
+     "asset": "b5d8c73e3eecdc4a-effect.wgsl",
+     "sha256": "b5d8c73e3eecdc4a78f10b7caa0e2eaec40b5d5606073a3d60bcaf7e9387d9ba",
+     "bytes": 1981
     }
    ]
   },
   {
    "id": "nuvem.tr-sonho",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "transition",
    "group": "transition",
@@ -1782,7 +1782,7 @@
    "author": "Zeh Fernando",
    "license": "MIT",
    "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/DreamyZoom.glsl",
-   "bytes": 2976,
+   "bytes": 3031,
    "cover": {
     "asset": "458d038d0f350bbe-nuvem.tr-sonho.webp",
     "sha256": "458d038d0f350bbe1573c8a99ebf0a2d13bf8ad4c30512c2d0d4593e4f1ee904",
@@ -1791,15 +1791,15 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "2a247def95450e42-effect.toml",
-     "sha256": "2a247def95450e421e2b09096d71e8f5d1858f183d374ee4cdab73d2d2a9103a",
+     "asset": "f7ced5c079bdce44-effect.toml",
+     "sha256": "f7ced5c079bdce44478e805928a3aed27e36ea1dd23282471360a560ccf3729a",
      "bytes": 644
     },
     {
      "name": "effect.wgsl",
-     "asset": "0ec7302366130b6e-effect.wgsl",
-     "sha256": "0ec7302366130b6ed2578d4434227dde3284405d0ec3254d1db90bb1664d5a0a",
-     "bytes": 2332
+     "asset": "2065837513c50116-effect.wgsl",
+     "sha256": "2065837513c5011656bbcf0f7ab33953b0cb9c830a1dd56575b17e2c128eb8d9",
+     "bytes": 2387
     }
    ]
   },
@@ -2045,7 +2045,7 @@
   },
   {
    "id": "nuvem.tr-hexagonos",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "transition",
    "group": "transition",
@@ -2062,7 +2062,7 @@
    "author": "Fernando Kuteken",
    "license": "MIT",
    "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/Hexagonalize.glsl",
-   "bytes": 4551,
+   "bytes": 4878,
    "cover": {
     "asset": "02852d77073da20d-nuvem.tr-hexagonos.webp",
     "sha256": "02852d77073da20d7c75687821be319914bbf292ff6de3d9e3734da72a2f5482",
@@ -2071,21 +2071,21 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "14c7a29aeb4fcbd5-effect.toml",
-     "sha256": "14c7a29aeb4fcbd5ac11146977639a3efde447463de4ba9f5702adfa28d94086",
+     "asset": "4f84240d1142c1a9-effect.toml",
+     "sha256": "4f84240d1142c1a9634e8b0dd8ac836c143d3fdfe6c92aff36ebbb4f42d5fc2c",
      "bytes": 658
     },
     {
      "name": "effect.wgsl",
-     "asset": "b15a02bb853588d4-effect.wgsl",
-     "sha256": "b15a02bb853588d4c48d9273f0d9cc72ae3c1c3021760ccf811147343b8dfa3f",
-     "bytes": 3893
+     "asset": "21279f9daecbed74-effect.wgsl",
+     "sha256": "21279f9daecbed74705042e47a189febcd16e57a206916fe646b0edc5338f778",
+     "bytes": 4220
     }
    ]
   },
   {
    "id": "nuvem.ex-buraco-negro",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "effect",
    "group": "extra",
@@ -2102,7 +2102,7 @@
    "author": "CapCraft BR",
    "license": "AGPL-3.0-or-later",
    "source": "original",
-   "bytes": 8389,
+   "bytes": 8419,
    "cover": {
     "asset": "a161159820d19015-nuvem.ex-buraco-negro.webp",
     "sha256": "a161159820d19015fbc2def878561d2ee2cf1fd09d83be603c1b875049a6e49e",
@@ -2111,21 +2111,21 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "b306ba34cd5c1e0b-effect.toml",
-     "sha256": "b306ba34cd5c1e0b8a84f7959403ff710c0e93b5c94af44064594f8f4cd88c98",
+     "asset": "078afaa12e563e73-effect.toml",
+     "sha256": "078afaa12e563e73b55a095207fe459e026061ade6ada69b121db51f8dc29b79",
      "bytes": 774
     },
     {
      "name": "effect.wgsl",
-     "asset": "22f65e0647618d39-effect.wgsl",
-     "sha256": "22f65e0647618d39a01015cb2b46038ba104a6c8f26498aa52e6510c22f18daa",
-     "bytes": 7615
+     "asset": "3585b90de3798759-effect.wgsl",
+     "sha256": "3585b90de37987591a4c862a57445908127bf774488218d84757b80e682e731f",
+     "bytes": 7645
     }
    ]
   },
   {
    "id": "nuvem.ex-prisma",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "effect",
    "group": "extra",
@@ -2142,7 +2142,7 @@
    "author": "CapCraft BR",
    "license": "AGPL-3.0-or-later",
    "source": "original",
-   "bytes": 7008,
+   "bytes": 7091,
    "cover": {
     "asset": "8cbefda645be2f6d-nuvem.ex-prisma.webp",
     "sha256": "8cbefda645be2f6df02f9af432c8373114545b999d771322106a097e337c21f8",
@@ -2151,15 +2151,15 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "caef7706a2ff128b-effect.toml",
-     "sha256": "caef7706a2ff128b3291d3d3f0924472aa83f7a43c82cdaa41ea51e59f4ef894",
+     "asset": "2eb7afdb69cc4a52-effect.toml",
+     "sha256": "2eb7afdb69cc4a52b906cd5f906669cc4c465dfde95b8391edd48fa472f77b4d",
      "bytes": 767
     },
     {
      "name": "effect.wgsl",
-     "asset": "f3a3ff9275d3eefe-effect.wgsl",
-     "sha256": "f3a3ff9275d3eefe8726ce32c11b04750c05d3e30982528860afbeabe8b15fee",
-     "bytes": 6241
+     "asset": "d7c7222c62bb59cd-effect.wgsl",
+     "sha256": "d7c7222c62bb59cdd858e812ff42bd5010dd47fbf93b90a3a7e1f4a29e3ff3f5",
+     "bytes": 6324
     }
    ]
   },
@@ -2284,7 +2284,7 @@
   },
   {
    "id": "nuvem.ex-runas",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "effect",
    "group": "extra",
@@ -2301,7 +2301,7 @@
    "author": "CapCraft BR",
    "license": "AGPL-3.0-or-later",
    "source": "original",
-   "bytes": 10135,
+   "bytes": 10268,
    "cover": {
     "asset": "677a475d2d55a18a-nuvem.ex-runas.webp",
     "sha256": "677a475d2d55a18a219190819ec6689e39fd8bb27490f3ffe670ce4868bdae7d",
@@ -2310,21 +2310,21 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "4712909e4f33a2f6-effect.toml",
-     "sha256": "4712909e4f33a2f6e0dc8912c445a7825ab67081d6dc08a991d8804319e366a8",
+     "asset": "7f51ae7eb93f0676-effect.toml",
+     "sha256": "7f51ae7eb93f06764af4073682903e9f3724cb11c2e12609a0b08f93447098cc",
      "bytes": 759
     },
     {
      "name": "effect.wgsl",
-     "asset": "2a5a9e50196cc9ec-effect.wgsl",
-     "sha256": "2a5a9e50196cc9ec2e1ab8e8827beb3bb48bab7a49404fe36bd67cb59d2a762f",
-     "bytes": 9376
+     "asset": "6bab798d1deefcbe-effect.wgsl",
+     "sha256": "6bab798d1deefcbec3cfe4e33425b48e5dd4775b1de7de606eac9c726d0416f4",
+     "bytes": 9509
     }
    ]
   },
   {
    "id": "nuvem.ex-submerso",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "effect",
    "group": "extra",
@@ -2341,7 +2341,7 @@
    "author": "CapCraft BR",
    "license": "AGPL-3.0-or-later",
    "source": "original",
-   "bytes": 6952,
+   "bytes": 6968,
    "cover": {
     "asset": "3b1155f109cb54b0-nuvem.ex-submerso.webp",
     "sha256": "3b1155f109cb54b0db9df78ed5814b6da8422997a2759db8e6d848337c81f53b",
@@ -2350,21 +2350,21 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "1c6b12440442bd8f-effect.toml",
-     "sha256": "1c6b12440442bd8f392e18d9773a56b03b8921d05c24f37637b33797980495fa",
+     "asset": "36f5a6cd816c0be9-effect.toml",
+     "sha256": "36f5a6cd816c0be97c5f3351ef62043e6e5f97c25e6a65efeb09adab27c8386a",
      "bytes": 669
     },
     {
      "name": "effect.wgsl",
-     "asset": "3922322ac9e0100f-effect.wgsl",
-     "sha256": "3922322ac9e0100f4ebe672ae59f08599c3b30ad8dd0c1acdd2ceab6a51a5170",
-     "bytes": 6283
+     "asset": "f6b953112d79b9c7-effect.wgsl",
+     "sha256": "f6b953112d79b9c77ebf0157581475b70872a3e06963dec8506d60d1a4fcafae",
+     "bytes": 6299
     }
    ]
   },
   {
    "id": "nuvem.ex-particulas",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "effect",
    "group": "extra",
@@ -2381,7 +2381,7 @@
    "author": "CapCraft BR",
    "license": "AGPL-3.0-or-later",
    "source": "original",
-   "bytes": 6237,
+   "bytes": 6251,
    "cover": {
     "asset": "cb7ac7a8d64bc4ac-nuvem.ex-particulas.webp",
     "sha256": "cb7ac7a8d64bc4acd40a9e32fafc4f2fc6876fa358ef80cbe21b87d2c8eebf9c",
@@ -2390,21 +2390,21 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "b54ab6d2eee8b038-effect.toml",
-     "sha256": "b54ab6d2eee8b038bbf89a785e2b46662ae3d3595d4213b35d61fb0444a6af8f",
+     "asset": "4ed868bd7cf90cad-effect.toml",
+     "sha256": "4ed868bd7cf90cadab250c116792170fbc348d2d2c1d5bd8f4027cbd610956c2",
      "bytes": 773
     },
     {
      "name": "effect.wgsl",
-     "asset": "89d261e5e7724268-effect.wgsl",
-     "sha256": "89d261e5e7724268de203e650ab252b945dca55c4b86cce10bb6423ec8d85523",
-     "bytes": 5464
+     "asset": "f6727599a692712f-effect.wgsl",
+     "sha256": "f6727599a692712fe2946b04d5b4ddab5f6044fce02c65c287b720feafbd9545",
+     "bytes": 5478
     }
    ]
   },
   {
    "id": "nuvem.ex-chuva-eletrica",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "effect",
    "group": "extra",
@@ -2421,7 +2421,7 @@
    "author": "CapCraft BR",
    "license": "AGPL-3.0-or-later",
    "source": "original",
-   "bytes": 7884,
+   "bytes": 7914,
    "cover": {
     "asset": "ec706d45e69e0260-nuvem.ex-chuva-eletrica.webp",
     "sha256": "ec706d45e69e0260c6b30388504b725a04e040646aeee7302ec1150d675a0eb0",
@@ -2430,21 +2430,21 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "156fd34b6170659a-effect.toml",
-     "sha256": "156fd34b6170659a1afc47d69bca29644c15b622af1fa41e42df05c3351ba6a6",
+     "asset": "f222095361826acf-effect.toml",
+     "sha256": "f222095361826acff966284eb07305d025679cb33efa6b1f68deb900701f2898",
      "bytes": 771
     },
     {
      "name": "effect.wgsl",
-     "asset": "ded1223caf7595c2-effect.wgsl",
-     "sha256": "ded1223caf7595c23d20d217de69eb017a68776ce9b238c51bc1fa82a9665e8a",
-     "bytes": 7113
+     "asset": "699d2fea72e26f22-effect.wgsl",
+     "sha256": "699d2fea72e26f2243d71fde41de86d4c5837d3b8c6342b8a67932aebf45253e",
+     "bytes": 7143
     }
    ]
   },
   {
    "id": "nuvem.ex-lente",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "effect",
    "group": "extra",
@@ -2461,7 +2461,7 @@
    "author": "CapCraft BR",
    "license": "AGPL-3.0-or-later",
    "source": "original",
-   "bytes": 7305,
+   "bytes": 7311,
    "cover": {
     "asset": "8a8580b0bc17c326-nuvem.ex-lente.webp",
     "sha256": "8a8580b0bc17c326206f07b198d8cdcdc5fbc9239f5d043b32987fc231bc45c3",
@@ -2470,21 +2470,21 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "dd5931e5345b8f6b-effect.toml",
-     "sha256": "dd5931e5345b8f6b08b64af772a797664a4dfa1d26adf148743c3d7d234c749d",
+     "asset": "c7abadb0ea64e098-effect.toml",
+     "sha256": "c7abadb0ea64e098cf3297b5497ca3b7898ef2a13d6a70712bb14cd8829c4186",
      "bytes": 674
     },
     {
      "name": "effect.wgsl",
-     "asset": "1c16274b0ad1ae59-effect.wgsl",
-     "sha256": "1c16274b0ad1ae59dbfcd9e44a84aba56fd4fb797bcf3bc4831663115e71b37f",
-     "bytes": 6631
+     "asset": "8cd0fe481764a552-effect.wgsl",
+     "sha256": "8cd0fe481764a552dd2b045d07d09c5fa44e716277c1512d0a3f505c9417bf47",
+     "bytes": 6637
     }
    ]
   },
   {
    "id": "nuvem.ex-onda-de-choque",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "effect",
    "group": "extra",
@@ -2501,7 +2501,7 @@
    "author": "CapCraft BR",
    "license": "AGPL-3.0-or-later",
    "source": "original",
-   "bytes": 6304,
+   "bytes": 6320,
    "cover": {
     "asset": "54081de53fb60554-nuvem.ex-onda-de-choque.webp",
     "sha256": "54081de53fb60554c66f3a7a96d938ab467da23987c7a20817592da90248b8a8",
@@ -2510,21 +2510,21 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "8ad0796d9c151ff8-effect.toml",
-     "sha256": "8ad0796d9c151ff802e14921afd3aac0c60527b9a5f7b556ac6a343a7e4f57cb",
+     "asset": "b1c2f77a400ba896-effect.toml",
+     "sha256": "b1c2f77a400ba8965ff889fe924982904febc50dc6e9652dee784c890e180361",
      "bytes": 741
     },
     {
      "name": "effect.wgsl",
-     "asset": "a5cc60eeff5250b7-effect.wgsl",
-     "sha256": "a5cc60eeff5250b7029671e0735b294bb3a36f950a1029fb0d56517638697fb4",
-     "bytes": 5563
+     "asset": "11a50b018232e78e-effect.wgsl",
+     "sha256": "11a50b018232e78ee86f5c346434413a5aea839354ce59eceeeafa7d4ca77114",
+     "bytes": 5579
     }
    ]
   },
   {
    "id": "nuvem.ex-estrelas",
-   "version": 1,
+   "version": 2,
    "minApp": 1700,
    "kind": "effect",
    "group": "extra",
@@ -2541,7 +2541,7 @@
    "author": "CapCraft BR",
    "license": "AGPL-3.0-or-later",
    "source": "original",
-   "bytes": 7084,
+   "bytes": 7165,
    "cover": {
     "asset": "2d24aea83051b9f3-nuvem.ex-estrelas.webp",
     "sha256": "2d24aea83051b9f3d1123f5c85f1b7844d62eccd189a34f577a8307218723176",
@@ -2550,15 +2550,15 @@
    "files": [
     {
      "name": "effect.toml",
-     "asset": "95e347a92103c5f7-effect.toml",
-     "sha256": "95e347a92103c5f7598ba01ce04df073278dc3863dba39e5cbccc3f9fc0188b0",
+     "asset": "93bd36648f9dcf8f-effect.toml",
+     "sha256": "93bd36648f9dcf8f453b3fb71ac69ee33ae98b570e5d29cdd81479fc19ab8438",
      "bytes": 808
     },
     {
      "name": "effect.wgsl",
-     "asset": "9388363fe3ab10ae-effect.wgsl",
-     "sha256": "9388363fe3ab10ae78612b0ecbae9b608dd8c947bede1a4540efa3ced809e2fa",
-     "bytes": 6276
+     "asset": "a3e8e8369b3f331f-effect.wgsl",
+     "sha256": "a3e8e8369b3f331f9aebe98cf65b7b6968dc6e57d6110b161bca20032aff6996",
+     "bytes": 6357
     }
    ]
   }

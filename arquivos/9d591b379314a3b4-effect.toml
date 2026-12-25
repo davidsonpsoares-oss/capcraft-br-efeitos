@@ -1,0 +1,46 @@
+format = 2
+
+# After "Swap" by gre, from gl-transitions (MIT).
+
+[effect]
+id = "nuvem.tr-troca"
+name = "Card Swap"
+version = 2
+kind = "transition"
+category = "3D"
+order = 140
+description = "The two shots change places like cards on a carousel."
+
+[[param]]
+key = "reflection"
+label = "Reflection"
+min = 0
+max = 100
+default = 45
+step = 1
+unit = "%"
+
+[[param]]
+key = "spread"
+label = "Spread"
+min = 40
+max = 120
+default = 58
+step = 1
+unit = "%"
+
+[[param]]
+key = "tilt"
+label = "Tilt"
+min = 0
+max = 100
+default = 45
+step = 1
+unit = "%"
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+
+[card]
+progress = 0.35

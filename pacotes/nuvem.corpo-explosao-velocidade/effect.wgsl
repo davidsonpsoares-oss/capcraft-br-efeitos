@@ -77,6 +77,11 @@ fn smoke(p: vec2<f32>, t: f32, salt: u32) -> f32 {
     return drifted(q, salt + 1u) * 0.5 + drifted(q * 2.1 + t, salt + 2u) * 0.3 + drifted(q * 4.3 - t, salt + 3u) * 0.2;
 }
 
+/// `x` times itself: pow() is undefined below nought.
+fn sq(x: f32) -> f32 {
+    return x * x;
+}
+
 fn effect(uv: vec2<f32>) -> vec4<f32> {
     let c = sample(uv);
     let k = params.amount / 100.0;
@@ -109,7 +114,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
         if (u < 0.0 || u > 1.0) { continue; }
         let side = (fract(a) - 0.5) * 6.28318 / n * r;
         let thin = 0.011 * sin(u * 3.14159) * (0.5 + chance(lot, 75u));
-        let line = exp(-pow(side / max(thin, 1e-4), 2.0)) * (1.0 - life) * (0.55 + 0.45 * along);
+        let line = exp(-sq(side / max(thin, 1e-4))) * (1.0 - life) * (0.55 + 0.45 * along);
         streak += line * 1.5;
         hot += line * line;
     }
@@ -118,13 +123,13 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     let far = length(q * vec2<f32>(0.85, 1.0));
     let blown = p * 2.7 - back * t * 3.0;
     let dust = smoke(blown, t * 0.9, 81u);
-    let body = smoothstep(1.5, 0.15, far + (dust - 0.5) * 1.5);
+    let body = 1.0 - smoothstep(0.15, 1.5, far + (dust - 0.5) * 1.5);
     let fine = threads(p * 3.6 - back * t * 3.2, t * 0.9, 91u);
     // drops thrown out
     let g = p * 13.0 - normalize(p + vec2<f32>(1e-3)) * t * 7.0;
     let cell = vec2<i32>(floor(g));
     let off = fract(g) - vec2<f32>(chance(cell, 95u), chance(cell, 96u)) * 0.6 - 0.2;
-    let drop = exp(-dot(off, off) * 90.0) * step(0.8, chance(cell, 97u)) * smoothstep(1.7, 0.5, r);
+    let drop = exp(-dot(off, off) * 90.0) * step(0.8, chance(cell, 97u)) * (1.0 - smoothstep(0.5, 1.7, r));
     let colour = hued(params.hue);
     let white = mix(colour, vec3<f32>(1.0), 0.7);
     let clear = 1.0 - body_at(uv);

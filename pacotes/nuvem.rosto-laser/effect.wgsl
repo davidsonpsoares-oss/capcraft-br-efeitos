@@ -64,6 +64,11 @@ fn lit(c: vec4<f32>, light: vec3<f32>, hides: f32) -> vec4<f32> {
     return vec4<f32>(sum / max(alpha, 1e-4), alpha);
 }
 
+/// `x` times itself: pow() is undefined below nought.
+fn sq(x: f32) -> f32 {
+    return x * x;
+}
+
 fn effect(uv: vec2<f32>) -> vec4<f32> {
     let c = sample(uv);
     var beam = 0.0;
@@ -85,8 +90,8 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
         let wide = (0.12 + far * 0.022) * (0.92 + 0.16 * drifted(vec2<f32>(far * 1.6 - t * 38.0, 2.0), 3u));
         let start = smoothstep(-0.12, 0.35, along);
         let hum = 0.9 + 0.1 * sin(t * 61.0) + 0.14 * (drifted(vec2<f32>(far * 0.7 - t * 22.0, t * 3.0), 5u) - 0.5);
-        beam += (exp(-pow(off / (wide * 1.55), 2.0)) * 1.5 + 0.5 * exp(-off / (wide * 3.6))) * start * hum * eye.w;
-        white += exp(-pow(off / (wide * 0.62), 2.0)) * start * eye.w;
+        beam += (exp(-sq(off / (wide * 1.55))) * 1.5 + 0.5 * exp(-off / (wide * 3.6))) * start * hum * eye.w;
+        white += exp(-sq(off / (wide * 0.62))) * start * eye.w;
         // where it leaves the eye
         let ring = length(at);
         let ray = max(0.03 / (abs(at.y) + 0.03) * exp(-abs(at.x) * 0.8), 0.03 / (abs(at.x) + 0.03) * exp(-abs(at.y) * 1.6));

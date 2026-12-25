@@ -51,6 +51,11 @@ fn seen_from(uv: vec2<f32>, hand: vec4<f32>, unit: f32) -> vec2<f32> {
     return vec2<f32>(dot(d, vec2<f32>(-up.y, up.x)), dot(d, up));
 }
 
+/// `x` times itself: pow() is undefined below nought.
+fn sq(x: f32) -> f32 {
+    return x * x;
+}
+
 fn effect(uv: vec2<f32>) -> vec4<f32> {
     let c = sample(uv);
     let k = params.amount / 100.0;
@@ -76,7 +81,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
         let cloud = drifted(s * 3.1 - t, 171u);
         let core = exp(-r * r * 5.5) * (0.8 + 0.2 * sin(t * 9.0));
         var one = colour * ball * (0.18 + cloud * 0.35 + pow(r, 5.0) * 0.9) + white * ball * (web * 1.1 + core * 1.7);
-        one += white * exp(-pow((r - 0.985) / 0.045, 2.0)) * 1.3;
+        one += white * exp(-sq((r - 0.985) / 0.045)) * 1.3;
         one += colour * exp(-max(r - 1.0, 0.0) * 2.1) * (1.0 - ball) * 0.5;
         // streaks of light that go round it
         for (var n = 0; n < 3; n++) {
@@ -86,11 +91,11 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
             let a = atan2(q.y, q.x) + t * (2.6 - f * 0.5);
             let tail = fract(a / 6.28318);
             let off = abs(length(q) - 1.0);
-            one += white * exp(-pow(off / 0.045, 2.0)) * tail * tail * 1.15;
+            one += white * exp(-sq(off / 0.045)) * tail * tail * 1.15;
         }
         // threads of it rising
         let rise = threads(vec2<f32>(p.x * 1.6, p.y * 0.8 - t * 1.2), t * 0.5, 181u);
-        one += colour * rise * smoothstep(0.4, 1.2, p.y) * smoothstep(3.0, 1.0, p.y) * exp(-p.x * p.x * 1.1) * 0.7;
+        one += colour * rise * smoothstep(0.4, 1.2, p.y) * (1.0 - smoothstep(1.0, 3.0, p.y)) * exp(-p.x * p.x * 1.1) * 0.7;
         light += one * hand.w;
         hides = max(hides, ball * 0.5 * hand.w);
     }

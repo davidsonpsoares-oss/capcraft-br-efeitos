@@ -1,5 +1,10 @@
 struct Params { distance: f32, tilt: f32 }
 
+/// `x` times itself: pow() is undefined below nought.
+fn sq(x: f32) -> f32 {
+    return x * x;
+}
+
 // 3D phone spin: the outgoing shot shrinks onto a phone, which spins half
 // about - glass, metal wall and all - and shows the incoming shot on its
 // other face before it fills the frame.
@@ -193,8 +198,8 @@ fn transition(uv: vec2<f32>, progress: f32) -> vec4<f32> {
         if (met.face == 0.0) {
             // The wall: brushed metal, a seam each side and lights sliding by.
             let facing = met.n.x * cos(yaw) + 0.25;
-            let light = metal(vec2<f32>(facing, met.n.y)) + vec3<f32>(0.55) * pow(1.0 - abs(met.at.x), 2.0) * (0.4 + 0.6 * edge_on);
-            let seam = 1.0 - 0.75 * smoothstep(0.12, 0.0, abs(abs(met.at.x) - 0.78));
+            let light = metal(vec2<f32>(facing, met.n.y)) + vec3<f32>(0.55) * sq(max(1.0 - abs(met.at.x), 0.0)) * (0.4 + 0.6 * edge_on);
+            let seam = 1.0 - 0.75 * (1.0 - smoothstep(0.0, 0.12, abs(abs(met.at.x) - 0.78)));
             face = vec4<f32>(light * seam * 0.6, 1.0);
         } else {
             let q = vec2<f32>(met.at.x * met.face, met.at.y);
@@ -207,7 +212,7 @@ fn transition(uv: vec2<f32>, progress: f32) -> vec4<f32> {
             }
             // The glass takes the room's light more the more it turns away.
             let graze = pow(clamp(edge_on, 0.0, 1.0), 3.0);
-            let band = smoothstep(0.16, 0.0, abs(q.x * 0.9 + q.y * 0.4 - (0.5 - turned) * 1.6));
+            let band = 1.0 - smoothstep(0.0, 0.16, abs(q.x * 0.9 + q.y * 0.4 - (0.5 - turned) * 1.6));
             let light = pic.rgb * (1.0 - 0.55 * graze) + vec3<f32>(0.75, 0.85, 1.0) * away * (band * 0.16 * smoothstep(0.02, 0.3, edge_on) + graze * 0.07);
             let grain = 1.6 / max(abs(cos(yaw)), 0.25);
             face = vec4<f32>(front(q, h, corner, bezel, px * grain, light), mix(1.0, pic.a, cover(rbox(q, h, corner), px)));

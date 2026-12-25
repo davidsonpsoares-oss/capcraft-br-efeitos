@@ -89,7 +89,7 @@ fn transition(uv: vec2<f32>, progress: f32) -> vec4<f32> {
     if (on > 0.0 && pic_on < 1.0) {
         // Glass: the shot behind blurred, bent at the rim and brightened.
         let turn = dither(uv);
-        let rim = smoothstep(0.03, 0.0, -d);
+        let rim = 1.0 - smoothstep(0.0, 0.03, -d);
         let bend = normalize(q / max(h, vec2<f32>(1e-3)) + vec2<f32>(1e-5)) * rim * rim * 0.05;
         let reach = 0.012 + params.glass / 100.0 * 0.06;
         var g = vec3<f32>(0.0);
@@ -97,7 +97,7 @@ fn transition(uv: vec2<f32>, progress: f32) -> vec4<f32> {
             g += from_at(clamp(uv + (tap(i, 12, turn) * reach - bend) / vec2<f32>(a, 1.0), vec2<f32>(0.0), vec2<f32>(1.0))).rgb;
         }
         g = g / 12.0;
-        g = g * 0.5 + vec3<f32>(0.2, 0.21, 0.23) + vec3<f32>(0.07) * smoothstep(h.y, -h.y, q.y);
+        g = g * 0.5 + vec3<f32>(0.2, 0.21, 0.23) + vec3<f32>(0.07) * (1.0 - smoothstep(-h.y, h.y, q.y));
         // Plain bars where a message would be, and a dot for news.
         let left = -rest.x + rest.y * 2.1;
         let bar_h = rest.y * 0.105;
@@ -110,8 +110,8 @@ fn transition(uv: vec2<f32>, progress: f32) -> vec4<f32> {
         g = mix(g, ink, cover(min(two, three), px * 1.5) * 0.4 * gone);
         let dot_at = length(q - vec2<f32>(rest.x - rest.y * 0.42, -rest.y * 0.38)) - rest.y * 0.1;
         g = mix(g, vec3<f32>(0.02, 0.32, 1.0), cover(dot_at, px * 1.5) * gone);
-        let lit = 0.35 + 0.65 * smoothstep(0.4, -1.0, q.y / h.y);
-        g += vec3<f32>(0.75) * smoothstep(0.004, 0.0, abs(d + 0.0025)) * lit * (1.0 - open);
+        let lit = 0.35 + 0.65 * (1.0 - smoothstep(-1.0, 0.4, q.y / h.y));
+        g += vec3<f32>(0.75) * (1.0 - smoothstep(0.0, 0.004, abs(d + 0.0025))) * lit * (1.0 - open);
         c = mix(c, vec4<f32>(g, 1.0), on);
     }
     if (pic_on > 0.0) {

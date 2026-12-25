@@ -61,7 +61,7 @@ fn night(rgb: vec3<f32>, level: f32, lean: vec3<f32>) -> vec3<f32> {
 fn ghost(p: vec2<f32>, s: f32, rim: f32) -> f32 {
     let q = abs(p);
     let d = max(q.x * 0.866 + q.y * 0.5, q.y) / s;
-    let pane = smoothstep(1.04, 0.9, d);
+    let pane = 1.0 - smoothstep(0.9, 1.04, d);
     return pane * (0.32 + rim * smoothstep(0.55, 0.98, d));
 }
 

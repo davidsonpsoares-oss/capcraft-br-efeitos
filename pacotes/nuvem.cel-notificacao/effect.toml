@@ -5,7 +5,7 @@ format = 2
 [effect]
 id = "nuvem.cel-notificacao"
 name = "Notification"
-version = 1
+version = 2
 kind = "transition"
 category = "Phone"
 order = 40

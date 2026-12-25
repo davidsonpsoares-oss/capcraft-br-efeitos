@@ -1,0 +1,49 @@
+format = 2
+
+# Written for CapCraft BR (AGPL-3.0-or-later).
+
+[effect]
+id = "nuvem.ex-lente"
+name = "Lens Flare"
+version = 2
+kind = "effect"
+category = "Extra"
+order = 100
+intensity = "amount"
+description = "A drifting anamorphic flare with its streak, halo and ghosts, taking the colours of the picture."
+
+[[param]]
+key = "amount"
+label = "Amount"
+type = "int"
+min = 0
+max = 100
+default = 85
+step = 1
+unit = "%"
+
+[[param]]
+key = "streak"
+label = "Streak"
+type = "int"
+min = 0
+max = 100
+default = 60
+step = 1
+unit = "%"
+
+[[param]]
+key = "speed"
+label = "Speed"
+type = "int"
+min = 0
+max = 100
+default = 40
+step = 1
+unit = "%"
+
+[wgsl]
+entry = "effect.wgsl"
+
+[card]
+moment = 1.2

@@ -102,7 +102,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
         let reach = 0.55 + 0.5 * hash(vec2<f32>(turn, f), 396.0);
         let x = start + lean * p.y + stray(p.y, seed);
         let thin = 0.0034 * (1.0 - 0.6 * p.y / reach);
-        let ends = smoothstep(reach, reach - 0.12, p.y);
+        let ends = 1.0 - smoothstep(reach - 0.12, reach, p.y);
         let d = abs(p.x - x);
         bolt += exp(-d * d / (thin * thin)) * ends * live * 1.5;
         glow += (0.0042 / (d + 0.006) + 0.35 * exp(-d * 13.0)) * ends * live;
@@ -127,7 +127,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
 
     // Cloud across the top, lit from inside by each strike.
     let cloud = cloudy(vec2<f32>(p.x * 3.0 - t * 0.12, p.y * 4.6), 441.0);
-    let roof = smoothstep(0.55, 0.0, uv.y) * smoothstep(0.3, 0.75, cloud);
+    let roof = (1.0 - smoothstep(0.0, 0.55, uv.y)) * smoothstep(0.3, 0.75, cloud);
 
     // Rain: three depths of streaks, slanting with the wind.
     var rain = 0.0;
@@ -141,7 +141,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
         let on = step(hash(vec2<f32>(lane, drop), 452.0 + f), params.rain / 100.0 * 0.62);
         let y = fract(fall);
         let x = abs(fract(g.x) - 0.5);
-        rain += on * smoothstep(0.16, 0.0, x) * smoothstep(0.62, 0.86, y) * smoothstep(0.9, 0.87, y) * (0.5 - 0.11 * f);
+        rain += on * (1.0 - smoothstep(0.0, 0.16, x)) * smoothstep(0.62, 0.86, y) * (1.0 - smoothstep(0.87, 0.9, y)) * (0.5 - 0.11 * f);
     }
 
     let hue = mix(tint, vec3<f32>(1.0), 0.2);

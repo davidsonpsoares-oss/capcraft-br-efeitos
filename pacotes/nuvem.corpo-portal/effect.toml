@@ -5,7 +5,7 @@ format = 2
 [effect]
 id = "nuvem.corpo-portal"
 name = "Portal"
-version = 1
+version = 2
 kind = "effect"
 category = "Body"
 order = 80

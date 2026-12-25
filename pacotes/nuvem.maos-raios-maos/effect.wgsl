@@ -51,26 +51,34 @@ fn seen_from(uv: vec2<f32>, hand: vec4<f32>, unit: f32) -> vec2<f32> {
     return vec2<f32>(dot(d, vec2<f32>(-up.y, up.x)), dot(d, up));
 }
 
+/// A lot drawn at every beat, `over` of the way to the next one's.
+fn between_beats(beat: f32, over: f32, row: i32, salt: u32) -> f32 {
+    let i = i32(beat);
+    return mix(chance(vec2<i32>(i, row), salt), chance(vec2<i32>(i + 1, row), salt), over);
+}
+
 /// The light of one bolt leaving the origin towards `way`, at `at`.
 fn bolt(at: vec2<f32>, angle: f32, reach: f32, salt: u32) -> f32 {
     let way = vec2<f32>(cos(angle), sin(angle));
     let along = dot(at, way);
     if (along < -0.2 || along > reach) { return 0.0; }
-    // it jumps to another path a dozen times a second
-    let beat = floor(frame.time * 13.0 + f32(salt) * 0.37);
-    let seed = beat * 17.3 + f32(salt) * 5.1;
+    // it finds another path six times a second, and slides over to it
+    let clock = frame.time * 6.0 + f32(salt) * 0.37;
+    let beat = floor(clock);
+    let over = smoothstep(0.35, 1.0, clock - beat);
+    let seed = beat + over;
     let far = along / reach;
     let bend = (drifted(vec2<f32>(along * 0.9, seed), salt) - 0.5) * 2.2
         + (drifted(vec2<f32>(along * 2.7, seed), salt + 1u) - 0.5) * 1.0
         + (drifted(vec2<f32>(along * 7.0, seed), salt + 2u) - 0.5) * 0.4;
     let off = abs(dot(at, vec2<f32>(-way.y, way.x)) - bend * smoothstep(0.0, 1.6, along));
     // a twig off it
-    let part = 0.3 + 0.4 * chance(vec2<i32>(i32(beat), 3), salt);
-    let lean = select(-1.0, 1.0, chance(vec2<i32>(i32(beat), 4), salt) > 0.5);
+    let part = 0.3 + 0.4 * between_beats(beat, over, 3, salt);
+    let lean = 2.0 * smoothstep(0.4, 0.6, between_beats(beat, over, 4, salt)) - 1.0;
     let twig = abs(off - lean * max(far - part, 0.0) * reach * 0.55 - bend * 0.12);
     let thin = 0.05 * (1.0 - far * 0.75);
     let line = thin / (off + thin * 0.55) + select(0.0, 0.55 * thin / (twig + thin * 0.6), far > part);
-    let alive = 0.35 + 0.65 * step(0.22, chance(vec2<i32>(i32(beat), 5), salt));
+    let alive = 0.75 + 0.25 * between_beats(beat, over, 5, salt);
     return line * line * (1.0 - smoothstep(0.55, 1.0, far)) * alive;
 }
 
@@ -92,7 +100,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
             let reach = 6.4 - abs(f - 3.0) * 1.2;
             glow += bolt(at, angle, reach, u32(n) * 7u + u32(i) * 60u + 3u) * hand.w;
         }
-        let flick = 0.7 + 0.5 * drifted(vec2<f32>(frame.time * 15.0, f32(i) * 5.0), 9u);
+        let flick = 0.85 + 0.2 * drifted(vec2<f32>(frame.time * 6.0, f32(i) * 5.0), 9u);
         glow += (exp(-dot(at, at) / 2.4) * 0.55 + exp(-dot(at, at) / 14.0) * 0.22) * flick * hand.w;
     }
     let colour = hued(params.hue);

@@ -1,0 +1,40 @@
+format = 2
+
+# Written for CapCraft BR (AGPL-3.0-or-later).
+
+[effect]
+id = "nuvem.cel-desbloqueio"
+name = "Unlock"
+version = 2
+kind = "transition"
+category = "Phone"
+order = 30
+description = "The outgoing shot frosts into a lock screen and slides up off the incoming one."
+
+[[param]]
+key = "blur"
+label = "Blur"
+type = "int"
+min = 0
+max = 100
+default = 60
+step = 1
+unit = "%"
+
+[[param]]
+key = "depth"
+label = "Depth"
+type = "int"
+min = 0
+max = 100
+default = 60
+step = 1
+unit = "%"
+
+[transition]
+entry = "effect.wgsl"
+xfade = "coverup"
+fallback = "cross-fade"
+
+[card]
+progress = 0.5

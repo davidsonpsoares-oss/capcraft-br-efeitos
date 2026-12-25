@@ -98,7 +98,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
             let inside = clamp(0.5 - (r - 1.0) / soft, 0.0, 1.0);
             push += q * size / z * 0.9 * inside * r * r;
             rim += inside * (0.05 + 0.75 * pow(clamp(r, 0.0, 1.0), 7.0) * (0.55 - 0.45 * q.y));
-            glint += inside * (smoothstep(0.24, 0.1, length(q - vec2<f32>(-0.38, -0.42))) + 0.45 * smoothstep(0.16, 0.05, length(q - vec2<f32>(0.42, 0.45))));
+            glint += inside * ((1.0 - smoothstep(0.1, 0.24, length(q - vec2<f32>(-0.38, -0.42)))) + 0.45 * (1.0 - smoothstep(0.05, 0.16, length(q - vec2<f32>(0.42, 0.45)))));
         }
     }
 

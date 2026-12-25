@@ -40,10 +40,15 @@ fn transition(uv: vec2<f32>, progress: f32) -> vec4<f32> {
     let ag = from_at(green);
     let bg = to_at(green);
     let mid = blend(ag, bg, m);
-    let c = vec3<f32>(mix(from_at(red).r, to_at(red).r, m), mid.g, mix(from_at(blue).b, to_at(blue).b, m));
+    // Where a channel lands on nothing, the picture's own stands in.
+    let far = blend(from_at(red), to_at(red), m);
+    let close = blend(from_at(blue), to_at(blue), m);
+    let c = vec3<f32>(mix(mid.r, far.r, far.a), mid.g, mix(mid.b, close.b, close.a));
     // The other shot haunts it, lighter, in the opposite direction.
     let ghost_at = mirrored(base - d * 1.6);
-    let ghost = max(from_at(ghost_at).rgb * m + to_at(ghost_at).rgb * (1.0 - m), vec3<f32>(0.0));
+    let gone = from_at(ghost_at);
+    let next = to_at(ghost_at);
+    let ghost = max(gone.rgb * gone.a * m + next.rgb * next.a * (1.0 - m), vec3<f32>(0.0));
     let echo = clamp(to_display(ghost), vec3<f32>(0.0), vec3<f32>(1.0)) * params.echo * 0.006 * env;
     return vec4<f32>(lit(c, echo), mid.a);
 }

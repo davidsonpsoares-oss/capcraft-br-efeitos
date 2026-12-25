@@ -110,6 +110,11 @@ fn blaze(at: vec2<f32>, tall: f32, burn: f32, speed: f32, salt: u32) -> vec4<f32
     return vec4<f32>(light, clamp(body * 0.5 + heat * 0.6 + spark * 0.4, 0.0, 1.0));
 }
 
+/// `x` times itself: pow() is undefined below nought.
+fn sq(x: f32) -> f32 {
+    return x * x;
+}
+
 fn effect(uv: vec2<f32>) -> vec4<f32> {
     let c = sample(uv);
     // to the side the face looks at; swung through below when it changes
@@ -126,7 +131,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     var hides = 0.0;
     if (along > -3.0 && along < tall * 1.5 && abs(off) < tall) {
         // hot air bends it upwards
-        let rise = select(1.0, -1.0, left > 0.5) * pow(max(along, 0.0) / tall, 2.0) * tall * 0.3;
+        let rise = select(1.0, -1.0, left > 0.5) * sq(max(along, 0.0) / tall) * tall * 0.3;
         off -= rise;
         let narrow = mix(0.55, 1.0, smoothstep(0.0, 4.0, along));
         let one = blaze(vec2<f32>(off / narrow, along), tall, 1.15, 1.35, 71u);

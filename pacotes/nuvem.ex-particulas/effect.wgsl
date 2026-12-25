@@ -88,8 +88,8 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
         let r = length(q) / size;
         // A tail below, thinning away.
         let below = max(q.y, 0.0);
-        let tail = exp(-abs(q.x) / size * (1.8 + below * 5.0)) * exp(-below * 5.5) * step(0.0, q.y) * smoothstep(0.98, 0.7, q.y);
-        let fade = smoothstep(0.5, 0.3, abs(q.x));
+        let tail = exp(-abs(q.x) / size * (1.8 + below * 5.0)) * exp(-below * 5.5) * step(0.0, q.y) * (1.0 - smoothstep(0.7, 0.98, q.y));
+        let fade = 1.0 - smoothstep(0.3, 0.5, abs(q.x));
         let core = exp(-r * r * 0.9);
         let halo = 0.24 * exp(-r * 0.62) * fade * fade;
         let one = (core * 1.7 + halo + tail * 0.75) * blink;

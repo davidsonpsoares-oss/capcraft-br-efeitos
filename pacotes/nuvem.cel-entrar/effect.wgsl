@@ -145,8 +145,8 @@ fn transition(uv: vec2<f32>, progress: f32) -> vec4<f32> {
             pic = from_at(on_screen(q + push * swipe, h));
         }
         let seam = smoothstep(0.0, 0.05, swipe) * (1.0 - smoothstep(0.95, 1.0, swipe));
-        pic = vec4<f32>(pic.rgb * (1.0 - seam * 0.85 * smoothstep(px * 5.0, px * 2.0, abs(q.y - line))), pic.a);
-        let sheen = smoothstep(0.05, 0.0, abs(q.x * 0.8 + q.y * 0.35 - lean * 0.9 + 0.05) - 0.05) * 0.05 * away;
+        pic = vec4<f32>(pic.rgb * (1.0 - seam * 0.85 * (1.0 - smoothstep(px * 2.0, px * 5.0, abs(q.y - line)))), pic.a);
+        let sheen = (1.0 - smoothstep(0.0, 0.05, abs(q.x * 0.8 + q.y * 0.35 - lean * 0.9 + 0.05) - 0.05)) * 0.05 * away;
         let light = pic.rgb + vec3<f32>(sheen);
         let face = front(q, h, corner, bezel, px * 1.4, light);
         c = mix(c, vec4<f32>(face, mix(1.0, pic.a, cover(rbox(q, h, corner), px))), inside);

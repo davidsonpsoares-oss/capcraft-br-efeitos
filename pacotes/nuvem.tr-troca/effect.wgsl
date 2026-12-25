@@ -60,7 +60,7 @@ fn card(below: vec4<f32>, h: vec3<f32>, incoming: bool, soft: vec2<f32>, light: 
         let f = shine * (1.0 - q.y);
         var g = vec4<f32>(0.0);
         if (incoming) { g = in_up(q); } else { g = out_up(q); }
-        c = over(c, vec4<f32>(dim(g, light * f).rgb, g.a), k * smoothstep(1.0, 0.5, q.y));
+        c = over(c, vec4<f32>(dim(g, light * f).rgb, g.a), k * (1.0 - smoothstep(0.5, 1.0, q.y)));
     }
     let m = cover(h.yz, soft);
     if (m > 0.0) {

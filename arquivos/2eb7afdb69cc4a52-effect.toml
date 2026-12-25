@@ -1,0 +1,57 @@
+format = 2
+
+# Written for CapCraft BR (AGPL-3.0-or-later).
+
+[effect]
+id = "nuvem.ex-prisma"
+name = "Prism"
+version = 2
+kind = "effect"
+category = "Extra"
+order = 20
+intensity = "amount"
+description = "Rainbow light split by a prism sweeps over the picture, its edges parted into colours."
+
+[[param]]
+key = "amount"
+label = "Amount"
+type = "int"
+min = 0
+max = 100
+default = 75
+step = 1
+unit = "%"
+
+[[param]]
+key = "split"
+label = "Color split"
+type = "int"
+min = 0
+max = 100
+default = 50
+step = 1
+unit = "%"
+
+[[param]]
+key = "speed"
+label = "Speed"
+type = "int"
+min = 0
+max = 100
+default = 40
+step = 1
+unit = "%"
+
+[wgsl]
+entry = "effect.wgsl"
+
+[[wgsl.pass]]
+target = "across"
+shrink = ["6", "2"]
+
+[[wgsl.pass]]
+target = "down"
+shrink = ["6", "6"]
+
+[card]
+moment = 1.2

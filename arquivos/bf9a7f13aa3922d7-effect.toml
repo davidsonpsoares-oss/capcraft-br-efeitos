@@ -1,0 +1,46 @@
+format = 2
+
+# After "LightningRift" by gre, from gl-transitions (MIT).
+
+[effect]
+id = "nuvem.tr-raio"
+name = "Lightning Rift"
+version = 2
+kind = "transition"
+category = "Light"
+order = 210
+description = "Lightning cracks the picture open and the cracks widen."
+
+[[param]]
+key = "strikes"
+label = "Strikes"
+min = 1
+max = 4
+default = 3
+step = 1
+
+[[param]]
+key = "jag"
+label = "Jagged"
+min = 0
+max = 100
+default = 60
+step = 1
+unit = "%"
+
+[[param]]
+key = "glow"
+label = "Glow"
+min = 0
+max = 100
+default = 60
+step = 1
+unit = "%"
+
+[transition]
+entry = "effect.wgsl"
+xfade = "dissolve"
+fallback = "cross-fade"
+
+[card]
+progress = 0.5

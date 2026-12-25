@@ -5,7 +5,7 @@ format = 2
 [effect]
 id = "nuvem.tr-filme"
 name = "Burning Film"
-version = 1
+version = 2
 kind = "transition"
 category = "Light"
 order = 200

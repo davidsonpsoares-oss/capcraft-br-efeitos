@@ -43,7 +43,9 @@ fn transition(uv: vec2<f32>, progress: f32) -> vec4<f32> {
     for (var i = 0; i < TAPS; i++) {
         let a = f32(i) * 2.39996 + turn;
         let o = mirrored(at + vec2<f32>(cos(a) / ratio, sin(a)) * radius * sqrt((f32(i) + 0.5) / f32(TAPS)));
-        if (before) { haze += from_at(o).rgb; } else { haze += to_at(o).rgb; }
+        var one = vec4<f32>(0.0);
+        if (before) { one = from_at(o); } else { one = to_at(o); }
+        haze += one.rgb * one.a;
     }
     haze = clamp(to_display(max(haze / f32(TAPS), vec3<f32>(0.0))), vec3<f32>(0.0), vec3<f32>(1.0));
     let glow = params.glow * 0.01;

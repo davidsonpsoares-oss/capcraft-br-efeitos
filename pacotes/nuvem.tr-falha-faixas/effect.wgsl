@@ -40,7 +40,7 @@ fn shot(p: vec2<f32>, incoming: bool) -> vec4<f32> {
 fn transition(uv: vec2<f32>, progress: f32) -> vec4<f32> {
     if (progress <= 0.0) { return from_at(uv); }
     if (progress >= 1.0) { return to_at(uv); }
-    let env = pow(sin(PI * progress), 1.5);
+    let env = pow(max(sin(PI * progress), 0.0), 1.5);
     let tick = floor(progress * 18.0) + 1.0;
     // The bands slide and break up anew on every tick.
     let wide = floor(uv.y * params.bands + 3.0 * hash(vec2<f32>(tick, 5.0), 1.0));

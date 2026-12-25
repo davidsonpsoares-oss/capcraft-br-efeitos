@@ -5,7 +5,7 @@ format = 2
 [effect]
 id = "nuvem.rosto-boca-dragao"
 name = "Boca de dragão"
-version = 1
+version = 2
 kind = "effect"
 category = "Face"
 order = 40

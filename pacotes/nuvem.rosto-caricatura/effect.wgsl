@@ -64,6 +64,11 @@ fn lit(c: vec4<f32>, light: vec3<f32>, hides: f32) -> vec4<f32> {
     return vec4<f32>(sum / max(alpha, 1e-4), alpha);
 }
 
+/// `x` times itself: pow() is undefined below nought.
+fn sq(x: f32) -> f32 {
+    return x * x;
+}
+
 fn effect(uv: vec2<f32>) -> vec4<f32> {
     let k = params.amount / 100.0 * params.pose.z;
     // the head grows from the neck up: the chin stays where it is
@@ -80,6 +85,6 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     let read = put_back(at * vec2<f32>(shrink, shrink) + chin, between());
     let c = sample(read);
     // a thin light round it, as on its card
-    let rim = exp(-pow((r - 1.12) / 0.1, 2.0)) * neck * 0.10 * k;
+    let rim = exp(-sq((r - 1.12) / 0.1)) * neck * 0.10 * k;
     return lit(c, hued(params.hue) * rim * c.a, 0.0);
 }

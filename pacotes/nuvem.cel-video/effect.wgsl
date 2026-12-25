@@ -1,5 +1,15 @@
 struct Params { size: f32, tilt: f32, sway: f32, background: f32 }
 
+/// `x` times itself: pow() is undefined below nought.
+fn sq(x: f32) -> f32 {
+    return x * x;
+}
+
+/// A colour carrying its own cover, to be summed.
+fn weighed(c: vec4<f32>) -> vec4<f32> {
+    return vec4<f32>(c.rgb * c.a, c.a);
+}
+
 // Video in a phone: the clip on a floating phone, with its body, its metal
 // wall and the light on its glass, before a wide blur of the same picture.
 // The first two passes are the blur, across and then down.
@@ -153,7 +163,7 @@ fn across(uv: vec2<f32>) -> vec4<f32> {
         let x = f32(i) / 7.0;
         let w = exp(-x * x * 3.2);
         let at = clamp((uv.x - 0.5) * 0.82 + 0.5 + x * reach() * 1.6 / wide(), 0.0, 1.0);
-        sum += sample(vec2<f32>(at, uv.y)) * w;
+        sum += weighed(sample(vec2<f32>(at, uv.y))) * w;
         all += w;
     }
     return sum / all;
@@ -194,7 +204,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     var c = vec4<f32>(0.0);
     if (inside < 1.0) {
         var back = down_at(uv);
-        back = vec4<f32>(saturation(back.rgb, 1.45), back.a);
+        back = vec4<f32>(saturation(back.rgb / max(back.a, 1e-5), 1.45), back.a);
         let m = max(vec2<f32>(a, 1.0), vec2<f32>(0.7));
         let fall = 1.0 - smoothstep(0.15, 0.8, length(p / m));
         let slim = vec2<f32>(body.x * abs(cos(yaw)) + thick * abs(sin(yaw)), body.y);
@@ -208,15 +218,15 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     if (inside > 0.0) {
         var face: vec4<f32>;
         if (met.face == 0.0) {
-            let light = metal(vec2<f32>(met.n.x * cos(yaw) + 0.25, met.n.y)) + vec3<f32>(0.5) * pow(1.0 - abs(met.at.x), 2.0) * abs(sin(yaw)) * 1.6;
-            let seam = 1.0 - 0.75 * smoothstep(0.12, 0.0, abs(abs(met.at.x) - 0.78));
+            let light = metal(vec2<f32>(met.n.x * cos(yaw) + 0.25, met.n.y)) + vec3<f32>(0.5) * sq(max(1.0 - abs(met.at.x), 0.0)) * abs(sin(yaw)) * 1.6;
+            let seam = 1.0 - 0.75 * (1.0 - smoothstep(0.0, 0.12, abs(abs(met.at.x) - 0.78)));
             face = vec4<f32>(light * seam * 0.6, 1.0);
         } else {
             let q = met.at;
             let pic = sample(on_screen(q, h));
             // A window's light lies across the glass and slides as it sways.
             let lie = q.x * 0.9 + q.y * 0.42 + yaw * 0.9;
-            let window = smoothstep(-0.02, 0.0, lie - h.x * 0.55) * smoothstep(0.16, 0.12, lie - h.x * 0.55) + 0.6 * smoothstep(0.185, 0.19, lie - h.x * 0.55) * smoothstep(0.22, 0.215, lie - h.x * 0.55);
+            let window = smoothstep(-0.02, 0.0, lie - h.x * 0.55) * (1.0 - smoothstep(0.12, 0.16, lie - h.x * 0.55)) + 0.6 * smoothstep(0.185, 0.19, lie - h.x * 0.55) * (1.0 - smoothstep(0.215, 0.22, lie - h.x * 0.55));
             let light = pic.rgb + vec3<f32>(0.8, 0.9, 1.0) * window * 0.045;
             face = vec4<f32>(front(q, h, corner, bezel, px * 1.5, light), mix(1.0, pic.a, cover(rbox(q, h, corner), px)));
         }

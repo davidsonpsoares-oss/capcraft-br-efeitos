@@ -77,6 +77,11 @@ fn smoke(p: vec2<f32>, t: f32, salt: u32) -> f32 {
     return drifted(q, salt + 1u) * 0.5 + drifted(q * 2.1 + t, salt + 2u) * 0.3 + drifted(q * 4.3 - t, salt + 3u) * 0.2;
 }
 
+/// `x` times itself: pow() is undefined below nought.
+fn sq(x: f32) -> f32 {
+    return x * x;
+}
+
 fn effect(uv: vec2<f32>) -> vec4<f32> {
     let c = sample(uv);
     let k = params.amount / 100.0;
@@ -102,7 +107,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     // the ring, its edge never still
     let shake = (drifted(vec2<f32>(angle * 3.0 + sin(angle * 2.0), t * 3.0), 121u) - 0.5) * 0.03;
     let d = abs(r - 0.985 + shake);
-    light += white * (exp(-pow(d / 0.018, 2.0)) * 2.4 + exp(-d / 0.05) * 0.65);
+    light += white * (exp(-sq(d / 0.018)) * 2.4 + exp(-d / 0.05) * 0.65);
     light += colour * exp(-d / 0.17) * 0.42;
     // fog and flares outside
     let fog = smoke(p * 1.7 + vec2<f32>(t * 0.15, 0.0), t * 0.25, 131u);
@@ -113,12 +118,12 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     let below = p.y - 1.0;
     if (below > -0.02) {
         let ripple = drifted(vec2<f32>(p.x * 6.0, below * 26.0 - t * 1.2), 151u);
-        let wideness = exp(-pow(p.x / (0.75 + below * 0.4), 2.0));
+        let wideness = exp(-sq(p.x / (0.75 + below * 0.4)));
         light += colour * wideness * exp(-below * 3.4) * (0.2 + ripple * ripple * 1.5) * 0.9 * smoothstep(-0.02, 0.03, below);
     }
     light *= clear;
     let edge = person_edge(uv);
-    light += white * exp(-max(edge, 0.0) / 0.004) * exp(min(edge, 0.0) / 0.005) * 0.6 * smoothstep(1.15, 0.9, r);
+    light += white * exp(-max(edge, 0.0) / 0.004) * exp(min(edge, 0.0) / 0.005) * 0.6 * (1.0 - smoothstep(0.9, 1.15, r));
     let hides = inside * clear * 0.86 * k;
     return lit(c, light * k, hides);
 }

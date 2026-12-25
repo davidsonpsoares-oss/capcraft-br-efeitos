@@ -5,7 +5,7 @@ format = 2
 [effect]
 id = "nuvem.corpo-fantasma"
 name = "Fantasma"
-version = 1
+version = 2
 kind = "effect"
 category = "Body"
 order = 70

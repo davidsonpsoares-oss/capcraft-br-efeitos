@@ -1,0 +1,47 @@
+format = 2
+
+# After "Hexagonalize" by Fernando Kuteken, from gl-transitions (MIT).
+
+[effect]
+id = "nuvem.tr-hexagonos"
+name = "Honeycomb"
+version = 2
+kind = "transition"
+category = "Mask"
+order = 340
+description = "The picture breaks into hexagons that turn over one by one."
+
+[[param]]
+key = "size"
+label = "Size"
+min = 15
+max = 100
+default = 50
+step = 1
+unit = "%"
+
+[[param]]
+key = "border"
+label = "Edges"
+min = 0
+max = 100
+default = 60
+step = 1
+unit = "%"
+
+[[param]]
+key = "stagger"
+label = "Stagger"
+min = 0
+max = 100
+default = 60
+step = 1
+unit = "%"
+
+[transition]
+entry = "effect.wgsl"
+xfade = "pixelize"
+fallback = "cross-fade"
+
+[card]
+progress = 0.4

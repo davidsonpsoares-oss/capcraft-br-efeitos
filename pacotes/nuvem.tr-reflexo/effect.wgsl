@@ -73,7 +73,7 @@ fn transition(uv: vec2<f32>, progress: f32) -> vec4<f32> {
         let at = src * (0.45 - 0.42 * k - 0.08 * sin(k * 2.3));
         let size = 0.025 + 0.06 * fract(k * 0.618 + 0.2);
         let g = length(q - at) / size;
-        let disc = smoothstep(1.0, 0.8, g) * (0.35 + 0.65 * smoothstep(0.4, 0.95, g));
+        let disc = (1.0 - smoothstep(0.8, 1.0, g)) * (0.35 + 0.65 * smoothstep(0.4, 0.95, g));
         var hue = mix(tint, vec3<f32>(1.0, 0.65, 0.35), fract(k * 0.53));
         hue = mix(hue, vec3<f32>(0.5, 1.0, 0.6), step(4.5, k) * 0.6);
         ghosts += disc * hue * 0.7;

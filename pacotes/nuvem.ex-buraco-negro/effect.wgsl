@@ -74,12 +74,12 @@ fn fire(r: f32, turns: f32, t: f32) -> vec3<f32> {
     let wind = turns - 0.22 * log(max(r, 0.1)) * 2.0;
     let threads = ringed(r * 13.0, wind + t * 0.11, 7.0, 21.0) * 0.55 + ringed(r * 31.0, wind + t * 0.15, 13.0, 22.0) * 0.45;
     let clumps = ringed(r * 3.0, wind + t * 0.13, 5.0, 23.0);
-    let heat = smoothstep(1.25, 1.5, r) * exp(-(r - 1.4) * 1.15) * smoothstep(4.4, 2.6, r);
+    let heat = smoothstep(1.25, 1.5, r) * exp(-(r - 1.4) * 1.15) * (1.0 - smoothstep(2.6, 4.4, r));
     let glow = heat * (0.22 + 1.9 * threads * threads) * (0.55 + 0.9 * clumps);
     let far = smoothstep(1.4, 3.4, r);
     let hue = mix(vec3<f32>(1.0, 0.62, 0.3), vec3<f32>(1.0, 0.2, 0.035), far);
     // Out at its hem the last of the gas has cooled to blue.
-    return hue * glow * 3.6 + vec3<f32>(0.05, 0.35, 0.6) * threads * threads * smoothstep(2.6, 3.4, r) * smoothstep(4.6, 3.5, r) * 0.45;
+    return hue * glow * 3.6 + vec3<f32>(0.05, 0.35, 0.6) * threads * threads * smoothstep(2.6, 3.4, r) * (1.0 - smoothstep(3.5, 4.6, r)) * 0.45;
 }
 
 fn effect(uv: vec2<f32>) -> vec4<f32> {
@@ -122,7 +122,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     let id = floor(sky);
     let at = fract(sky) - vec2<f32>(0.25 + 0.5 * hash(id, 41.0), 0.25 + 0.5 * hash(id, 42.0));
     let lit = step(0.9, hash(id, 43.0)) * (0.6 + 0.4 * sin(t * 3.0 + hash(id, 44.0) * 6.28));
-    c += vec3<f32>(0.6, 0.9, 1.0) * lit * smoothstep(0.07, 0.0, length(at)) * smoothstep(1.6, 2.4, r);
+    c += vec3<f32>(0.6, 0.9, 1.0) * lit * (1.0 - smoothstep(0.0, 0.07, length(at))) * smoothstep(1.6, 2.4, r);
 
     // The disc, tilted: its far half first, bent over the shadow.
     let q = spin(p, 0.33);
@@ -134,7 +134,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     let near = smoothstep(-0.05, 0.05, q.y);
     c += fire(disc_r, disc_turn, t) * side * (1.0 - near) * smoothstep(1.0, 1.25, r);
     let bent_turn = atan2(q.y, q.x) / 6.2831853;
-    let above = smoothstep(0.25, -0.35, q.y / r);
+    let above = 1.0 - smoothstep(-0.35, 0.25, q.y / r);
     let arch = fire(1.38 + (r - 1.06) * mix(3.4, 1.9, above), bent_turn, t * 1.2) * step(1.0, r) * mix(0.28, 1.1, above);
     c += arch * side;
 

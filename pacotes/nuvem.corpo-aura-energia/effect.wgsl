@@ -99,7 +99,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     let lot = vec2<f32>(chance(cell, 21u), chance(cell, 22u)) * 0.6 + 0.2;
     let off = fract(g) - lot;
     let grain = 0.05 + 0.09 * chance(cell, 23u);
-    let spark = exp(-dot(off, off) / (grain * grain)) * step(0.72, chance(cell, 24u)) * smoothstep(reach * 2.5, reach * 0.8, out) * smoothstep(0.0, 0.01, edge);
+    let spark = exp(-dot(off, off) / (grain * grain)) * step(0.72, chance(cell, 24u)) * (1.0 - smoothstep(reach * 0.8, reach * 2.5, out)) * smoothstep(0.0, 0.01, edge);
     let colour = hued(params.hue);
     let white = mix(colour, vec3<f32>(1.0), 0.65);
     let clear = 1.0 - body_at(uv);
@@ -107,5 +107,5 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     light += white * near * web * web * 1.3 * clear;
     light += white * rim * 1.5 + colour * inner * 0.35;
     light += white * spark * 1.7 * clear;
-    return lit(c, light * k * smoothstep(reach * 2.6, reach * 1.4, edge), 0.0);
+    return lit(c, light * k * (1.0 - smoothstep(reach * 1.4, reach * 2.6, edge)), 0.0);
 }

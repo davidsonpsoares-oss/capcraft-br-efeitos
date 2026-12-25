@@ -75,7 +75,8 @@ fn transition(uv: vec2<f32>, progress: f32) -> vec4<f32> {
     for (var i = 0; i < 4; i++) {
         let k = f32(i);
         if (k >= n) { break; }
-        let age = progress - (0.04 + 0.3 * k / max(n - 1.0, 1.0));
+        // Three flashes at the most: a fourth bolt strikes with the third.
+        let age = progress - (0.04 + 0.3 * min(k, 2.0) / max(min(n, 3.0) - 1.0, 1.0));
         if (age <= 0.0) { break; }
         // The middle first, then to either side of it.
         let slot = floor((n - 1.0) * 0.5) + select(-k * 0.5, (k + 1.0) * 0.5, (i & 1) == 1);
@@ -83,7 +84,7 @@ fn transition(uv: vec2<f32>, progress: f32) -> vec4<f32> {
         let d = bolt(p, k + 1.0, x0, age, wide);
         let w = 0.003 + 0.022 * sqrt(age);
         e = min(e, d - w);
-        let flicker = 0.75 + 0.5 * zigzag(age * 60.0 + k * 7.0 + 300.0);
+        let flicker = 0.75 + 0.15 * zigzag(age * 12.0 + k * 7.0 + 300.0);
         heat += smoothstep(0.0, 0.008, age) * exp(-age * 9.0) * flicker * (exp(-max(d - w, 0.0) * 22.0) + 0.16);
     }
     e -= grow;

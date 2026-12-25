@@ -1,6 +1,16 @@
 // After "SimpleZoom" by 0gust1, from gl-transitions (MIT). See origem.json.
 struct Params { zoom: f32, blur: f32 }
 
+/// A colour carrying its own cover, to be summed.
+fn weighed(c: vec4<f32>) -> vec4<f32> {
+    return vec4<f32>(c.rgb * c.a, c.a);
+}
+
+/// The mean of `n` colours summed that way.
+fn settled(sum: vec4<f32>, n: f32) -> vec4<f32> {
+    return vec4<f32>(sum.rgb / max(sum.a, 1e-5), sum.a / n);
+}
+
 // Past an edge the picture is met again, mirrored.
 fn mirrored(p: vec2<f32>) -> vec2<f32> {
     return 1.0 - abs(1.0 - (p - 2.0 * floor(p * 0.5)));
@@ -33,8 +43,8 @@ fn transition(uv: vec2<f32>, progress: f32) -> vec4<f32> {
     var b = vec4<f32>(0.0);
     for (var i = 0; i < TAPS; i++) {
         let k = 1.0 - len * ((f32(i) + jitter) / f32(TAPS) - 0.5);
-        if (m < 1.0) { a += from_at(mirrored(d * scale_a * k + 0.5)); }
-        if (m > 0.0) { b += to_at(mirrored(d * scale_b * k + 0.5)); }
+        if (m < 1.0) { a += weighed(from_at(mirrored(d * scale_a * k + 0.5))); }
+        if (m > 0.0) { b += weighed(to_at(mirrored(d * scale_b * k + 0.5))); }
     }
-    return blend(a / f32(TAPS), b / f32(TAPS), m);
+    return blend(settled(a, f32(TAPS)), settled(b, f32(TAPS)), m);
 }

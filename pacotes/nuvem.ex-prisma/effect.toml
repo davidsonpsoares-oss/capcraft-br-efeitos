@@ -5,7 +5,7 @@ format = 2
 [effect]
 id = "nuvem.ex-prisma"
 name = "Prism"
-version = 1
+version = 2
 kind = "effect"
 category = "Extra"
 order = 20

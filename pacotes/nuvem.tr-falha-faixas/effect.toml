@@ -5,7 +5,7 @@ format = 2
 [effect]
 id = "nuvem.tr-falha-faixas"
 name = "Glitch Bands"
-version = 1
+version = 2
 kind = "transition"
 category = "Glitch"
 order = 150

@@ -1,0 +1,40 @@
+format = 2
+
+# Written for CapCraft BR (AGPL-3.0-or-later).
+
+[effect]
+id = "nuvem.cel-entrar"
+name = "Into the Phone"
+version = 2
+kind = "transition"
+category = "Phone"
+order = 20
+description = "The camera pulls back from a phone playing the outgoing shot, then dives into the incoming one."
+
+[[param]]
+key = "distance"
+label = "Distance"
+type = "int"
+min = 0
+max = 100
+default = 50
+step = 1
+unit = "%"
+
+[[param]]
+key = "tilt"
+label = "Tilt"
+type = "int"
+min = 0
+max = 100
+default = 60
+step = 1
+unit = "%"
+
+[transition]
+entry = "effect.wgsl"
+xfade = "zoomin"
+fallback = "cross-fade"
+
+[card]
+progress = 0.5

@@ -1,5 +1,10 @@
 struct Params { amount: f32, size: f32, hue: f32, speed: f32 }
 
+/// `x` times itself: pow() is undefined below nought.
+fn sq(x: f32) -> f32 {
+    return x * x;
+}
+
 // Magic runes. A great wheel of light: two rims, a band of signs of our own
 // making between them, an inner ring with four medallions, points of light at
 // the quarters, a ribbon winding round it all and sparks rising.
@@ -122,19 +127,19 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
         let along = (fract(round_at * n) - 0.5) * 6.2831853 / n * 0.865;
         let s = vec2<f32>(along, 0.865 - r) / 0.1;
         let wave = 0.5 + 0.5 * sin(id / n * 12.5663706 - t * 1.6);
-        l += beam(sign_at(s, id + 3.0) * 0.1, w * 1.15) * (0.4 + 1.0 * wave * wave) * smoothstep(0.1, 0.07, abs(r - 0.865));
+        l += beam(sign_at(s, id + 3.0) * 0.1, w * 1.15) * (0.4 + 1.0 * wave * wave) * (1.0 - smoothstep(0.07, 0.1, abs(r - 0.865)));
 
         // Ticks counting round the other way.
         let tick_at = turn / 6.2831853 * 72.0 - t * 0.9;
         let tick = abs(fract(tick_at) - 0.5) * 6.2831853 / 72.0 * r;
         let long = select(0.018, 0.04, abs(fract(floor(tick_at) / 6.0)) < 0.1);
-        l += 0.45 * exp(-pow(tick / (w * 0.8), 2.0)) * smoothstep(w, 0.0, abs(r - 0.735 + long * 0.5) - long * 0.5);
+        l += 0.45 * exp(-sq(tick / (w * 0.8))) * (1.0 - smoothstep(0.0, w, abs(r - 0.735 + long * 0.5) - long * 0.5));
 
         // Two squares turning through each other between the rings.
         let q1 = abs(spin(p, t * 0.12));
         let q2 = abs(spin(p, 0.785398 - t * 0.12));
-        l += 0.38 * beam(max(q1.x, q1.y) - 0.515, w * 0.7) * smoothstep(0.74, 0.7, r);
-        l += 0.38 * beam(max(q2.x, q2.y) - 0.515, w * 0.7) * smoothstep(0.74, 0.7, r);
+        l += 0.38 * beam(max(q1.x, q1.y) - 0.515, w * 0.7) * (1.0 - smoothstep(0.7, 0.74, r));
+        l += 0.38 * beam(max(q2.x, q2.y) - 0.515, w * 0.7) * (1.0 - smoothstep(0.7, 0.74, r));
 
         // Four medallions on the inner ring: moon, sun, whorl and gem.
         let m = spin(p, -t * 0.05);
@@ -159,7 +164,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
             let g = abs(mp);
             sd = min(abs(g.x * 0.86 + g.y * 0.5 - 0.04) - 0.006, g.x * 0.86 + g.y * 0.5 - 0.01);
         }
-        l += 1.1 * smoothstep(w * 1.3, 0.0, sd) + 0.2 * exp(-max(sd, 0.0) / w * 0.4);
+        l += 1.1 * (1.0 - smoothstep(0.0, w * 1.3, sd)) + 0.2 * exp(-max(sd, 0.0) / w * 0.4);
 
         // Points of light at the quarters of the rim.
         let throb = 0.85 + 0.15 * sin(t * 2.3);

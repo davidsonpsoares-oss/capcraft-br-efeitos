@@ -1,5 +1,10 @@
 struct Params { amount: f32, split: f32, speed: f32 }
 
+/// `x` times itself: pow() is undefined below nought.
+fn sq(x: f32) -> f32 {
+    return x * x;
+}
+
 // Prism. The picture is dimmed and its edges part into the spectrum, and
 // bands of rainbow light slide over it, bending where the picture rises from
 // dark to light as they would over a body. `across` and `down` blur the
@@ -81,10 +86,10 @@ fn down(uv: vec2<f32>) -> vec4<f32> {
 
 /// The spectrum from red at 0 to violet at 1, dark beyond.
 fn spectrum(x: f32) -> vec3<f32> {
-    let r = exp(-pow((x - 0.2) * 4.6, 2.0)) + 0.4 * exp(-pow((x - 0.93) * 7.5, 2.0));
-    let g = exp(-pow((x - 0.44) * 5.0, 2.0)) * 0.85;
-    let b = exp(-pow((x - 0.74) * 4.8, 2.0)) * 1.15;
-    return vec3<f32>(r, g, b) * smoothstep(-0.12, 0.08, x) * smoothstep(1.12, 0.92, x);
+    let r = exp(-sq((x - 0.2) * 4.6)) + 0.4 * exp(-sq((x - 0.93) * 7.5));
+    let g = exp(-sq((x - 0.44) * 5.0)) * 0.85;
+    let b = exp(-sq((x - 0.74) * 4.8)) * 1.15;
+    return vec3<f32>(r, g, b) * smoothstep(-0.12, 0.08, x) * (1.0 - smoothstep(0.92, 1.12, x));
 }
 
 /// One band of split light lying along `way`, `off` from the middle, `broad`

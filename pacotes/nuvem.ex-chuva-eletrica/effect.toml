@@ -5,7 +5,7 @@ format = 2
 [effect]
 id = "nuvem.ex-chuva-eletrica"
 name = "Electric Storm"
-version = 1
+version = 2
 kind = "effect"
 category = "Extra"
 order = 90

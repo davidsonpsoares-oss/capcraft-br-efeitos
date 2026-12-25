@@ -80,6 +80,11 @@ fn smoke(p: vec2<f32>, t: f32, salt: u32) -> f32 {
     return drifted(q, salt + 1u) * 0.5 + drifted(q * 2.1 + t, salt + 2u) * 0.3 + drifted(q * 4.3 - t, salt + 3u) * 0.2;
 }
 
+/// `x` times itself: pow() is undefined below nought.
+fn sq(x: f32) -> f32 {
+    return x * x;
+}
+
 /// The wing of the drawing at `at` (a drawing 1254 wide), folded in by
 /// `fold` about where it leaves the back.
 fn wing(at: vec2<f32>, fold: f32, wide: f32) -> vec4<f32> {
@@ -91,7 +96,7 @@ fn wing(at: vec2<f32>, fold: f32, wide: f32) -> vec4<f32> {
     // between the two, the last of the feathers; the glow fades out before
     // the drawing ends
     let ends = select(1.0, smoothstep(0.0, 0.16, uv.x), wide < 20.0);
-    return picture(vec2<f32>(min(uv.x, 0.985), uv.y), wide) * ends * smoothstep(1.13, 1.02, uv.x);
+    return picture(vec2<f32>(min(uv.x, 0.985), uv.y), wide) * ends * (1.0 - smoothstep(1.02, 1.13, uv.x));
 }
 
 fn effect(uv: vec2<f32>) -> vec4<f32> {
@@ -125,7 +130,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
         // an even band, however flat the ring lies
         let slope = length(e / vec2<f32>(0.66, 0.15)) / max(r, 1e-3);
         let off = abs(r - 1.0) / max(slope, 1e-3);
-        light += (white * exp(-pow(off / 0.022, 2.0)) * 2.2 + colour * (exp(-off / 0.045) * 0.55 + exp(-off / 0.16) * 0.22)) * params.head.w;
+        light += (white * exp(-sq(off / 0.022)) * 2.2 + colour * (exp(-off / 0.045) * 0.55 + exp(-off / 0.16) * 0.22)) * params.head.w;
     }
     let edge = person_edge(uv);
     light += white * exp(-max(edge, 0.0) / 0.005) * exp(min(edge, 0.0) / 0.004) * 0.35 * glow;

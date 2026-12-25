@@ -86,7 +86,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
         let broad = 0.028 + 0.05 * grown;
         push += -d / broad * exp(-d * d / (broad * broad)) * live * 0.075;
         edge += (exp(-abs(d) * 230.0) * 1.3 + 0.42 * exp(-abs(d) * 34.0)) * live;
-        wake += smoothstep(0.02, -0.02, d) * exp(d * 7.0) * live * (0.35 + 0.65 * hills(vec2<f32>(way.x * 7.0 + id, way.y * 7.0 + r * 5.0), 602.0));
+        wake += (1.0 - smoothstep(-0.02, 0.02, d)) * exp(d * 7.0) * live * (0.35 + 0.65 * hills(vec2<f32>(way.x * 7.0 + id, way.y * 7.0 + r * 5.0), 602.0));
         // Arcs of current crawling along the edge.
         let crawl = (hills(way * 11.0 + vec2<f32>(id * 3.0, frame.time * 3.0), 603.0) - 0.5) * 0.09 + (hills(way * 31.0 - vec2<f32>(frame.time * 4.0, id), 604.0) - 0.5) * 0.035;
         arcs += 0.0016 / (abs(d + crawl + 0.012) + 0.0014) * live * smoothstep(0.4, 0.65, hills(way * 4.0 + vec2<f32>(id, frame.time), 605.0)) * smoothstep(0.02, 0.12, front);
@@ -96,7 +96,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
         let out = front * (0.55 + 0.5 * hash(vec2<f32>(ray, id), 606.0));
         let dash = r - out;
         let off = (fract(turns) - 0.5) * 6.2831853 / 46.0 * r;
-        spark += step(0.5, hash(vec2<f32>(ray, id), 607.0)) * exp(-abs(off) * 420.0) * smoothstep(-0.06 * live - 0.01, 0.0, dash) * smoothstep(0.004, 0.0, dash) * live * 2.2;
+        spark += step(0.5, hash(vec2<f32>(ray, id), 607.0)) * exp(-abs(off) * 420.0) * smoothstep(-0.06 * live - 0.01, 0.0, dash) * (1.0 - smoothstep(0.0, 0.004, dash)) * live * 2.2;
         burst += exp(-r * (9.0 + 30.0 * x)) * exp(-x * 9.0);
     }
 

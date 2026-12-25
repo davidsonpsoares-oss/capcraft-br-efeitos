@@ -84,11 +84,12 @@ fn transition(uv: vec2<f32>, progress: f32) -> vec4<f32> {
     let len = params.bleed * 0.01 * (0.02 + 0.05 * dens) * env;
     var avg = c.rgb;
     if (len > 0.0) {
-        avg = vec3<f32>(0.0);
+        var sum = vec4<f32>(0.0);
         for (var i = 0; i < TAPS; i++) {
-            avg += tape(q - vec2<f32>(len * (0.4 + (f32(i) + 0.5) / f32(TAPS)), 0.0), fresh).rgb;
+            let one = tape(q - vec2<f32>(len * (0.4 + (f32(i) + 0.5) / f32(TAPS)), 0.0), fresh);
+            sum += vec4<f32>(one.rgb * one.a, one.a);
         }
-        avg /= f32(TAPS);
+        avg = sum.rgb / max(sum.a, 1e-5);
     }
     let weights = vec3<f32>(0.299, 0.587, 0.114);
     let sharp = to_display(c.rgb);

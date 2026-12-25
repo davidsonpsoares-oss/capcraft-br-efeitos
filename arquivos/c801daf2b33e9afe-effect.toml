@@ -1,0 +1,46 @@
+format = 2
+
+# After "Ripple" by gre, from gl-transitions (MIT).
+
+[effect]
+id = "nuvem.tr-ondas"
+name = "Soft Ripples"
+version = 2
+kind = "transition"
+category = "Distort"
+order = 240
+description = "Rings run over the picture as one shot melts into the other."
+
+[[param]]
+key = "strength"
+label = "Strength"
+min = 0
+max = 100
+default = 50
+step = 1
+unit = "%"
+
+[[param]]
+key = "density"
+label = "Density"
+min = 20
+max = 120
+default = 55
+step = 1
+
+[[param]]
+key = "split"
+label = "Color split"
+min = 0
+max = 100
+default = 40
+step = 1
+unit = "%"
+
+[transition]
+entry = "effect.wgsl"
+xfade = "dissolve"
+fallback = "cross-fade"
+
+[card]
+progress = 0.5

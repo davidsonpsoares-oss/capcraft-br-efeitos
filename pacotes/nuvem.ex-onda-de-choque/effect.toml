@@ -5,7 +5,7 @@ format = 2
 [effect]
 id = "nuvem.ex-onda-de-choque"
 name = "Shockwave"
-version = 1
+version = 2
 kind = "effect"
 category = "Extra"
 order = 110

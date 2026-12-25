@@ -64,6 +64,11 @@ fn lit(c: vec4<f32>, light: vec3<f32>, hides: f32) -> vec4<f32> {
     return vec4<f32>(sum / max(alpha, 1e-4), alpha);
 }
 
+/// `x` times itself: pow() is undefined below nought.
+fn sq(x: f32) -> f32 {
+    return x * x;
+}
+
 fn effect(uv: vec2<f32>) -> vec4<f32> {
     // the top of the head swells, as the head such eyes are in
     let grow = 0.34 * params.pose.z * min(params.amount / 80.0, 1.0);
@@ -96,7 +101,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
         let body = mix(1.25, 0.5, smoothstep(0.2, 1.0, d)) + 0.12 * sin(frame.time * 4.0);
         let shine = exp(-dot((e - vec2<f32>(0.05, 0.15)) / vec2<f32>(0.05, 0.09), (e - vec2<f32>(0.05, 0.15)) / vec2<f32>(0.05, 0.09)));
         light += (mix(colour, vec3<f32>(1.0), 0.32 * (1.0 - d * 0.6)) * body + vec3<f32>(shine)) * ball * eye.w;
-        let rim = exp(-pow((d - 1.02) / 0.05, 2.0));
+        let rim = exp(-sq((d - 1.02) / 0.05));
         light += colour * (rim * 0.5 + 0.55 * exp(-max(d - 1.0, 0.0) * 3.2) * (1.0 - ball)) * eye.w;
         hides = max(hides, ball * eye.w);
     }

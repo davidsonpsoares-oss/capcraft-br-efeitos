@@ -1,0 +1,40 @@
+format = 2
+
+# Written for CapCraft BR (AGPL-3.0-or-later).
+
+[effect]
+id = "nuvem.cel-notificacao"
+name = "Notification"
+version = 2
+kind = "transition"
+category = "Phone"
+order = 40
+description = "A glass banner drops in with the incoming shot on it, then opens to fill the frame."
+
+[[param]]
+key = "bounce"
+label = "Bounce"
+type = "int"
+min = 0
+max = 100
+default = 60
+step = 1
+unit = "%"
+
+[[param]]
+key = "glass"
+label = "Glass"
+type = "int"
+min = 0
+max = 100
+default = 60
+step = 1
+unit = "%"
+
+[transition]
+entry = "effect.wgsl"
+xfade = "revealdown"
+fallback = "cross-fade"
+
+[card]
+progress = 0.5

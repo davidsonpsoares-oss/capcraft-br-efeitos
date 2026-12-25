@@ -1,6 +1,16 @@
 // After "Hexagonalize" by Fernando Kuteken, from gl-transitions (MIT). See origem.json.
 struct Params { size: f32, border: f32, stagger: f32 }
 
+/// A colour carrying its own cover, to be summed.
+fn weighed(c: vec4<f32>) -> vec4<f32> {
+    return vec4<f32>(c.rgb * c.a, c.a);
+}
+
+/// The mean of `n` colours summed that way.
+fn settled(sum: vec4<f32>, n: f32) -> vec4<f32> {
+    return vec4<f32>(sum.rgb / max(sum.a, 1e-5), sum.a / n);
+}
+
 fn aspect() -> f32 {
     return frame.size.x / frame.size.y;
 }
@@ -70,10 +80,10 @@ fn transition(uv: vec2<f32>, progress: f32) -> vec4<f32> {
     for (var i = 0; i < 3; i++) {
         let an = f32(i) * 2.0943951;
         let q = mirrored(at + vec2<f32>(cos(an), sin(an)) * w);
-        if (m < 1.0) { a += from_at(q); }
-        if (m > 0.0) { b += to_at(q); }
+        if (m < 1.0) { a += weighed(from_at(q)); }
+        if (m > 0.0) { b += weighed(to_at(q)); }
     }
-    let c = blend(a / 3.0, b / 3.0, m);
+    let c = blend(settled(a, 3.0), settled(b, 3.0), m);
 
     // A bevel: the upper left sides catch the light, the lower right lose it.
     let t = abs(o);
