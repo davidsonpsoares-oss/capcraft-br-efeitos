@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+.convex/
+*.log
+.DS_Store
+Thumbs.db
+.prova/

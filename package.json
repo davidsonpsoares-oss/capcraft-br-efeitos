@@ -1,0 +1,17 @@
+{
+  "name": "capcraft-br-efeitos",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "publicar": "node scripts/publicar.mjs",
+    "testar": "node scripts/testar.mjs"
+  },
+  "devDependencies": {
+    "convex": "^1.52.0",
+    "typescript": "^7.1.2"
+  }
+}
