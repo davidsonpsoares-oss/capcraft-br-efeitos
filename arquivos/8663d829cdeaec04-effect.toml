@@ -1,0 +1,38 @@
+format = 2
+
+# After "SimpleZoom" by 0gust1, from gl-transitions (MIT).
+
+[effect]
+id = "nuvem.tr-zoom"
+name = "Zoom Dive"
+version = 1
+kind = "transition"
+category = "Zoom"
+order = 260
+description = "The camera dives through one shot and into the next."
+
+[[param]]
+key = "zoom"
+label = "Zoom"
+min = 0
+max = 100
+default = 60
+step = 1
+unit = "%"
+
+[[param]]
+key = "blur"
+label = "Blur"
+min = 0
+max = 100
+default = 60
+step = 1
+unit = "%"
+
+[transition]
+entry = "effect.wgsl"
+xfade = "zoomin"
+fallback = "cross-fade"
+
+[card]
+progress = 0.4

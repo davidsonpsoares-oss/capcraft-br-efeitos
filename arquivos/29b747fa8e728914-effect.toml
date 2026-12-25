@@ -1,0 +1,47 @@
+format = 2
+
+# After "LensFlare" by gre, from gl-transitions (MIT).
+
+[effect]
+id = "nuvem.tr-reflexo"
+name = "Lens Flare"
+version = 1
+kind = "transition"
+category = "Light"
+order = 190
+description = "A bright light sweeps across the lens and leaves the incoming shot."
+
+[[param]]
+key = "brightness"
+label = "Brightness"
+min = 20
+max = 200
+default = 100
+step = 1
+unit = "%"
+
+[[param]]
+key = "angle"
+label = "Angle"
+min = -90
+max = 90
+default = 12
+step = 1
+unit = "°"
+
+[[param]]
+key = "warmth"
+label = "Warmth"
+min = 0
+max = 100
+default = 0
+step = 1
+unit = "%"
+
+[transition]
+entry = "effect.wgsl"
+xfade = "fadewhite"
+fallback = "cross-fade"
+
+[card]
+progress = 0.3

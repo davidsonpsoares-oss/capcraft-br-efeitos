@@ -1,0 +1,46 @@
+format = 2
+
+# After "BookFlip" by hong, from gl-transitions (MIT).
+
+[effect]
+id = "nuvem.tr-livro"
+name = "Book Page"
+version = 1
+kind = "transition"
+category = "Paper"
+order = 290
+description = "Half of the outgoing shot turns over like the page of a book."
+
+[[param]]
+key = "perspective"
+label = "Perspective"
+min = 0
+max = 100
+default = 50
+step = 1
+unit = "%"
+
+[[param]]
+key = "shading"
+label = "Shadow"
+min = 0
+max = 100
+default = 60
+step = 1
+unit = "%"
+
+[[param]]
+key = "curl"
+label = "Curl"
+min = 0
+max = 100
+default = 50
+step = 1
+unit = "%"
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+
+[card]
+progress = 0.4

@@ -1,0 +1,46 @@
+format = 2
+
+# After "Cube" by gre, from gl-transitions (MIT).
+
+[effect]
+id = "nuvem.tr-cubo"
+name = "Turning Cube"
+version = 1
+kind = "transition"
+category = "3D"
+order = 100
+description = "The two shots are faces of a cube that turns above a polished floor."
+
+[[param]]
+key = "reflection"
+label = "Reflection"
+min = 0
+max = 100
+default = 40
+step = 1
+unit = "%"
+
+[[param]]
+key = "shading"
+label = "Shadow"
+min = 0
+max = 100
+default = 50
+step = 1
+unit = "%"
+
+[[param]]
+key = "depth"
+label = "Perspective"
+min = 10
+max = 100
+default = 70
+step = 1
+unit = "%"
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"
+
+[card]
+progress = 0.4

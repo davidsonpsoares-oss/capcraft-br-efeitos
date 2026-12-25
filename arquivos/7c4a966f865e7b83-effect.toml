@@ -1,0 +1,47 @@
+format = 2
+
+# After "StarWipe" by Ben Lucas, from gl-transitions (MIT).
+
+[effect]
+id = "nuvem.tr-estrela"
+name = "Spinning Star"
+version = 1
+kind = "transition"
+category = "Mask"
+order = 330
+description = "A spinning star with a bright border grows over the frame."
+
+[[param]]
+key = "spin"
+label = "Spin"
+min = -360
+max = 360
+default = 140
+step = 1
+unit = "°"
+
+[[param]]
+key = "border"
+label = "Border"
+min = 0
+max = 100
+default = 12
+step = 1
+unit = "%"
+
+[[param]]
+key = "glow"
+label = "Glow"
+min = 0
+max = 100
+default = 60
+step = 1
+unit = "%"
+
+[transition]
+entry = "effect.wgsl"
+xfade = "circleopen"
+fallback = "cross-fade"
+
+[card]
+progress = 0.5

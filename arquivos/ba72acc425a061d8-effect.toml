@@ -1,0 +1,67 @@
+format = 2
+
+# Written for CapCraft BR (AGPL-3.0-or-later).
+
+[effect]
+id = "nuvem.ex-raios-de-luz"
+name = "Light Rays"
+version = 1
+kind = "effect"
+category = "Extra"
+order = 30
+intensity = "amount"
+description = "Beams of light stream from behind the bright parts of the picture through drifting haze."
+
+[[param]]
+key = "amount"
+label = "Amount"
+type = "int"
+min = 0
+max = 100
+default = 75
+step = 1
+unit = "%"
+
+[[param]]
+key = "hue"
+label = "Color"
+type = "int"
+min = 0
+max = 100
+default = 50
+step = 1
+unit = "%"
+
+[[param]]
+key = "across"
+label = "Horizontal"
+type = "int"
+min = 0
+max = 100
+default = 50
+step = 1
+unit = "%"
+
+[[param]]
+key = "height"
+label = "Vertical"
+type = "int"
+min = 0
+max = 100
+default = 16
+step = 1
+unit = "%"
+
+[wgsl]
+entry = "effect.wgsl"
+
+[[wgsl.pass]]
+target = "bright"
+shrink = ["4", "4"]
+
+[[wgsl.pass]]
+target = "streak"
+shrink = ["4", "4"]
+
+[card]
+moment = 1.2

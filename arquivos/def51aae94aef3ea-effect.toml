@@ -1,0 +1,47 @@
+format = 2
+
+# After "PaperTear" by gre, from gl-transitions (MIT).
+
+[effect]
+id = "nuvem.tr-papel"
+name = "Torn in Two"
+version = 1
+kind = "transition"
+category = "Paper"
+order = 300
+description = "The outgoing shot tears down the middle and is pulled apart."
+
+[[param]]
+key = "roughness"
+label = "Roughness"
+min = 0
+max = 100
+default = 50
+step = 1
+unit = "%"
+
+[[param]]
+key = "tilt"
+label = "Tilt"
+min = 0
+max = 100
+default = 30
+step = 1
+unit = "%"
+
+[[param]]
+key = "shading"
+label = "Shadow"
+min = 0
+max = 100
+default = 60
+step = 1
+unit = "%"
+
+[transition]
+entry = "effect.wgsl"
+xfade = "vertopen"
+fallback = "cross-fade"
+
+[card]
+progress = 0.5

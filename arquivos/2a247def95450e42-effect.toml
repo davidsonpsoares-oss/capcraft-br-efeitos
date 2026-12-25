@@ -1,0 +1,47 @@
+format = 2
+
+# After "DreamyZoom" by Zeh Fernando, from gl-transitions (MIT).
+
+[effect]
+id = "nuvem.tr-sonho"
+name = "Dream Zoom"
+version = 1
+kind = "transition"
+category = "Zoom"
+order = 270
+description = "The picture leans and swells into a soft bright haze."
+
+[[param]]
+key = "rotation"
+label = "Rotation"
+min = -45
+max = 45
+default = 12
+step = 1
+unit = "°"
+
+[[param]]
+key = "zoom"
+label = "Zoom"
+min = 0
+max = 100
+default = 35
+step = 1
+unit = "%"
+
+[[param]]
+key = "glow"
+label = "Glow"
+min = 0
+max = 100
+default = 70
+step = 1
+unit = "%"
+
+[transition]
+entry = "effect.wgsl"
+xfade = "fadewhite"
+fallback = "cross-fade"
+
+[card]
+progress = 0.3

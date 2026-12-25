@@ -1,5 +1,2566 @@
 {
  "version": 1,
- "revision": 4,
- "effects": []
+ "revision": 7,
+ "effects": [
+  {
+   "id": "nuvem.rosto-fogo-olhos",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "face",
+   "category": "Face",
+   "name": "Fogo nos olhos",
+   "tags": [
+    "fogo",
+    "olhos",
+    "chamas"
+   ],
+   "order": 10,
+   "needs": [
+    "face"
+   ],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 7559,
+   "cover": {
+    "asset": "af6d3dcbc63a8763-nuvem.rosto-fogo-olhos.webp",
+    "sha256": "af6d3dcbc63a876351e9db838f07a65714e270b8de3e604d81ecb6f838aa97dd",
+    "bytes": 19096
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "5614d145b9aea50e-effect.toml",
+     "sha256": "5614d145b9aea50e060de52f6548f8cacab0328a7633edf3d4cf9857919b55ad",
+     "bytes": 641
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "84c45bfa4460db20-effect.wgsl",
+     "sha256": "84c45bfa4460db2017c96385b50fd4831f2e394462edd5197a578a9baccf1d0a",
+     "bytes": 6918
+    }
+   ]
+  },
+  {
+   "id": "nuvem.rosto-olhos-eletricos",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "face",
+   "category": "Face",
+   "name": "Olhos elétricos",
+   "tags": [
+    "raio",
+    "eletricidade",
+    "olhos"
+   ],
+   "order": 20,
+   "needs": [
+    "face"
+   ],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 6106,
+   "cover": {
+    "asset": "d16e92dc5fd1b13d-nuvem.rosto-olhos-eletricos.webp",
+    "sha256": "d16e92dc5fd1b13d635b99c7c12822bde797376d2d5eb3893533f463f46c7159",
+    "bytes": 20418
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "1c543c4fdfb0d0fe-effect.toml",
+     "sha256": "1c543c4fdfb0d0fe3eddd74982af4e876d4e6dca06f009dbea0646682ee6bc26",
+     "bytes": 652
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "2d8e4bfd5c85763f-effect.wgsl",
+     "sha256": "2d8e4bfd5c85763f46f5e988d7428818460bb8649dee9abeee3d10c64f04aaf1",
+     "bytes": 5454
+    }
+   ]
+  },
+  {
+   "id": "nuvem.rosto-laser",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "face",
+   "category": "Face",
+   "name": "Laser nos olhos",
+   "tags": [
+    "laser",
+    "olhos",
+    "herói"
+   ],
+   "order": 30,
+   "needs": [
+    "face"
+   ],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 5172,
+   "cover": {
+    "asset": "7ef3a5237f137032-nuvem.rosto-laser.webp",
+    "sha256": "7ef3a5237f13703283eeeb90119919ec47d9c2579fa3d1a4a01268114ddb9004",
+    "bytes": 17052
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "2f3d64c48930cf93-effect.toml",
+     "sha256": "2f3d64c48930cf93335a111cc11440b84a6455c28f9b63258969fdabe18fd81c",
+     "bytes": 629
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "fc37a12677dd6aab-effect.wgsl",
+     "sha256": "fc37a12677dd6aabdf1c1aa9fdcbe4bd21e21fecf33195b5961eedd18d0f530a",
+     "bytes": 4543
+    }
+   ]
+  },
+  {
+   "id": "nuvem.rosto-boca-dragao",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "face",
+   "category": "Face",
+   "name": "Boca de dragão",
+   "tags": [
+    "fogo",
+    "boca",
+    "dragão"
+   ],
+   "order": 40,
+   "needs": [
+    "face"
+   ],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 8169,
+   "cover": {
+    "asset": "256cf18f2783010a-nuvem.rosto-boca-dragao.webp",
+    "sha256": "256cf18f2783010ad1f3b38de601351ddb7db183df5b1549fc342f3f97e4607b",
+    "bytes": 23626
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "9991f0dde8dc67e1-effect.toml",
+     "sha256": "9991f0dde8dc67e1a4ac40bc4bdd7e0d8eea46abbbb2f179893e2a0a3870d825",
+     "bytes": 660
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "03217f53860ba8a3-effect.wgsl",
+     "sha256": "03217f53860ba8a37b00b670b2f40ddff663eeb34830337e17441ba63393e78b",
+     "bytes": 7509
+    }
+   ]
+  },
+  {
+   "id": "nuvem.rosto-mascara-robo",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "face",
+   "category": "Face",
+   "name": "Máscara de robô",
+   "tags": [
+    "robô",
+    "máscara",
+    "neon"
+   ],
+   "order": 50,
+   "needs": [
+    "face"
+   ],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 537802,
+   "cover": {
+    "asset": "a2f30bc6fc7ddaa8-nuvem.rosto-mascara-robo.webp",
+    "sha256": "a2f30bc6fc7ddaa8628b435b621bbd33fb8ba4f9026b71c065117e9133eae3c8",
+    "bytes": 18060
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "0a812e50d4abc976-effect.toml",
+     "sha256": "0a812e50d4abc9766299c99faf5f9a8b1a103f24936ce51756fe7b818810de94",
+     "bytes": 690
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "8a78a98f992224ff-effect.wgsl",
+     "sha256": "8a78a98f992224ff0ef811341c333bddefa60736d2e85e182c3bddf929fbe433",
+     "bytes": 5175
+    },
+    {
+     "name": "texture.png",
+     "asset": "2df18a9ab8a7e161-texture.png",
+     "sha256": "2df18a9ab8a7e16188ec645157abb80580a41c3c36bed3ae2c10a368f6665a36",
+     "bytes": 531937
+    }
+   ]
+  },
+  {
+   "id": "nuvem.rosto-capacete",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "face",
+   "category": "Face",
+   "name": "Capacete futurista",
+   "tags": [
+    "capacete",
+    "visor",
+    "futuro"
+   ],
+   "order": 60,
+   "needs": [
+    "face"
+   ],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 559064,
+   "cover": {
+    "asset": "003f40e4d8d0070b-nuvem.rosto-capacete.webp",
+    "sha256": "003f40e4d8d0070b54581caebfee5e7aec0bd919a30e9644324745e4c7e39801",
+    "bytes": 23560
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "42424a1c124a1168-effect.toml",
+     "sha256": "42424a1c124a11680e65df63ff7c08cebbb39dd1ee3742e40b9e3d0108d3fb18",
+     "bytes": 702
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "038193984293c157-effect.wgsl",
+     "sha256": "038193984293c157e66ef52ab20e413ed1f0dfbf226bc34167a49109cc0e780b",
+     "bytes": 5615
+    },
+    {
+     "name": "texture.png",
+     "asset": "ee414f688d0844ea-texture.png",
+     "sha256": "ee414f688d0844ea79909aa6df3536c3a32c20f086401d71851c8a91523a84fa",
+     "bytes": 552747
+    }
+   ]
+  },
+  {
+   "id": "nuvem.rosto-olhos-gigantes",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "face",
+   "category": "Face",
+   "name": "Olhos gigantes",
+   "tags": [
+    "alienígena",
+    "olhos",
+    "brilho"
+   ],
+   "order": 70,
+   "needs": [
+    "face"
+   ],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 5428,
+   "cover": {
+    "asset": "0bbf6527804ed640-nuvem.rosto-olhos-gigantes.webp",
+    "sha256": "0bbf6527804ed6402230d92ad6777f2c5daa4e135c63091e0e1ca59ac04a4715",
+    "bytes": 14278
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "4b131fefce9e3f91-effect.toml",
+     "sha256": "4b131fefce9e3f91c7047eeff4786ddb429c02227f8418db55cd3b7db4731397",
+     "bytes": 652
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "bff58c1101a524ff-effect.wgsl",
+     "sha256": "bff58c1101a524ffd1c7954a324aade5a0abed9dd8cd6e4bd4fb41e5bff59b50",
+     "bytes": 4776
+    }
+   ]
+  },
+  {
+   "id": "nuvem.rosto-caricatura",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "face",
+   "category": "Face",
+   "name": "Cabeção",
+   "tags": [
+    "cabeça grande",
+    "engraçado"
+   ],
+   "order": 80,
+   "needs": [
+    "face"
+   ],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 4231,
+   "cover": {
+    "asset": "0cd0610a72944e7a-nuvem.rosto-caricatura.webp",
+    "sha256": "0cd0610a72944e7a1dced14d038a3dc3b9c63e7b3977a24b385f4ee28470ea32",
+    "bytes": 11898
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "7f67ef51fc99ce5a-effect.toml",
+     "sha256": "7f67ef51fc99ce5ae5fcfd06058cca8baee9c6403d5b1bc55ef6b8c2028da66b",
+     "bytes": 638
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "1c617c387c56843d-effect.wgsl",
+     "sha256": "1c617c387c56843d0dad0dce710d3f09ed56e648d631c4cca29b073f4a217966",
+     "bytes": 3593
+    }
+   ]
+  },
+  {
+   "id": "nuvem.rosto-rosto-desenho",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "face",
+   "category": "Face",
+   "name": "Rosto de desenho",
+   "tags": [
+    "desenho",
+    "cartoon",
+    "quadrinho"
+   ],
+   "order": 90,
+   "needs": [
+    "face"
+   ],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 5574,
+   "cover": {
+    "asset": "e2b17dfe55af441e-nuvem.rosto-rosto-desenho.webp",
+    "sha256": "e2b17dfe55af441e5efbc776c43ca9bbc9ee2022d344408a3077cdcb7bf0daf2",
+    "bytes": 20672
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "aa5c58046bbe0a10-effect.toml",
+     "sha256": "aa5c58046bbe0a109567513dd78d5fbca81a3d7abbdedfa052a8e0f696b653d6",
+     "bytes": 655
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "5c4b572c802ec7ee-effect.wgsl",
+     "sha256": "5c4b572c802ec7eeb2b77485cb5a6a14b1e1b7848f47276fc854f0700e2d2cfe",
+     "bytes": 4919
+    }
+   ]
+  },
+  {
+   "id": "nuvem.corpo-aura-energia",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "body",
+   "category": "Body",
+   "name": "Aura de energia",
+   "tags": [
+    "energia",
+    "aura",
+    "poder",
+    "brilho"
+   ],
+   "order": 10,
+   "needs": [
+    "person"
+   ],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 5324,
+   "cover": {
+    "asset": "53a35d288eebfeff-nuvem.corpo-aura-energia.webp",
+    "sha256": "53a35d288eebfeff3fde643c510ebddb21f3f1f312120a9d21be60028c7ac524",
+    "bytes": 31928
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "2f3194833e3b823d-effect.toml",
+     "sha256": "2f3194833e3b823d6d0aad76c4a14e3ba24b2c8e6553eff8ea159304b363d3a7",
+     "bytes": 658
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "95fb39c7afc32346-effect.wgsl",
+     "sha256": "95fb39c7afc32346e08d3189b034bbcf97507a62c7882cbe2c9296981af2258e",
+     "bytes": 4666
+    }
+   ]
+  },
+  {
+   "id": "nuvem.corpo-asas-anjo",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "body",
+   "category": "Body",
+   "name": "Asas de anjo",
+   "tags": [
+    "anjo",
+    "asas",
+    "auréola",
+    "céu"
+   ],
+   "order": 20,
+   "needs": [
+    "person",
+    "body"
+   ],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 547933,
+   "cover": {
+    "asset": "9d4c5552d8fc0b58-nuvem.corpo-asas-anjo.webp",
+    "sha256": "9d4c5552d8fc0b58895557100c77755528f609bb667346f344036df61b9a7465",
+    "bytes": 31754
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "d59b7ed67bd4819f-effect.toml",
+     "sha256": "d59b7ed67bd4819f07878eff8aa4576205ed35fd58360ff7015c4b76535afe0d",
+     "bytes": 712
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "5029dd18699d88c1-effect.wgsl",
+     "sha256": "5029dd18699d88c1072c578785bcc8fd637678cb88032c9b10af55b8c153a687",
+     "bytes": 5993
+    },
+    {
+     "name": "texture.png",
+     "asset": "33d952276a472b15-texture.png",
+     "sha256": "33d952276a472b156fc150af713ecbdc06043ae7670d840f46064cd36339867d",
+     "bytes": 541228
+    }
+   ]
+  },
+  {
+   "id": "nuvem.corpo-circulo-magico",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "body",
+   "category": "Body",
+   "name": "Círculo mágico",
+   "tags": [
+    "magia",
+    "círculo",
+    "runas",
+    "feitiço"
+   ],
+   "order": 30,
+   "needs": [
+    "person"
+   ],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 7705,
+   "cover": {
+    "asset": "3fcfed6bfcc2fb55-nuvem.corpo-circulo-magico.webp",
+    "sha256": "3fcfed6bfcc2fb557e9b79dc5b91dc6cf4e43afbbbaad5c794fa2340ab388bd4",
+    "bytes": 49898
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "10741c60ff32b7e5-effect.toml",
+     "sha256": "10741c60ff32b7e50e44dd7b36e56d04a356e3b2d5c9f031b2f06248c971ea24",
+     "bytes": 660
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "17858a6e23cb86ad-effect.wgsl",
+     "sha256": "17858a6e23cb86ada874e7ddaaac907fbf3d4709afa50b1389d5aba771969f0f",
+     "bytes": 7045
+    }
+   ]
+  },
+  {
+   "id": "nuvem.corpo-clones",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "body",
+   "category": "Body",
+   "name": "Clones",
+   "tags": [
+    "clones",
+    "cópias",
+    "multiplicar"
+   ],
+   "order": 40,
+   "needs": [
+    "person"
+   ],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 5231,
+   "cover": {
+    "asset": "6710f36677151c2f-nuvem.corpo-clones.webp",
+    "sha256": "6710f36677151c2fbfe4ffe005907837b73d54d07a2c7d8606ffcd98a0ab9005",
+    "bytes": 16838
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "e1bcfd8682f01287-effect.toml",
+     "sha256": "e1bcfd8682f012874797cf424e93799b7b719112632e4b67295918e6fa8d191b",
+     "bytes": 642
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "d498fdb3eaf575d7-effect.wgsl",
+     "sha256": "d498fdb3eaf575d797bda85a9b8adcbb172e90805f2af08db940aa7e8b44e1e1",
+     "bytes": 4589
+    }
+   ]
+  },
+  {
+   "id": "nuvem.corpo-escudo",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "body",
+   "category": "Body",
+   "name": "Escudo de energia",
+   "tags": [
+    "escudo",
+    "bolha",
+    "proteção"
+   ],
+   "order": 50,
+   "needs": [
+    "person"
+   ],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 6417,
+   "cover": {
+    "asset": "a4c3b866b6b3abb6-nuvem.corpo-escudo.webp",
+    "sha256": "a4c3b866b6b3abb695a88141b6d812f0908704200c01a8a6fce429671c7d5993",
+    "bytes": 40266
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "1edfcc4077bd2893-effect.toml",
+     "sha256": "1edfcc4077bd2893adf7a87b26f45a1c8915272f4f8d754f84fac80de4555571",
+     "bytes": 653
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "757dfa01414248e1-effect.wgsl",
+     "sha256": "757dfa01414248e1e3bbb5ff91a65a5b6bfda95e96584c353b22e42df18523d3",
+     "bytes": 5764
+    }
+   ]
+  },
+  {
+   "id": "nuvem.corpo-explosao-velocidade",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "body",
+   "category": "Body",
+   "name": "Explosão de velocidade",
+   "tags": [
+    "velocidade",
+    "explosão",
+    "impacto",
+    "corrida"
+   ],
+   "order": 60,
+   "needs": [
+    "person"
+   ],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 6644,
+   "cover": {
+    "asset": "28f7f2065c98f7bb-nuvem.corpo-explosao-velocidade.webp",
+    "sha256": "28f7f2065c98f7bb64d48650e35be800f67fd2713d245568a73178bfdc827fcd",
+    "bytes": 38868
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "4a0aed6a63f884b4-effect.toml",
+     "sha256": "4a0aed6a63f884b439b22bba06fbec1bd9246bad5b807c054136554484d4ed1d",
+     "bytes": 686
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "0a99c7bd235bd57c-effect.wgsl",
+     "sha256": "0a99c7bd235bd57c0a1445ef8381bf7e55ca55b2066be448bb8a9f748c9d76a1",
+     "bytes": 5958
+    }
+   ]
+  },
+  {
+   "id": "nuvem.corpo-fantasma",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "body",
+   "category": "Body",
+   "name": "Fantasma",
+   "tags": [
+    "fantasma",
+    "rastro",
+    "espírito"
+   ],
+   "order": 70,
+   "needs": [
+    "person"
+   ],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 5650,
+   "cover": {
+    "asset": "78027c1141f66318-nuvem.corpo-fantasma.webp",
+    "sha256": "78027c1141f66318ff2bd0d44b5531b901d58ff3cf3b4591b869abf66aef1c9a",
+    "bytes": 16132
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "0032c12c8ea7f101-effect.toml",
+     "sha256": "0032c12c8ea7f10143a72a3e72aeecd5e81f9704d167a7336f8b5fcf1a5bdb66",
+     "bytes": 644
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "bdaab4589a13defa-effect.wgsl",
+     "sha256": "bdaab4589a13defaf513b1b876fc720b94d0e4784be1eb8956e7a856364ec308",
+     "bytes": 5006
+    }
+   ]
+  },
+  {
+   "id": "nuvem.corpo-portal",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "body",
+   "category": "Body",
+   "name": "Portal",
+   "tags": [
+    "portal",
+    "passagem",
+    "dimensão"
+   ],
+   "order": 80,
+   "needs": [
+    "person"
+   ],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 6081,
+   "cover": {
+    "asset": "dd99dabcee5f3317-nuvem.corpo-portal.webp",
+    "sha256": "dd99dabcee5f3317da1c190f543939e8f598d64b6f59ff9a262489694f39b579",
+    "bytes": 36618
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "7f846c0102047eaa-effect.toml",
+     "sha256": "7f846c0102047eaac814e47fe552604ca18b25d3f64320f2817263eb051a8ae0",
+     "bytes": 650
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "9ca78a0252cd9c6f-effect.wgsl",
+     "sha256": "9ca78a0252cd9c6f7f91f7a8326d0b7dc9fd95304863d4945d38586d5f1fd309",
+     "bytes": 5431
+    }
+   ]
+  },
+  {
+   "id": "nuvem.maos-esferas",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "hands",
+   "category": "Body",
+   "name": "Esferas de energia",
+   "tags": [
+    "esfera",
+    "energia",
+    "mãos",
+    "bola"
+   ],
+   "order": 10,
+   "needs": [
+    "body"
+   ],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 5648,
+   "cover": {
+    "asset": "72910511f02ee1d6-nuvem.maos-esferas.webp",
+    "sha256": "72910511f02ee1d6d535843a828440cb317b7c71c0350f15d1f5907e4ca32989",
+    "bytes": 20590
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "442fae4c940f9544-effect.toml",
+     "sha256": "442fae4c940f95445f193d9ca677adf60c602ccdf12557cb1f0ebbaffa213553",
+     "bytes": 650
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "afa575f709a2371f-effect.wgsl",
+     "sha256": "afa575f709a2371fc9da6fcec4fb019ed3e984ba4fa9e178cbdbaa2ade5be267",
+     "bytes": 4998
+    }
+   ]
+  },
+  {
+   "id": "nuvem.maos-fogo-maos",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "hands",
+   "category": "Body",
+   "name": "Fogo nas mãos",
+   "tags": [
+    "fogo",
+    "chamas",
+    "mãos"
+   ],
+   "order": 20,
+   "needs": [
+    "body"
+   ],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 6926,
+   "cover": {
+    "asset": "e64382220c8e2eaa-nuvem.maos-fogo-maos.webp",
+    "sha256": "e64382220c8e2eaae98b4cc294d3a080fbb2d6669d8be31795b42d940b2fa347",
+    "bytes": 32684
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "41efc08d452718e1-effect.toml",
+     "sha256": "41efc08d452718e1a02412fe4e72ac8e824ced1119d8b722f2252fc2aef761ff",
+     "bytes": 628
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "ca591f8cc70dd4f4-effect.wgsl",
+     "sha256": "ca591f8cc70dd4f4baa1ee0e5cc3a167fb8a328c953704eaabedb34746939738",
+     "bytes": 6298
+    }
+   ]
+  },
+  {
+   "id": "nuvem.maos-raios-maos",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "hands",
+   "category": "Body",
+   "name": "Raios nas mãos",
+   "tags": [
+    "raio",
+    "eletricidade",
+    "mãos"
+   ],
+   "order": 30,
+   "needs": [
+    "body"
+   ],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 5394,
+   "cover": {
+    "asset": "a24d936362af848c-nuvem.maos-raios-maos.webp",
+    "sha256": "a24d936362af848cc8aac83e0bfe070fc690c58baffc59dbf0c635420fb80289",
+    "bytes": 28584
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "e149949e6ed2f14c-effect.toml",
+     "sha256": "e149949e6ed2f14c18674d3a7a8eb94d47854aeb92593ec2c00d846d38bbcab3",
+     "bytes": 648
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "f97e2ad047208526-effect.wgsl",
+     "sha256": "f97e2ad0472085261eb1e40b54d4de376004b7b5ab89b90e377c7e09015ede09",
+     "bytes": 4746
+    }
+   ]
+  },
+  {
+   "id": "nuvem.cel-tela-abrindo",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "transition",
+   "group": "phone",
+   "category": "Phone",
+   "name": "Tela abrindo",
+   "tags": [
+    "celular",
+    "aplicativo",
+    "abrir",
+    "mola"
+   ],
+   "order": 10,
+   "needs": [],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 7805,
+   "cover": {
+    "asset": "ab8483d567b9daa2-nuvem.cel-tela-abrindo.webp",
+    "sha256": "ab8483d567b9daa228c1545186435e0535a9b9dbb8d9743a2672456c544e0eb6",
+    "bytes": 19668
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "fad371aa0476c940-effect.toml",
+     "sha256": "fad371aa0476c940deee0ef43f39b79f3f87a6c30db85ab0bbeb1a249a1ab256",
+     "bytes": 596
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "4e62bfaa71948bbb-effect.wgsl",
+     "sha256": "4e62bfaa71948bbbbe6f0162775574c702fa543eacd697720a7fe14942db8fd9",
+     "bytes": 7209
+    }
+   ]
+  },
+  {
+   "id": "nuvem.cel-entrar",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "transition",
+   "group": "phone",
+   "category": "Phone",
+   "name": "Entrar no celular",
+   "tags": [
+    "celular",
+    "mergulho",
+    "zoom"
+   ],
+   "order": 20,
+   "needs": [],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 7742,
+   "cover": {
+    "asset": "117e291a81616c7e-nuvem.cel-entrar.webp",
+    "sha256": "117e291a81616c7eec593855bf557ded05d677cc4aa0cbf40086bbe8f7760683",
+    "bytes": 21356
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "9c3b9abe3311ab43-effect.toml",
+     "sha256": "9c3b9abe3311ab4377a2094f6682e4fc8525de296da92c372e6355dbf1a63f5c",
+     "bytes": 605
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "c7a7263c5bafda9f-effect.wgsl",
+     "sha256": "c7a7263c5bafda9f2eff47c54d412314957841a38419566174cc7c8f8a31b538",
+     "bytes": 7137
+    }
+   ]
+  },
+  {
+   "id": "nuvem.cel-desbloqueio",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "transition",
+   "group": "phone",
+   "category": "Phone",
+   "name": "Desbloqueio",
+   "tags": [
+    "celular",
+    "desbloquear",
+    "vidro",
+    "deslizar"
+   ],
+   "order": 30,
+   "needs": [],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 6653,
+   "cover": {
+    "asset": "226541f34f11e64f-nuvem.cel-desbloqueio.webp",
+    "sha256": "226541f34f11e64f0d5149e416d0b53aa622b962bedd1a6555cbaf29ffc53a88",
+    "bytes": 11566
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "3498457d21be3d53-effect.toml",
+     "sha256": "3498457d21be3d531e5447e4fd77be464605d7f84d753d0d8902c196199d8554",
+     "bytes": 581
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "b8b0416a196a194e-effect.wgsl",
+     "sha256": "b8b0416a196a194eb5bac20f2aa63d76300a64b2746e14e59f4822819cf24f70",
+     "bytes": 6072
+    }
+   ]
+  },
+  {
+   "id": "nuvem.cel-notificacao",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "transition",
+   "group": "phone",
+   "category": "Phone",
+   "name": "Notificação",
+   "tags": [
+    "celular",
+    "aviso",
+    "vidro",
+    "banner"
+   ],
+   "order": 40,
+   "needs": [],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 6239,
+   "cover": {
+    "asset": "d55092731d3075d9-nuvem.cel-notificacao.webp",
+    "sha256": "d55092731d3075d9835bd9139695667d4ca341026094334e6f9b686bdb713182",
+    "bytes": 22118
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "25b7933560892269-effect.toml",
+     "sha256": "25b79335608922697b2835f80eb7a70c2b7601b9daf6cffe6a090bb0b872721d",
+     "bytes": 598
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "a403e6035cfab7ad-effect.wgsl",
+     "sha256": "a403e6035cfab7ad5e620fa05e5c63216a02e817577c5f175ec942c19fa051af",
+     "bytes": 5641
+    }
+   ]
+  },
+  {
+   "id": "nuvem.cel-giro",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "transition",
+   "group": "phone",
+   "category": "Phone",
+   "name": "Giro 3D",
+   "tags": [
+    "celular",
+    "girar",
+    "3d"
+   ],
+   "order": 50,
+   "needs": [],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 10231,
+   "cover": {
+    "asset": "eb10a11c4bcae21f-nuvem.cel-giro.webp",
+    "sha256": "eb10a11c4bcae21fbbff8f3d448f5719d5cce88bd0bc17d583e6e769e1c512b6",
+    "bytes": 25500
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "c6af008c02f72920-effect.toml",
+     "sha256": "c6af008c02f729204ba86c41b95763b9f9679aea1c68f17691241c61979c9192",
+     "bytes": 597
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "3dda468a519b2fe0-effect.wgsl",
+     "sha256": "3dda468a519b2fe0fb7179a887687f949ac7efab0dd488ee2a69cbd2ee988d71",
+     "bytes": 9634
+    }
+   ]
+  },
+  {
+   "id": "nuvem.cel-video",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "phone",
+   "category": "Phone",
+   "name": "Vídeo no celular",
+   "tags": [
+    "celular",
+    "moldura",
+    "3d",
+    "fundo desfocado"
+   ],
+   "order": 60,
+   "needs": [],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 10602,
+   "cover": {
+    "asset": "36ceedddf1c6eefe-nuvem.cel-video.webp",
+    "sha256": "36ceedddf1c6eefe76ae26ba1559809c71168c2a462c9a46ea38b23ed3b06bae",
+    "bytes": 15244
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "bdb8f8b5fce85df8-effect.toml",
+     "sha256": "bdb8f8b5fce85df851e6951023accdb66b9ffe77aba74c504c67612a38db9812",
+     "bytes": 849
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "1a4bfeb87b533fa1-effect.wgsl",
+     "sha256": "1a4bfeb87b533fa12a5742b414afe249effa9b3312108917f9cda5af8e29def1",
+     "bytes": 9753
+    }
+   ]
+  },
+  {
+   "id": "nuvem.tr-cubo",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "transition",
+   "group": "transition",
+   "category": "3D",
+   "name": "Cubo giratório",
+   "tags": [
+    "cubo",
+    "3d",
+    "girar",
+    "reflexo"
+   ],
+   "order": 100,
+   "needs": [],
+   "author": "gre",
+   "license": "MIT",
+   "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/Cube.glsl",
+   "bytes": 4812,
+   "cover": {
+    "asset": "4d575cde09a317c0-nuvem.tr-cubo.webp",
+    "sha256": "4d575cde09a317c0869bbb94bf2e01d50379ca42914ac6fe09808a1285cfb8bd",
+    "bytes": 25288
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "cff6d510e7ca49d6-effect.toml",
+     "sha256": "cff6d510e7ca49d693559262ae0b7b3153b7af5abca18451bdbb98fb026d2439",
+     "bytes": 639
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "22cef9e87653feab-effect.wgsl",
+     "sha256": "22cef9e87653feab5734c6e34b2068d27b584e35cc466a98dfc6fa04a1b61f76",
+     "bytes": 4173
+    }
+   ]
+  },
+  {
+   "id": "nuvem.tr-sala",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "transition",
+   "group": "transition",
+   "category": "3D",
+   "name": "Dentro do cubo",
+   "tags": [
+    "cubo",
+    "3d",
+    "parede",
+    "virar"
+   ],
+   "order": 110,
+   "needs": [],
+   "author": "gre",
+   "license": "MIT",
+   "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/InsideCube.glsl",
+   "bytes": 4885,
+   "cover": {
+    "asset": "ac5ddacc4ad2681f-nuvem.tr-sala.webp",
+    "sha256": "ac5ddacc4ad2681fafae44ad75725b7ccf58fc610bf686d20468ac5cafdc6c65",
+    "bytes": 17928
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "6780023592bd8d4a-effect.toml",
+     "sha256": "6780023592bd8d4ae9e04637bebfa2aca240042ad4484ea75a2c91d06e24f6f6",
+     "bytes": 592
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "f47b71c6ff9dcefa-effect.wgsl",
+     "sha256": "f47b71c6ff9dcefa8f63049b491ba1d34e2380b51eba27d3b13796e9f6c2715a",
+     "bytes": 4293
+    }
+   ]
+  },
+  {
+   "id": "nuvem.tr-rolo",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "transition",
+   "group": "transition",
+   "category": "3D",
+   "name": "Rolagem 3D",
+   "tags": [
+    "rolar",
+    "cilindro",
+    "3d",
+    "borrão"
+   ],
+   "order": 120,
+   "needs": [],
+   "author": "gre",
+   "license": "MIT",
+   "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/CylinderRoll.glsl",
+   "bytes": 3688,
+   "cover": {
+    "asset": "fa8ada3e1f0dbd11-nuvem.tr-rolo.webp",
+    "sha256": "fa8ada3e1f0dbd114c85086740d9c69077d955a1842ad9d4bd81fdfc915cce85",
+    "bytes": 18902
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "d55cb9c32d7572c2-effect.toml",
+     "sha256": "d55cb9c32d7572c29792037b5de3cfc2c796b346b9f45dc35fdcb9a77bde2fc6",
+     "bytes": 633
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "f1faca79df3980b7-effect.wgsl",
+     "sha256": "f1faca79df3980b7f79ad862ffe714c243ee7b073671ee383cf9705603f6fbcf",
+     "bytes": 3055
+    }
+   ]
+  },
+  {
+   "id": "nuvem.tr-porta",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "transition",
+   "group": "transition",
+   "category": "3D",
+   "name": "Portas 3D",
+   "tags": [
+    "porta",
+    "abrir",
+    "3d",
+    "entrada"
+   ],
+   "order": 130,
+   "needs": [],
+   "author": "gre",
+   "license": "MIT",
+   "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/Doorway.glsl",
+   "bytes": 5086,
+   "cover": {
+    "asset": "a3d411dbb2c2be00-nuvem.tr-porta.webp",
+    "sha256": "a3d411dbb2c2be002c09a98fe006a5247a3d7ac1f9bfce8bb3a1a0a70c7a728e",
+    "bytes": 28592
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "a1d9c292bb8315b4-effect.toml",
+     "sha256": "a1d9c292bb8315b4677dc76da7d5db9026dea3f5c5884283bcbe9756c2646f7f",
+     "bytes": 642
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "b22f8ca53f663303-effect.wgsl",
+     "sha256": "b22f8ca53f6633037d0a9b1cf3988c90b2bebadfd2571028b008421478baae1a",
+     "bytes": 4444
+    }
+   ]
+  },
+  {
+   "id": "nuvem.tr-troca",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "transition",
+   "group": "transition",
+   "category": "3D",
+   "name": "Troca de cartas",
+   "tags": [
+    "troca",
+    "cartas",
+    "3d",
+    "carrossel"
+   ],
+   "order": 140,
+   "needs": [],
+   "author": "gre",
+   "license": "MIT",
+   "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/Swap.glsl",
+   "bytes": 4448,
+   "cover": {
+    "asset": "5ff8882070bebd85-nuvem.tr-troca.webp",
+    "sha256": "5ff8882070bebd8558a819aac11282ed5dd70d0e28e2b19b383efb849680817e",
+    "bytes": 22428
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "97873d64536f8a08-effect.toml",
+     "sha256": "97873d64536f8a084822567eeec86fc4cabc2efa7f406e257e623fa6f91404b3",
+     "bytes": 614
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "240415b773ace6a0-effect.wgsl",
+     "sha256": "240415b773ace6a02f5cace87535afcac51b8b9b22cbd0f603406fd12a79a7a0",
+     "bytes": 3834
+    }
+   ]
+  },
+  {
+   "id": "nuvem.tr-falha-faixas",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "transition",
+   "group": "transition",
+   "category": "Glitch",
+   "name": "Falha em faixas",
+   "tags": [
+    "glitch",
+    "falha",
+    "faixas",
+    "rgb"
+   ],
+   "order": 150,
+   "needs": [],
+   "author": "Yoni Maltsman",
+   "license": "MIT",
+   "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/GlitchBands.glsl",
+   "bytes": 3789,
+   "cover": {
+    "asset": "2561c54d5b4b6d09-nuvem.tr-falha-faixas.webp",
+    "sha256": "2561c54d5b4b6d09c26150f60edc49a047d1f5657fac824d3e100b48bde032d1",
+    "bytes": 44622
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "1a70abf0f4a69eba-effect.toml",
+     "sha256": "1a70abf0f4a69eba7366443074f942606a58ddabf768ad9b1d1e628080fa354c",
+     "bytes": 658
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "5dfd73408b357200-effect.wgsl",
+     "sha256": "5dfd73408b3572004d8ee292b2e6ff1126ebaf19f9426b659bd5a5c4f75a3216",
+     "bytes": 3131
+    }
+   ]
+  },
+  {
+   "id": "nuvem.tr-falha-blocos",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "transition",
+   "group": "transition",
+   "category": "Glitch",
+   "name": "Falha digital",
+   "tags": [
+    "glitch",
+    "falha",
+    "blocos",
+    "digital"
+   ],
+   "order": 160,
+   "needs": [],
+   "author": "Matt DesLauriers",
+   "license": "MIT",
+   "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/GlitchDisplace.glsl",
+   "bytes": 3513,
+   "cover": {
+    "asset": "c6fb15dd32c66480-nuvem.tr-falha-blocos.webp",
+    "sha256": "c6fb15dd32c66480992dfb7df9cd8cf60667b55cabc849c3dfbaf9d9dbc1063c",
+    "bytes": 32854
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "1e7fbe975e70d561-effect.toml",
+     "sha256": "1e7fbe975e70d561a09a62968aede4ac13549cbf3f4aa1b1c5b43d63908e6f38",
+     "bytes": 575
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "c8c68085cf7102c6-effect.wgsl",
+     "sha256": "c8c68085cf7102c68e96860cee42168906ee13166803c6d1904fba9fe0e4de14",
+     "bytes": 2938
+    }
+   ]
+  },
+  {
+   "id": "nuvem.tr-falha-cores",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "transition",
+   "group": "transition",
+   "category": "Glitch",
+   "name": "Cores tremidas",
+   "tags": [
+    "glitch",
+    "falha",
+    "cores",
+    "tremor"
+   ],
+   "order": 170,
+   "needs": [],
+   "author": "Gunnar Roth",
+   "license": "MIT",
+   "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/GlitchMemories.glsl",
+   "bytes": 3018,
+   "cover": {
+    "asset": "365a0f16dc5ae479-nuvem.tr-falha-cores.webp",
+    "sha256": "365a0f16dc5ae479d865232d421cbc30430a55654d3e761dda3932c6e3251927",
+    "bytes": 25046
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "4baac84f3f251095-effect.toml",
+     "sha256": "4baac84f3f251095f029229a526b75ec9f6e9312c3ad63281082bd1ed7222e20",
+     "bytes": 543
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "04ad18785be7fc9c-effect.wgsl",
+     "sha256": "04ad18785be7fc9c84d449adf1375a48ed3138baf44ed0d3be4231298c67680d",
+     "bytes": 2475
+    }
+   ]
+  },
+  {
+   "id": "nuvem.tr-fita",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "transition",
+   "group": "transition",
+   "category": "Glitch",
+   "name": "Fita antiga",
+   "tags": [
+    "fita",
+    "vhs",
+    "retrô",
+    "chuvisco"
+   ],
+   "order": 180,
+   "needs": [],
+   "author": "gre",
+   "license": "MIT",
+   "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/VhsTracking.glsl",
+   "bytes": 5589,
+   "cover": {
+    "asset": "432148552aa581db-nuvem.tr-fita.webp",
+    "sha256": "432148552aa581dbfb2aa4149ff6c563518a0141f9c4bff2e7e631bb3f6dcf9f",
+    "bytes": 47046
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "a5de3509e04becdd-effect.toml",
+     "sha256": "a5de3509e04becdddfbea64e05dceeef3e874e6b5b1ca358f73480130fdfd478",
+     "bytes": 644
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "7e675d03cfe374cc-effect.wgsl",
+     "sha256": "7e675d03cfe374cc9726dcfc089879a926b7175f0b95a526b58b4c7f0c0353cc",
+     "bytes": 4945
+    }
+   ]
+  },
+  {
+   "id": "nuvem.tr-reflexo",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "transition",
+   "group": "transition",
+   "category": "Light",
+   "name": "Brilho de lente",
+   "tags": [
+    "luz",
+    "brilho",
+    "lente",
+    "reflexo"
+   ],
+   "order": 190,
+   "needs": [],
+   "author": "gre",
+   "license": "MIT",
+   "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/LensFlare.glsl",
+   "bytes": 4946,
+   "cover": {
+    "asset": "5e0c9afff8f64b32-nuvem.tr-reflexo.webp",
+    "sha256": "5e0c9afff8f64b32baf0b429b4470fadcbff5192cfff8a19c1f76bc20105fb91",
+    "bytes": 22916
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "29b747fa8e728914-effect.toml",
+     "sha256": "29b747fa8e728914b32522a127aa05182d10cc3a616385ca7bd9b41e95eb1cc6",
+     "bytes": 662
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "70c0077371a5b27b-effect.wgsl",
+     "sha256": "70c0077371a5b27bfcf7b30dc67718ec029c3ce4af42f6e88a186d44088558fd",
+     "bytes": 4284
+    }
+   ]
+  },
+  {
+   "id": "nuvem.tr-filme",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "transition",
+   "group": "transition",
+   "category": "Light",
+   "name": "Filme queimado",
+   "tags": [
+    "filme",
+    "luz",
+    "queimado",
+    "retrô"
+   ],
+   "order": 200,
+   "needs": [],
+   "author": "Anastasia Dunbar",
+   "license": "MIT",
+   "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/FilmBurn.glsl",
+   "bytes": 4067,
+   "cover": {
+    "asset": "42754e9d2362c613-nuvem.tr-filme.webp",
+    "sha256": "42754e9d2362c613c8029fc11ab4a0872fafc528e1039a4467b5feaca7304b5d",
+    "bytes": 17132
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "9da63183c40a8d9a-effect.toml",
+     "sha256": "9da63183c40a8d9a97d98b180e44d8d2f48f4be83343f636f81711b525f73a21",
+     "bytes": 544
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "68b614c329387142-effect.wgsl",
+     "sha256": "68b614c329387142aecfe6864106d263827dc8900bb98412cffd2c5710c08aa5",
+     "bytes": 3523
+    }
+   ]
+  },
+  {
+   "id": "nuvem.tr-raio",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "transition",
+   "group": "transition",
+   "category": "Light",
+   "name": "Raios",
+   "tags": [
+    "raio",
+    "relâmpago",
+    "tempestade",
+    "energia"
+   ],
+   "order": 210,
+   "needs": [],
+   "author": "gre",
+   "license": "MIT",
+   "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/LightningRift.glsl",
+   "bytes": 5015,
+   "cover": {
+    "asset": "6dd717b09d4f2868-nuvem.tr-raio.webp",
+    "sha256": "6dd717b09d4f2868006585946a3ee921f0c87cb7d8badcf4b9d8c8356ef22143",
+    "bytes": 28816
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "57dcb11c106dd6bb-effect.toml",
+     "sha256": "57dcb11c106dd6bbbc8c8125abe568ebf0c41a32cd03eb26c0125d7d02cbc8ca",
+     "bytes": 626
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "50bc77fef6c29076-effect.wgsl",
+     "sha256": "50bc77fef6c2907600bc427029ada6ddca56c1e3ee5c7f471347098612bad8dc",
+     "bytes": 4389
+    }
+   ]
+  },
+  {
+   "id": "nuvem.tr-liquido",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "transition",
+   "group": "transition",
+   "category": "Liquid",
+   "name": "Encher de água",
+   "tags": [
+    "água",
+    "líquido",
+    "onda",
+    "bolhas"
+   ],
+   "order": 220,
+   "needs": [],
+   "author": "gre",
+   "license": "MIT",
+   "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/LiquidFill.glsl",
+   "bytes": 4364,
+   "cover": {
+    "asset": "4cfd00784c4cd3a7-nuvem.tr-liquido.webp",
+    "sha256": "4cfd00784c4cd3a73914e0efefdaabea3cc35d15355ee7f679817ee6f1ee7e3f",
+    "bytes": 25984
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "b4a4ed325994aa72-effect.toml",
+     "sha256": "b4a4ed325994aa728ee7d0d38bfa18207cd63768ed11c78413c867eb0671e06b",
+     "bytes": 646
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "36b59d473e9a4bf0-effect.wgsl",
+     "sha256": "36b59d473e9a4bf0247bd0aa533e3101b4a4d3c21303101b141149df38181b90",
+     "bytes": 3718
+    }
+   ]
+  },
+  {
+   "id": "nuvem.tr-gota",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "transition",
+   "group": "transition",
+   "category": "Liquid",
+   "name": "Gota d'água",
+   "tags": [
+    "água",
+    "gota",
+    "ondas",
+    "círculo"
+   ],
+   "order": 230,
+   "needs": [],
+   "author": "Paweł Płóciennik",
+   "license": "MIT",
+   "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/WaterDrop.glsl",
+   "bytes": 3777,
+   "cover": {
+    "asset": "9392d6aeca831fa2-nuvem.tr-gota.webp",
+    "sha256": "9392d6aeca831fa2ef73829ce983a6a85e2fa61207c893b90807b157e62a348e",
+    "bytes": 27068
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "c10492c3a20db30c-effect.toml",
+     "sha256": "c10492c3a20db30c4372dd6f49ffb405879691bee1db84550f6eeb741b373f7d",
+     "bytes": 664
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "4d498290d3eb5c32-effect.wgsl",
+     "sha256": "4d498290d3eb5c32b35563525436288c1ff6af73e8bae448e8e4b08f49dde5c7",
+     "bytes": 3113
+    }
+   ]
+  },
+  {
+   "id": "nuvem.tr-ondas",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "transition",
+   "group": "transition",
+   "category": "Distort",
+   "name": "Ondas suaves",
+   "tags": [
+    "ondas",
+    "água",
+    "suave",
+    "distorção"
+   ],
+   "order": 240,
+   "needs": [],
+   "author": "gre",
+   "license": "MIT",
+   "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/Ripple.glsl",
+   "bytes": 3481,
+   "cover": {
+    "asset": "4326af3237bc5c30-nuvem.tr-ondas.webp",
+    "sha256": "4326af3237bc5c301a7bd46cadb46946e8d159552b2a6b896c7df39abf719033",
+    "bytes": 28564
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "8ac50347fe997b68-effect.toml",
+     "sha256": "8ac50347fe997b68935a49c3fbc199d19a53f8ef9403b4bace396be89c9c066b",
+     "bytes": 644
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "11b60bf9ce774e70-effect.wgsl",
+     "sha256": "11b60bf9ce774e70031703bef51ccf5266bbfc8aada60f1122acf869a2e053be",
+     "bytes": 2837
+    }
+   ]
+  },
+  {
+   "id": "nuvem.tr-mel",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "transition",
+   "group": "transition",
+   "category": "Liquid",
+   "name": "Mel escorrendo",
+   "tags": [
+    "mel",
+    "gota",
+    "escorrer",
+    "derreter"
+   ],
+   "order": 250,
+   "needs": [],
+   "author": "gre",
+   "license": "MIT",
+   "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/HoneyDrip.glsl",
+   "bytes": 6710,
+   "cover": {
+    "asset": "4bb2c1697f494083-nuvem.tr-mel.webp",
+    "sha256": "4bb2c1697f49408376924c37cc13530377000921d355f5fa8b46e4666eed2f0f",
+    "bytes": 24676
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "1f0895be757cf07f-effect.toml",
+     "sha256": "1f0895be757cf07ffb96174764a111dfac620078ad6b00e344eef8e69291a8c8",
+     "bytes": 538
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "f1d19156025c153e-effect.wgsl",
+     "sha256": "f1d19156025c153e455463afc2ef616fad203f1ffad5fe623c020ada1ed2e30c",
+     "bytes": 6172
+    }
+   ]
+  },
+  {
+   "id": "nuvem.tr-zoom",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "transition",
+   "group": "transition",
+   "category": "Zoom",
+   "name": "Mergulho com zoom",
+   "tags": [
+    "zoom",
+    "mergulho",
+    "rápido",
+    "borrão"
+   ],
+   "order": 260,
+   "needs": [],
+   "author": "0gust1",
+   "license": "MIT",
+   "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/SimpleZoom.glsl",
+   "bytes": 2186,
+   "cover": {
+    "asset": "d0f3850fff284ed0-nuvem.tr-zoom.webp",
+    "sha256": "d0f3850fff284ed0ac2007233edb24ddb7b2a7dcc9b27d2e592fdc693d04f967",
+    "bytes": 17194
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "8663d829cdeaec04-effect.toml",
+     "sha256": "8663d829cdeaec04c3bcf4fd518d6a01411fd725ea621dfc238b2e2685ff2cab",
+     "bytes": 532
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "d9f54c93750358c2-effect.wgsl",
+     "sha256": "d9f54c93750358c2f48f30a46f4ca2bdf01e8e43833923de696eda3aa94230d2",
+     "bytes": 1654
+    }
+   ]
+  },
+  {
+   "id": "nuvem.tr-sonho",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "transition",
+   "group": "transition",
+   "category": "Zoom",
+   "name": "Zoom dos sonhos",
+   "tags": [
+    "zoom",
+    "sonho",
+    "brilho",
+    "girar"
+   ],
+   "order": 270,
+   "needs": [],
+   "author": "Zeh Fernando",
+   "license": "MIT",
+   "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/DreamyZoom.glsl",
+   "bytes": 2976,
+   "cover": {
+    "asset": "458d038d0f350bbe-nuvem.tr-sonho.webp",
+    "sha256": "458d038d0f350bbe1573c8a99ebf0a2d13bf8ad4c30512c2d0d4593e4f1ee904",
+    "bytes": 19990
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "2a247def95450e42-effect.toml",
+     "sha256": "2a247def95450e421e2b09096d71e8f5d1858f183d374ee4cdab73d2d2a9103a",
+     "bytes": 644
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "0ec7302366130b6e-effect.wgsl",
+     "sha256": "0ec7302366130b6ed2578d4434227dde3284405d0ec3254d1db90bb1664d5a0a",
+     "bytes": 2332
+    }
+   ]
+  },
+  {
+   "id": "nuvem.tr-chicote",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "transition",
+   "group": "transition",
+   "category": "Camera",
+   "name": "Câmera chicote",
+   "tags": [
+    "câmera",
+    "rápido",
+    "borrão",
+    "deslizar"
+   ],
+   "order": 280,
+   "needs": [],
+   "author": "gre",
+   "license": "MIT",
+   "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/WhipPan.glsl",
+   "bytes": 2368,
+   "cover": {
+    "asset": "4fd78241d86c7444-nuvem.tr-chicote.webp",
+    "sha256": "4fd78241d86c7444c5562199f22b233f0bc3f068cdbc8d5950e5231af5580b3c",
+    "bytes": 10260
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "b3e801c8f67309c3-effect.toml",
+     "sha256": "b3e801c8f67309c38d0f93281bce8c977c871cca6e6c082a86239df88fdda70c",
+     "bytes": 602
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "f85e89566e8eb8a5-effect.wgsl",
+     "sha256": "f85e89566e8eb8a52ce4a0e0079dcf67b89eb55f687d174c2b96c98d2030786a",
+     "bytes": 1766
+    }
+   ]
+  },
+  {
+   "id": "nuvem.tr-livro",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "transition",
+   "group": "transition",
+   "category": "Paper",
+   "name": "Página de livro",
+   "tags": [
+    "livro",
+    "página",
+    "virar",
+    "papel"
+   ],
+   "order": 290,
+   "needs": [],
+   "author": "hong",
+   "license": "MIT",
+   "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/BookFlip.glsl",
+   "bytes": 6442,
+   "cover": {
+    "asset": "a9ce2a093e3b1f0d-nuvem.tr-livro.webp",
+    "sha256": "a9ce2a093e3b1f0d6812df07088f6bf240475f46799301f54bcfa9b453ea77cc",
+    "bytes": 26166
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "ffadaa18d0f217fc-effect.toml",
+     "sha256": "ffadaa18d0f217fc5ac6b82929fe6547b04344a89db9fcf5ada817460ad4b16b",
+     "bytes": 631
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "9206994cb412be50-effect.wgsl",
+     "sha256": "9206994cb412be50262fab1338268a6b2c38bbe6e061c57c69a2e0919f1566f6",
+     "bytes": 5811
+    }
+   ]
+  },
+  {
+   "id": "nuvem.tr-papel",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "transition",
+   "group": "transition",
+   "category": "Paper",
+   "name": "Papel rasgado",
+   "tags": [
+    "papel",
+    "rasgar",
+    "rasgo",
+    "metade"
+   ],
+   "order": 300,
+   "needs": [],
+   "author": "gre",
+   "license": "MIT",
+   "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/PaperTear.glsl",
+   "bytes": 4217,
+   "cover": {
+    "asset": "265c34d696c22b23-nuvem.tr-papel.webp",
+    "sha256": "265c34d696c22b231d89da8e727d1a7c33726bbd26b37751895f5b9b8f3c352d",
+    "bytes": 34772
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "def51aae94aef3ea-effect.toml",
+     "sha256": "def51aae94aef3ea9973e1e34b12e63ceb16b7daccb0586c54bcddd788f75646",
+     "bytes": 647
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "111d9f7b936c535f-effect.wgsl",
+     "sha256": "111d9f7b936c535fb809aa3b741ca7de3319a761657f7a4d58fb9f82111b2698",
+     "bytes": 3570
+    }
+   ]
+  },
+  {
+   "id": "nuvem.tr-circulo",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "transition",
+   "group": "transition",
+   "category": "Mask",
+   "name": "Círculo de luz",
+   "tags": [
+    "círculo",
+    "abrir",
+    "luz",
+    "redondo"
+   ],
+   "order": 310,
+   "needs": [],
+   "author": "gre",
+   "license": "MIT",
+   "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/CircleOpen.glsl",
+   "bytes": 2992,
+   "cover": {
+    "asset": "730a5e5dbb335b7a-nuvem.tr-circulo.webp",
+    "sha256": "730a5e5dbb335b7a86a4df7c10a50a88236eb6aeb9099a2d4d036d2637e7a5ea",
+    "bytes": 23288
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "301e1f63e0a05c63-effect.toml",
+     "sha256": "301e1f63e0a05c63a23c91bc11a03ea82b123bfb1af2577c51cd7c8cf88cdadd",
+     "bytes": 648
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "9181c57dcb1183d5-effect.wgsl",
+     "sha256": "9181c57dcb1183d5f2c909ed4ac53b53adc5fa638d93ffcebd8d96f4e9da9867",
+     "bytes": 2344
+    }
+   ]
+  },
+  {
+   "id": "nuvem.tr-coracao",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "transition",
+   "group": "transition",
+   "category": "Mask",
+   "name": "Coração pulsante",
+   "tags": [
+    "coração",
+    "amor",
+    "romance",
+    "batida"
+   ],
+   "order": 320,
+   "needs": [],
+   "author": "gre",
+   "license": "MIT",
+   "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/HeartWipe.glsl",
+   "bytes": 4281,
+   "cover": {
+    "asset": "fa4675c7691de04e-nuvem.tr-coracao.webp",
+    "sha256": "fa4675c7691de04e50e571555b9ba5b80e461a37805a6950c619e5e0cfe3a491",
+    "bytes": 24330
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "97fd039db5c45d4a-effect.toml",
+     "sha256": "97fd039db5c45d4a45a96bba481cbb7cfb2a72196641534d1b2887a879b7c4da",
+     "bytes": 633
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "22dd479e093b7545-effect.wgsl",
+     "sha256": "22dd479e093b75458d1f3830cc06e59159878cec6448c382ed279be7abc03135",
+     "bytes": 3648
+    }
+   ]
+  },
+  {
+   "id": "nuvem.tr-estrela",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "transition",
+   "group": "transition",
+   "category": "Mask",
+   "name": "Estrela giratória",
+   "tags": [
+    "estrela",
+    "girar",
+    "brilho",
+    "forma"
+   ],
+   "order": 330,
+   "needs": [],
+   "author": "Ben Lucas",
+   "license": "MIT",
+   "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/StarWipe.glsl",
+   "bytes": 3705,
+   "cover": {
+    "asset": "b568b1977a47185f-nuvem.tr-estrela.webp",
+    "sha256": "b568b1977a47185fe35f97a3ed799034fda7581ef9c0cd68c44e86435a51bd85",
+    "bytes": 25984
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "7c4a966f865e7b83-effect.toml",
+     "sha256": "7c4a966f865e7b8309d90cd4c8c61e8ca8a6dac721805dfc9fc51347079c263b",
+     "bytes": 649
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "b182d29e795a5b54-effect.wgsl",
+     "sha256": "b182d29e795a5b5482584f686d7247ee2582fcbf63c954730fb081a2f69b6b89",
+     "bytes": 3056
+    }
+   ]
+  },
+  {
+   "id": "nuvem.tr-hexagonos",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "transition",
+   "group": "transition",
+   "category": "Mask",
+   "name": "Colmeia",
+   "tags": [
+    "hexágono",
+    "colmeia",
+    "mosaico",
+    "geométrico"
+   ],
+   "order": 340,
+   "needs": [],
+   "author": "Fernando Kuteken",
+   "license": "MIT",
+   "source": "https://github.com/gl-transitions/gl-transitions/blob/master/transitions/Hexagonalize.glsl",
+   "bytes": 4551,
+   "cover": {
+    "asset": "02852d77073da20d-nuvem.tr-hexagonos.webp",
+    "sha256": "02852d77073da20d7c75687821be319914bbf292ff6de3d9e3734da72a2f5482",
+    "bytes": 23160
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "14c7a29aeb4fcbd5-effect.toml",
+     "sha256": "14c7a29aeb4fcbd5ac11146977639a3efde447463de4ba9f5702adfa28d94086",
+     "bytes": 658
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "b15a02bb853588d4-effect.wgsl",
+     "sha256": "b15a02bb853588d4c48d9273f0d9cc72ae3c1c3021760ccf811147343b8dfa3f",
+     "bytes": 3893
+    }
+   ]
+  },
+  {
+   "id": "nuvem.ex-buraco-negro",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "extra",
+   "category": "Extra",
+   "name": "Buraco negro",
+   "tags": [
+    "espaço",
+    "gravidade",
+    "lente",
+    "galáxia"
+   ],
+   "order": 10,
+   "needs": [],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 8389,
+   "cover": {
+    "asset": "a161159820d19015-nuvem.ex-buraco-negro.webp",
+    "sha256": "a161159820d19015fbc2def878561d2ee2cf1fd09d83be603c1b875049a6e49e",
+    "bytes": 26108
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "b306ba34cd5c1e0b-effect.toml",
+     "sha256": "b306ba34cd5c1e0b8a84f7959403ff710c0e93b5c94af44064594f8f4cd88c98",
+     "bytes": 774
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "22f65e0647618d39-effect.wgsl",
+     "sha256": "22f65e0647618d39a01015cb2b46038ba104a6c8f26498aa52e6510c22f18daa",
+     "bytes": 7615
+    }
+   ]
+  },
+  {
+   "id": "nuvem.ex-prisma",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "extra",
+   "category": "Extra",
+   "name": "Prisma",
+   "tags": [
+    "arco-íris",
+    "luz",
+    "vidro",
+    "cores"
+   ],
+   "order": 20,
+   "needs": [],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 7008,
+   "cover": {
+    "asset": "8cbefda645be2f6d-nuvem.ex-prisma.webp",
+    "sha256": "8cbefda645be2f6df02f9af432c8373114545b999d771322106a097e337c21f8",
+    "bytes": 19056
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "caef7706a2ff128b-effect.toml",
+     "sha256": "caef7706a2ff128b3291d3d3f0924472aa83f7a43c82cdaa41ea51e59f4ef894",
+     "bytes": 767
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "f3a3ff9275d3eefe-effect.wgsl",
+     "sha256": "f3a3ff9275d3eefe8726ce32c11b04750c05d3e30982528860afbeabe8b15fee",
+     "bytes": 6241
+    }
+   ]
+  },
+  {
+   "id": "nuvem.ex-raios-de-luz",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "extra",
+   "category": "Extra",
+   "name": "Raios de luz",
+   "tags": [
+    "luz",
+    "raios",
+    "divino",
+    "feixe"
+   ],
+   "order": 30,
+   "needs": [],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 6457,
+   "cover": {
+    "asset": "30465d9b27addf67-nuvem.ex-raios-de-luz.webp",
+    "sha256": "30465d9b27addf6797c8b4e9e8ffff118ad175f5f42cdd77c0a7c9f7fa74c968",
+    "bytes": 18826
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "ba72acc425a061d8-effect.toml",
+     "sha256": "ba72acc425a061d8ed55491b3820198a1b37955cd092c2c77abf0ce51c60193a",
+     "bytes": 889
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "10b47ec4174c9877-effect.wgsl",
+     "sha256": "10b47ec4174c98771fc0e3b497a9817cd0b0338263e7334241cb7aa7b8f5cd73",
+     "bytes": 5568
+    }
+   ]
+  },
+  {
+   "id": "nuvem.ex-neon",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "extra",
+   "category": "Extra",
+   "name": "Neon",
+   "tags": [
+    "brilho",
+    "contorno",
+    "arco-íris",
+    "luz"
+   ],
+   "order": 40,
+   "needs": [],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 6352,
+   "cover": {
+    "asset": "2ec91c8ece4a09c7-nuvem.ex-neon.webp",
+    "sha256": "2ec91c8ece4a09c7521a792f66ba0c01a77758f16bc65e08f4840372fb64b0c5",
+    "bytes": 16012
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "9a8b7359491427d6-effect.toml",
+     "sha256": "9a8b7359491427d65bdfef063e1f770126ff03aa682d043e34ddf020543162e8",
+     "bytes": 907
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "bd44be4e1c205ccc-effect.wgsl",
+     "sha256": "bd44be4e1c205ccce9fbc1c336246c43e9ed978ad115b64b98160f42a592617b",
+     "bytes": 5445
+    }
+   ]
+  },
+  {
+   "id": "nuvem.ex-fumaca",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "extra",
+   "category": "Extra",
+   "name": "Fumaça",
+   "tags": [
+    "névoa",
+    "fumaça",
+    "neblina"
+   ],
+   "order": 50,
+   "needs": [],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 5875,
+   "cover": {
+    "asset": "1af9135702549bfc-nuvem.ex-fumaca.webp",
+    "sha256": "1af9135702549bfcfc0f5101915d7968160c1b24275876f9c269c2ee6542ecbd",
+    "bytes": 29026
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "a830e77fc86c5394-effect.toml",
+     "sha256": "a830e77fc86c539402be0eec86e6203be2135d395afe870ef8d79c48da921cfb",
+     "bytes": 692
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "1c25017a9e834d68-effect.wgsl",
+     "sha256": "1c25017a9e834d682bf7410ade7f6814e1696bbd08cd3f0904bcd80791f3cfad",
+     "bytes": 5183
+    }
+   ]
+  },
+  {
+   "id": "nuvem.ex-runas",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "extra",
+   "category": "Extra",
+   "name": "Runas mágicas",
+   "tags": [
+    "magia",
+    "círculo",
+    "símbolos",
+    "feitiço"
+   ],
+   "order": 60,
+   "needs": [],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 10135,
+   "cover": {
+    "asset": "677a475d2d55a18a-nuvem.ex-runas.webp",
+    "sha256": "677a475d2d55a18a219190819ec6689e39fd8bb27490f3ffe670ce4868bdae7d",
+    "bytes": 52174
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "4712909e4f33a2f6-effect.toml",
+     "sha256": "4712909e4f33a2f6e0dc8912c445a7825ab67081d6dc08a991d8804319e366a8",
+     "bytes": 759
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "2a5a9e50196cc9ec-effect.wgsl",
+     "sha256": "2a5a9e50196cc9ec2e1ab8e8827beb3bb48bab7a49404fe36bd67cb59d2a762f",
+     "bytes": 9376
+    }
+   ]
+  },
+  {
+   "id": "nuvem.ex-submerso",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "extra",
+   "category": "Extra",
+   "name": "Submerso",
+   "tags": [
+    "água",
+    "mar",
+    "bolhas",
+    "ondas"
+   ],
+   "order": 70,
+   "needs": [],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 6952,
+   "cover": {
+    "asset": "3b1155f109cb54b0-nuvem.ex-submerso.webp",
+    "sha256": "3b1155f109cb54b0db9df78ed5814b6da8422997a2759db8e6d848337c81f53b",
+    "bytes": 22164
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "1c6b12440442bd8f-effect.toml",
+     "sha256": "1c6b12440442bd8f392e18d9773a56b03b8921d05c24f37637b33797980495fa",
+     "bytes": 669
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "3922322ac9e0100f-effect.wgsl",
+     "sha256": "3922322ac9e0100f4ebe672ae59f08599c3b30ad8dd0c1acdd2ceab6a51a5170",
+     "bytes": 6283
+    }
+   ]
+  },
+  {
+   "id": "nuvem.ex-particulas",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "extra",
+   "category": "Extra",
+   "name": "Partículas de energia",
+   "tags": [
+    "energia",
+    "faíscas",
+    "pontos",
+    "brilho"
+   ],
+   "order": 80,
+   "needs": [],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 6237,
+   "cover": {
+    "asset": "cb7ac7a8d64bc4ac-nuvem.ex-particulas.webp",
+    "sha256": "cb7ac7a8d64bc4acd40a9e32fafc4f2fc6876fa358ef80cbe21b87d2c8eebf9c",
+    "bytes": 25378
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "b54ab6d2eee8b038-effect.toml",
+     "sha256": "b54ab6d2eee8b038bbf89a785e2b46662ae3d3595d4213b35d61fb0444a6af8f",
+     "bytes": 773
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "89d261e5e7724268-effect.wgsl",
+     "sha256": "89d261e5e7724268de203e650ab252b945dca55c4b86cce10bb6423ec8d85523",
+     "bytes": 5464
+    }
+   ]
+  },
+  {
+   "id": "nuvem.ex-chuva-eletrica",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "extra",
+   "category": "Extra",
+   "name": "Chuva elétrica",
+   "tags": [
+    "raio",
+    "trovão",
+    "tempestade",
+    "chuva"
+   ],
+   "order": 90,
+   "needs": [],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 7884,
+   "cover": {
+    "asset": "ec706d45e69e0260-nuvem.ex-chuva-eletrica.webp",
+    "sha256": "ec706d45e69e0260c6b30388504b725a04e040646aeee7302ec1150d675a0eb0",
+    "bytes": 18140
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "156fd34b6170659a-effect.toml",
+     "sha256": "156fd34b6170659a1afc47d69bca29644c15b622af1fa41e42df05c3351ba6a6",
+     "bytes": 771
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "ded1223caf7595c2-effect.wgsl",
+     "sha256": "ded1223caf7595c23d20d217de69eb017a68776ce9b238c51bc1fa82a9665e8a",
+     "bytes": 7113
+    }
+   ]
+  },
+  {
+   "id": "nuvem.ex-lente",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "extra",
+   "category": "Extra",
+   "name": "Lente animada",
+   "tags": [
+    "flare",
+    "sol",
+    "cinema",
+    "reflexo"
+   ],
+   "order": 100,
+   "needs": [],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 7305,
+   "cover": {
+    "asset": "8a8580b0bc17c326-nuvem.ex-lente.webp",
+    "sha256": "8a8580b0bc17c326206f07b198d8cdcdc5fbc9239f5d043b32987fc231bc45c3",
+    "bytes": 18792
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "dd5931e5345b8f6b-effect.toml",
+     "sha256": "dd5931e5345b8f6b08b64af772a797664a4dfa1d26adf148743c3d7d234c749d",
+     "bytes": 674
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "1c16274b0ad1ae59-effect.wgsl",
+     "sha256": "1c16274b0ad1ae59dbfcd9e44a84aba56fd4fb797bcf3bc4831663115e71b37f",
+     "bytes": 6631
+    }
+   ]
+  },
+  {
+   "id": "nuvem.ex-onda-de-choque",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "extra",
+   "category": "Extra",
+   "name": "Onda de choque",
+   "tags": [
+    "impacto",
+    "explosão",
+    "distorção",
+    "energia"
+   ],
+   "order": 110,
+   "needs": [],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 6304,
+   "cover": {
+    "asset": "54081de53fb60554-nuvem.ex-onda-de-choque.webp",
+    "sha256": "54081de53fb60554c66f3a7a96d938ab467da23987c7a20817592da90248b8a8",
+    "bytes": 18872
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "8ad0796d9c151ff8-effect.toml",
+     "sha256": "8ad0796d9c151ff802e14921afd3aac0c60527b9a5f7b556ac6a343a7e4f57cb",
+     "bytes": 741
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "a5cc60eeff5250b7-effect.wgsl",
+     "sha256": "a5cc60eeff5250b7029671e0735b294bb3a36f950a1029fb0d56517638697fb4",
+     "bytes": 5563
+    }
+   ]
+  },
+  {
+   "id": "nuvem.ex-estrelas",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "extra",
+   "category": "Extra",
+   "name": "Brilho de estrelas",
+   "tags": [
+    "brilho",
+    "cintilar",
+    "glitter",
+    "estrela"
+   ],
+   "order": 120,
+   "needs": [],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 7084,
+   "cover": {
+    "asset": "2d24aea83051b9f3-nuvem.ex-estrelas.webp",
+    "sha256": "2d24aea83051b9f3d1123f5c85f1b7844d62eccd189a34f577a8307218723176",
+    "bytes": 21170
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "95e347a92103c5f7-effect.toml",
+     "sha256": "95e347a92103c5f7598ba01ce04df073278dc3863dba39e5cbccc3f9fc0188b0",
+     "bytes": 808
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "9388363fe3ab10ae-effect.wgsl",
+     "sha256": "9388363fe3ab10ae78612b0ecbae9b608dd8c947bede1a4540efa3ced809e2fa",
+     "bytes": 6276
+    }
+   ]
+  }
+ ]
 }

@@ -1,0 +1,46 @@
+format = 2
+
+# After "CircleOpen" by gre, from gl-transitions (MIT).
+
+[effect]
+id = "nuvem.tr-circulo"
+name = "Glowing Circle"
+version = 1
+kind = "transition"
+category = "Mask"
+order = 310
+description = "A round opening grows onto the incoming shot, light on its rim."
+
+[[param]]
+key = "center"
+label = "Center"
+type = "point"
+min = 0
+max = 1
+default = 0.5
+
+[[param]]
+key = "softness"
+label = "Softness"
+min = 0
+max = 100
+default = 10
+step = 1
+unit = "%"
+
+[[param]]
+key = "glow"
+label = "Glow"
+min = 0
+max = 100
+default = 60
+step = 1
+unit = "%"
+
+[transition]
+entry = "effect.wgsl"
+xfade = "circleopen"
+fallback = "cross-fade"
+
+[card]
+progress = 0.5

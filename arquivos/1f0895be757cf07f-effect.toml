@@ -1,0 +1,38 @@
+format = 2
+
+# After "HoneyDrip" by gre, from gl-transitions (MIT).
+
+[effect]
+id = "nuvem.tr-mel"
+name = "Honey Drip"
+version = 1
+kind = "transition"
+category = "Liquid"
+order = 250
+description = "The outgoing shot sags like honey into one heavy drop."
+
+[[param]]
+key = "gloss"
+label = "Gloss"
+min = 0
+max = 100
+default = 70
+step = 1
+unit = "%"
+
+[[param]]
+key = "amber"
+label = "Amber"
+min = 0
+max = 100
+default = 60
+step = 1
+unit = "%"
+
+[transition]
+entry = "effect.wgsl"
+xfade = "wipedown"
+fallback = "cross-fade"
+
+[card]
+progress = 0.5
