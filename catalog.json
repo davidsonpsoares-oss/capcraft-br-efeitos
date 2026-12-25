@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "revision": 1,
+ "effects": [
+  {
+   "id": "nuvem.teste-publicacao",
+   "version": 1,
+   "minApp": 1700,
+   "kind": "effect",
+   "group": "extra",
+   "category": "Stylize",
+   "name": "Teste de \"publicação\" & ação %PATH% ^",
+   "tags": [
+    "teste"
+   ],
+   "order": 10,
+   "needs": [],
+   "author": "CapCraft BR",
+   "license": "AGPL-3.0-or-later",
+   "source": "original",
+   "bytes": 548,
+   "cover": {
+    "asset": "890b2d78b67366bd-nuvem.teste-publicacao.webp",
+    "sha256": "890b2d78b67366bd3d141795f252a8771554fc51346360b79a5980e76a45f238",
+    "bytes": 976
+   },
+   "files": [
+    {
+     "name": "effect.toml",
+     "asset": "2ca886c7cd3c3a7e-effect.toml",
+     "sha256": "2ca886c7cd3c3a7e077e4121494d9659a584fae1b61ee72cb30d2f73cc7e421a",
+     "bytes": 364
+    },
+    {
+     "name": "effect.wgsl",
+     "asset": "810bd0b1877be46c-effect.wgsl",
+     "sha256": "810bd0b1877be46ce5aba4a4c90d494a4704245e2c855986b43291e222000647",
+     "bytes": 184
+    }
+   ]
+  }
+ ]
+}
