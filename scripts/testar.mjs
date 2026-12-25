@@ -1,9 +1,10 @@
 // Testes rápidos da validação, em pastas temporárias. Não usa rede.
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import { anexoValido, montarCatalogo } from "../convex/modelo.ts";
 import { Recusado, conferirVersao, lerPacote } from "./pacote.mjs";
 
@@ -12,13 +13,14 @@ const ORIGEM = {
   name: "Exemplo", group: "extra", order: 10, needs: [], author: "CapCraft BR",
   license: "AGPL-3.0-or-later", source: "original", notice: "", minApp: 1700, tags: ["exemplo"],
 };
-const toml = (id, version = 1) => `format = 2
+const toml = (id, version = 1, needs = "", fim = "") => `format = 2
 [effect]
 id = "${id}"
 name = "Example"
 version = ${version} # comentário
 kind = "effect"
 category = "Stylize"
+${needs}
 
 [[param]]
 key = "amount"
@@ -26,7 +28,7 @@ version = 99
 
 [wgsl]
 entry = "effect.wgsl"
-`;
+${fim}`;
 
 function webp(lado) {
   const b = Buffer.alloc(40);
@@ -89,12 +91,39 @@ test("licença e origem", (t) => {
   recusa(preparar(t, { arquivos: { "effect.wgsl": "// from Shadertoy" } }).ler, /cita/);
 });
 
+test("needs: person, body, face e hands", (t) => {
+  const com = (origem, linha) => preparar(t, { origem: { needs: origem }, arquivos: { "effect.toml": toml(ID, 1, linha) } }).ler;
+  assert.deepEqual(com(["person", "body"], 'needs = ["person", "body"]')().efeito.needs, ["person", "body"]);
+  assert.deepEqual(com(["face"], 'needs = ["face"]')().efeito.needs, ["face"]);
+  assert.deepEqual(com(["body", "hands"], 'needs = ["body"]')().efeito.needs, ["body", "hands"]);
+  recusa(com(["hands"], 'needs = ["hands"]'), /needs aceita apenas face, person, body/);
+  recusa(com(["person"], ""), /difere do origem/);
+  recusa(com([], 'needs = ["person"]'), /difere do origem/);
+});
+
+test("texture.png e [picture]", (t) => {
+  const png = (lado) => {
+    const b = Buffer.alloc(33);
+    b.write("\x89PNG\r\n\x1a\n", 0, "latin1");
+    b.writeUInt32BE(lado, 16);
+    b.writeUInt32BE(lado, 20);
+    return b;
+  };
+  const tabela = toml(ID, 1, "", '[picture]\nfile = "texture.png"\n');
+  preparar(t, { arquivos: { "effect.toml": tabela, "texture.png": png(1024) } }).ler();
+  recusa(preparar(t, { arquivos: { "effect.toml": tabela, "texture.png": png(1025) } }).ler, /passa de 1024/);
+  recusa(preparar(t, { arquivos: { "texture.png": png(64) } }).ler, /andam juntas/);
+  recusa(preparar(t, { arquivos: { "effect.toml": tabela } }).ler, /andam juntas/);
+});
+
 test("tema de demônio", (t) => {
   recusa(preparar(t, { id: "nuvem.asas-demonio" }).ler, /tema recusado/);
   recusa(preparar(t, { origem: { name: "Máscara de Demônio" } }).ler, /tema recusado/);
   recusa(preparar(t, { origem: { name: "Demo\u0302nio" } }).ler, /tema recusado/);
   recusa(preparar(t, { origem: { tags: ["CAPETA"] } }).ler, /tema recusado/);
   recusa(preparar(t, { origem: { tags: ["diabo"] } }).ler, /tema recusado/);
+  recusa(preparar(t, { origem: { name: "Demon Wings" } }).ler, /tema recusado/);
+  recusa(preparar(t, { id: "nuvem.devil-eyes" }).ler, /tema recusado/);
   preparar(t, { origem: { tags: ["demonstração"] } }).ler();
 });
 
@@ -129,4 +158,18 @@ test("ordem do catálogo: grupo, order, id", (t) => {
   const e = (id, group, order) => ({ ...efeito, id, group, order });
   const c = montarCatalogo(3, [e("d", "extra", 1), e("c", "face", 2), e("b", "face", 1), e("a", "face", 2)]);
   assert.deepEqual(c.effects.map((x) => x.id), ["b", "a", "c", "d"]);
+});
+
+test("os pacotes deste repositório", () => {
+  const raiz = fileURLToPath(new URL("..", import.meta.url));
+  const efeitos = readdirSync(join(raiz, "pacotes")).map((id) => lerPacote(raiz, id).efeito);
+  const vistos = new Map();
+  for (const e of efeitos) {
+    assert.ok(e.cover, `${e.id} está sem capa`);
+    assert.ok(e.minApp >= 1700, `${e.id}: minApp ${e.minApp}`);
+    for (const chave of [`${e.group}, ordem ${e.order}`, `nome ${e.name}`]) {
+      assert.ok(!vistos.has(chave), `${e.id} e ${vistos.get(chave)} repetem: ${chave}`);
+      vistos.set(chave, e.id);
+    }
+  }
 });

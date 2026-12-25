@@ -6,7 +6,7 @@ export const REVISAO_DO_FORMATO = 1;
 /** Na ordem em que os grupos aparecem no catálogo. */
 export const GRUPOS = ["face", "body", "hands", "phone", "transition", "extra"] as const;
 export const TIPOS = ["effect", "filter", "transition", "generator"] as const;
-export const NECESSIDADES = ["face", "body", "hands"] as const;
+export const NECESSIDADES = ["face", "person", "body", "hands"] as const;
 export const LICENCAS = [
   "AGPL-3.0-or-later",
   "MIT",
@@ -67,7 +67,7 @@ export function tipoDoAnexo(asset: string): string {
 /** Temas que não entram na biblioteca, com ou sem acento. */
 export function temaRecusado(textos: string[]): string | null {
   for (const t of textos) {
-    const achado = t.normalize("NFD").replace(/\p{M}/gu, "").match(/demoni|capeta|diabo/i);
+    const achado = t.normalize("NFD").replace(/\p{M}/gu, "").match(/demoni|\bdemons?\b|devil|capeta|diabo/i);
     if (achado) return t;
   }
   return null;

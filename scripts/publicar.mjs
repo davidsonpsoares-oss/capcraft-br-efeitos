@@ -1,7 +1,7 @@
 // Publica efeitos: valida, envia ao GitHub, guarda os bytes no Convex e, por último, grava o catálogo.
 // Uso: node scripts/publicar.mjs <id>... | --tudo [--simular]
 //      node scripts/publicar.mjs --sincronizar [--simular]
-//      node scripts/publicar.mjs --modelo <arquivo>   (só na release do GitHub)
+//      node scripts/publicar.mjs --modelo <arquivo> [--simular]   (só na release do GitHub)
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -116,7 +116,7 @@ async function guardar(falta, conteudos) {
 }
 
 /** Modelos de corpo e mãos: só na release do GitHub, nunca no Convex. */
-function enviarModelo(caminho) {
+function enviarModelo(caminho, simular) {
   if (!existsSync(caminho)) throw new Recusado(`${caminho} não existe.`);
   const nome = basename(caminho);
   if (!/^[a-z0-9][a-z0-9._-]{0,79}$/.test(nome) || temaRecusado([nome]))
@@ -125,6 +125,10 @@ function enviarModelo(caminho) {
   if (dados.length === 0) throw new Recusado(`${caminho} está vazio.`);
   const sha256 = createHash("sha256").update(dados).digest("hex");
   const modelo = { asset: `${sha256.slice(0, 16)}-${nome}`, sha256, bytes: dados.length };
+  if (simular) {
+    console.log(`${JSON.stringify(modelo, null, 1)}\nSimulação: nada foi enviado.`);
+    return;
+  }
   const pasta = mkdtempSync(join(tmpdir(), "fx-modelo-"));
   try {
     writeFileSync(join(pasta, modelo.asset), dados);
@@ -172,12 +176,12 @@ async function principal() {
   }
   const { values, positionals } = opcoes;
   if (values.modelo !== undefined) {
-    if (values.tudo || values.sincronizar || values.simular || positionals.length > 0)
-      throw new Recusado("Use --modelo <arquivo> sozinho.");
-    return enviarModelo(values.modelo);
+    if (values.tudo || values.sincronizar || positionals.length > 0)
+      throw new Recusado("Use --modelo <arquivo> sozinho ou com --simular.");
+    return enviarModelo(values.modelo, values.simular);
   }
   if ([values.tudo, values.sincronizar, positionals.length > 0].filter(Boolean).length !== 1)
-    throw new Recusado("Uso: node scripts/publicar.mjs <id>... | --tudo | --sincronizar  [--simular]\n     node scripts/publicar.mjs --modelo <arquivo>");
+    throw new Recusado("Uso: node scripts/publicar.mjs <id>... | --tudo | --sincronizar  [--simular]\n     node scripts/publicar.mjs --modelo <arquivo>  [--simular]");
 
   const ids = values.tudo
     ? readdirSync(join(RAIZ, "pacotes"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)
