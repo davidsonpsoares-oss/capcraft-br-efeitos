@@ -21,7 +21,8 @@ http.route({
     const pedido = request.headers.get("If-None-Match");
     if (pedido) {
       const revision: number = await ctx.runQuery(internal.catalogo.revisao, {});
-      const aceitos = pedido.split(",").map((t) => t.trim().replace(/^W\//, ""));
+      // O servidor da frente acrescenta "-gzip" ao ETag quando comprime.
+      const aceitos = pedido.split(",").map((t) => t.trim().replace(/^W\//, "").replace(/-gzip"$/, '"'));
       if (aceitos.includes("*") || aceitos.includes(etag(revision)))
         return new Response(null, { status: 304, headers: cabecalhos(revision) });
     }
